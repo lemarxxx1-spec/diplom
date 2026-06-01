@@ -1,0 +1,112 @@
+{
+  "id": "diag_5_4",
+  "title": "Классификация диагностика 2",
+  "category": "5. Диагностика (Дошкольники)",
+  "level": 0,
+  "instruction": "Вставь нужную фигуру в пустую клетку",
+  "instruction_audio": "audio/diag/lesson_5_4_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/diag/q_1508_instruction.wav",
+      "image": "tasks/diag/5_4/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12295",
+          "image": "tasks/diag/5_4/options/t1_opt_12295.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12296",
+          "image": "tasks/diag/5_4/options/t1_opt_12296.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12297",
+          "image": "tasks/diag/5_4/options/t1_opt_12297.jpg",
+          "label": "2"
+        },
+        {
+          "id": "12298",
+          "image": "tasks/diag/5_4/options/t1_opt_12298.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "12297"
+    },
+    {
+      "id": 2,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/diag/q_1509_instruction.wav",
+      "image": "tasks/diag/5_4/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12299",
+          "image": "tasks/diag/5_4/options/t2_opt_12299.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12300",
+          "image": "tasks/diag/5_4/options/t2_opt_12300.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12301",
+          "image": "tasks/diag/5_4/options/t2_opt_12301.jpg",
+          "label": "2"
+        },
+        {
+          "id": "12302",
+          "image": "tasks/diag/5_4/options/t2_opt_12302.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "12300"
+    },
+    {
+      "id": 3,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/diag/q_1510_instruction.wav",
+      "image": "tasks/diag/5_4/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13117",
+          "image": "tasks/diag/5_4/options/t3_opt_13117.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13118",
+          "image": "tasks/diag/5_4/options/t3_opt_13118.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13119",
+          "image": "tasks/diag/5_4/options/t3_opt_13119.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13120",
+          "image": "tasks/diag/5_4/options/t3_opt_13120.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13117"
+    }
+  ]
+}

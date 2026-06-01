@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "type": "Аналогия",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "grid": [
+      ["★", "☽", "☀"],
+      ["☽", "☀", "★"],
+      ["", "★", "☽"]
+    ],
+    "options": [
+      {"symbol": "☽", "label": "1"},
+      {"symbol": "□", "label": "4"},
+      {"symbol": "☀", "label": "2"},
+      {"symbol": "★", "label": "3"}
+    ],
+    "correct": "2",
+    "time_limit_sec": 60
+  },
+  {
+    "id": 2,
+    "type": "Аналогия",
+    "instruction": "Какая фигура должна быть на месте вопроса?",
+    "grid": [
+      ["●", "■", "▲"],
+      ["■", "▲", "●"],
+      ["▲", "●", ""]
+    ],
+    "options": [
+      {"symbol": "■", "label": "1"},
+      {"symbol": "▲", "label": "2"},
+      {"symbol": "●", "label": "3"},
+      {"symbol": "□", "label": "4"}
+    ],
+    "correct": "1",
+    "time_limit_sec": 60
+  },
+  {
+    "id": 3,
+    "type": "Аналогия",
+    "instruction": "Найди фигуру для пустой клетки",
+    "grid": [
+      ["◆", "○", "□"],
+      ["○", "□", "◆"],
+      ["□", "◆", ""]
+    ],
+    "options": [
+      {"symbol": "◆", "label": "1"},
+      {"symbol": "□", "label": "2"},
+      {"symbol": "○", "label": "3"},
+      {"symbol": "△", "label": "4"}
+    ],
+    "correct": "3",
+    "time_limit_sec": 60
+  }
+]

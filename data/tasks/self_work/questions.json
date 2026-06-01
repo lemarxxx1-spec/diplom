@@ -1,0 +1,4116 @@
+[
+  {
+    "sirs_id": 1389,
+    "type": "Аналогия",
+    "complexity": "Самые простые",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1389_instruction.wav",
+    "image": "tasks/self_work/1389/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30391",
+        "image": "tasks/self_work/1389/opt_30391.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30392",
+        "image": "tasks/self_work/1389/opt_30392.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30393",
+        "image": "tasks/self_work/1389/opt_30393.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30394",
+        "image": "tasks/self_work/1389/opt_30394.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "30393"
+  },
+  {
+    "sirs_id": 1390,
+    "type": "Аналогия",
+    "complexity": "Самые простые",
+    "instruction": "Сколько вишенок должно быть на месте пустой клетки?",
+    "instruction_audio": "audio/self_work/q_1390_instruction.wav",
+    "image": "tasks/self_work/1390/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13263",
+        "image": "tasks/self_work/1390/opt_13263.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13264",
+        "image": "tasks/self_work/1390/opt_13264.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13265",
+        "image": "tasks/self_work/1390/opt_13265.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13266",
+        "image": "tasks/self_work/1390/opt_13266.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13263"
+  },
+  {
+    "sirs_id": 1391,
+    "type": "Аналогия",
+    "complexity": "Самые простые",
+    "instruction": "Для какого из предложенных предметов подходят эти части?",
+    "instruction_audio": "audio/self_work/q_1391_instruction.wav",
+    "image": "tasks/self_work/1391/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13285",
+        "image": "tasks/self_work/1391/opt_13285.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13286",
+        "image": "tasks/self_work/1391/opt_13286.jpg",
+        "label": "4"
+      },
+      {
+        "id": "13287",
+        "image": "tasks/self_work/1391/opt_13287.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13288",
+        "image": "tasks/self_work/1391/opt_13288.jpg",
+        "label": "5"
+      },
+      {
+        "id": "13289",
+        "image": "tasks/self_work/1391/opt_13289.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13290",
+        "image": "tasks/self_work/1391/opt_13290.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "13286"
+  },
+  {
+    "sirs_id": 1392,
+    "type": "Аналогия",
+    "complexity": "Самые простые",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1392_instruction.wav",
+    "image": "tasks/self_work/1392/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13307",
+        "image": "tasks/self_work/1392/opt_13307.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13308",
+        "image": "tasks/self_work/1392/opt_13308.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13309",
+        "image": "tasks/self_work/1392/opt_13309.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13310",
+        "image": "tasks/self_work/1392/opt_13310.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13309"
+  },
+  {
+    "sirs_id": 1393,
+    "type": "Аналогия",
+    "complexity": "Самые простые",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1393_instruction.wav",
+    "image": "tasks/self_work/1393/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13303",
+        "image": "tasks/self_work/1393/opt_13303.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13304",
+        "image": "tasks/self_work/1393/opt_13304.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13305",
+        "image": "tasks/self_work/1393/opt_13305.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13306",
+        "image": "tasks/self_work/1393/opt_13306.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13306"
+  },
+  {
+    "sirs_id": 1394,
+    "type": "Аналогия",
+    "complexity": "Простые",
+    "instruction": "Вставь нужную фигуру вместо знака вопроса",
+    "instruction_audio": "audio/self_work/q_1394_instruction.wav",
+    "image": "tasks/self_work/1394/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13387",
+        "image": "tasks/self_work/1394/opt_13387.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13388",
+        "image": "tasks/self_work/1394/opt_13388.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13389",
+        "image": "tasks/self_work/1394/opt_13389.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13390",
+        "image": "tasks/self_work/1394/opt_13390.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13389"
+  },
+  {
+    "sirs_id": 1395,
+    "type": "Аналогия",
+    "complexity": "Простые",
+    "instruction": "Вставь нужную фигуру вместо знака вопроса",
+    "instruction_audio": "audio/self_work/q_1395_instruction.wav",
+    "image": "tasks/self_work/1395/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13391",
+        "image": "tasks/self_work/1395/opt_13391.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13392",
+        "image": "tasks/self_work/1395/opt_13392.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13393",
+        "image": "tasks/self_work/1395/opt_13393.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13394",
+        "image": "tasks/self_work/1395/opt_13394.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13392"
+  },
+  {
+    "sirs_id": 1396,
+    "type": "Аналогия",
+    "complexity": "Простые",
+    "instruction": "Вставь нужную фигуру вместо знака вопроса",
+    "instruction_audio": "audio/self_work/q_1396_instruction.wav",
+    "image": "tasks/self_work/1396/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13395",
+        "image": "tasks/self_work/1396/opt_13395.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13396",
+        "image": "tasks/self_work/1396/opt_13396.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13397",
+        "image": "tasks/self_work/1396/opt_13397.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13398",
+        "image": "tasks/self_work/1396/opt_13398.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13395"
+  },
+  {
+    "sirs_id": 1397,
+    "type": "Аналогия",
+    "complexity": "Простые",
+    "instruction": "Вставь нужную фигуру вместо знака вопроса",
+    "instruction_audio": "audio/self_work/q_1397_instruction.wav",
+    "image": "tasks/self_work/1397/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13399",
+        "image": "tasks/self_work/1397/opt_13399.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13400",
+        "image": "tasks/self_work/1397/opt_13400.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13401",
+        "image": "tasks/self_work/1397/opt_13401.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13402",
+        "image": "tasks/self_work/1397/opt_13402.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13400"
+  },
+  {
+    "sirs_id": 1398,
+    "type": "Аналогия",
+    "complexity": "Сложные",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1398_instruction.wav",
+    "image": "tasks/self_work/1398/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13455",
+        "image": "tasks/self_work/1398/opt_13455.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13456",
+        "image": "tasks/self_work/1398/opt_13456.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13457",
+        "image": "tasks/self_work/1398/opt_13457.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13458",
+        "image": "tasks/self_work/1398/opt_13458.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13458"
+  },
+  {
+    "sirs_id": 1399,
+    "type": "Аналогия",
+    "complexity": "Сложные",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1399_instruction.wav",
+    "image": "tasks/self_work/1399/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13459",
+        "image": "tasks/self_work/1399/opt_13459.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13460",
+        "image": "tasks/self_work/1399/opt_13460.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13461",
+        "image": "tasks/self_work/1399/opt_13461.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13462",
+        "image": "tasks/self_work/1399/opt_13462.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13460"
+  },
+  {
+    "sirs_id": 1400,
+    "type": "Аналогия",
+    "complexity": "Сложные",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1400_instruction.wav",
+    "image": "tasks/self_work/1400/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12683",
+        "image": "tasks/self_work/1400/opt_12683.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12684",
+        "image": "tasks/self_work/1400/opt_12684.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12685",
+        "image": "tasks/self_work/1400/opt_12685.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12686",
+        "image": "tasks/self_work/1400/opt_12686.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12683"
+  },
+  {
+    "sirs_id": 1401,
+    "type": "Аналогия",
+    "complexity": "Сложные",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1401_instruction.wav",
+    "image": "tasks/self_work/1401/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12687",
+        "image": "tasks/self_work/1401/opt_12687.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12688",
+        "image": "tasks/self_work/1401/opt_12688.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12689",
+        "image": "tasks/self_work/1401/opt_12689.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12690",
+        "image": "tasks/self_work/1401/opt_12690.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12690"
+  },
+  {
+    "sirs_id": 1404,
+    "type": "Классификация",
+    "complexity": "Самые простые",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1404_instruction.wav",
+    "image": "tasks/self_work/1404/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13311",
+        "image": "tasks/self_work/1404/opt_13311.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13312",
+        "image": "tasks/self_work/1404/opt_13312.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13313",
+        "image": "tasks/self_work/1404/opt_13313.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13314",
+        "image": "tasks/self_work/1404/opt_13314.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13313"
+  },
+  {
+    "sirs_id": 1405,
+    "type": "Классификация",
+    "complexity": "Самые простые",
+    "instruction": "Вставь нужную фигуру  в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1405_instruction.wav",
+    "image": "tasks/self_work/1405/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13315",
+        "image": "tasks/self_work/1405/opt_13315.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13316",
+        "image": "tasks/self_work/1405/opt_13316.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13317",
+        "image": "tasks/self_work/1405/opt_13317.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13318",
+        "image": "tasks/self_work/1405/opt_13318.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13315"
+  },
+  {
+    "sirs_id": 1406,
+    "type": "Классификация",
+    "complexity": "Самые простые",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1406_instruction.wav",
+    "image": "tasks/self_work/1406/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13319",
+        "image": "tasks/self_work/1406/opt_13319.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13320",
+        "image": "tasks/self_work/1406/opt_13320.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13321",
+        "image": "tasks/self_work/1406/opt_13321.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13322",
+        "image": "tasks/self_work/1406/opt_13322.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13321"
+  },
+  {
+    "sirs_id": 1407,
+    "type": "Классификация",
+    "complexity": "Самые простые",
+    "instruction": "Какие предметы пригодятся тебе зимой?",
+    "instruction_audio": "audio/self_work/q_1407_instruction.wav",
+    "image": "tasks/self_work/1407/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13323",
+        "image": "tasks/self_work/1407/opt_13323.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13324",
+        "image": "tasks/self_work/1407/opt_13324.jpg",
+        "label": "4"
+      },
+      {
+        "id": "13325",
+        "image": "tasks/self_work/1407/opt_13325.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13326",
+        "image": "tasks/self_work/1407/opt_13326.jpg",
+        "label": "5"
+      },
+      {
+        "id": "13327",
+        "image": "tasks/self_work/1407/opt_13327.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13328",
+        "image": "tasks/self_work/1407/opt_13328.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": true,
+    "correct": [
+      "13323",
+      "13325",
+      "13326"
+    ]
+  },
+  {
+    "sirs_id": 1408,
+    "type": "Классификация",
+    "complexity": "Простые",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1408_instruction.wav",
+    "image": "tasks/self_work/1408/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13403",
+        "image": "tasks/self_work/1408/opt_13403.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13404",
+        "image": "tasks/self_work/1408/opt_13404.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13405",
+        "image": "tasks/self_work/1408/opt_13405.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13406",
+        "image": "tasks/self_work/1408/opt_13406.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13406"
+  },
+  {
+    "sirs_id": 1409,
+    "type": "Классификация",
+    "complexity": "Простые",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1409_instruction.wav",
+    "image": "tasks/self_work/1409/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13407",
+        "image": "tasks/self_work/1409/opt_13407.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13408",
+        "image": "tasks/self_work/1409/opt_13408.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13409",
+        "image": "tasks/self_work/1409/opt_13409.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13410",
+        "image": "tasks/self_work/1409/opt_13410.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13409"
+  },
+  {
+    "sirs_id": 1410,
+    "type": "Классификация",
+    "complexity": "Простые",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1410_instruction.wav",
+    "image": "tasks/self_work/1410/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13411",
+        "image": "tasks/self_work/1410/opt_13411.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13412",
+        "image": "tasks/self_work/1410/opt_13412.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13413",
+        "image": "tasks/self_work/1410/opt_13413.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13414",
+        "image": "tasks/self_work/1410/opt_13414.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13413"
+  },
+  {
+    "sirs_id": 1411,
+    "type": "Классификация",
+    "complexity": "Простые",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1411_instruction.wav",
+    "image": "tasks/self_work/1411/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13415",
+        "image": "tasks/self_work/1411/opt_13415.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13416",
+        "image": "tasks/self_work/1411/opt_13416.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13417",
+        "image": "tasks/self_work/1411/opt_13417.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13418",
+        "image": "tasks/self_work/1411/opt_13418.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13418"
+  },
+  {
+    "sirs_id": 1412,
+    "type": "Классификация",
+    "complexity": "Сложные",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1412_instruction.wav",
+    "image": "tasks/self_work/1412/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12725",
+        "image": "tasks/self_work/1412/opt_12725.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12726",
+        "image": "tasks/self_work/1412/opt_12726.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12727",
+        "image": "tasks/self_work/1412/opt_12727.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12728",
+        "image": "tasks/self_work/1412/opt_12728.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12727"
+  },
+  {
+    "sirs_id": 1413,
+    "type": "Классификация",
+    "complexity": "Сложные",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1413_instruction.wav",
+    "image": "tasks/self_work/1413/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12729",
+        "image": "tasks/self_work/1413/opt_12729.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12730",
+        "image": "tasks/self_work/1413/opt_12730.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12731",
+        "image": "tasks/self_work/1413/opt_12731.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12732",
+        "image": "tasks/self_work/1413/opt_12732.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12729"
+  },
+  {
+    "sirs_id": 1414,
+    "type": "Классификация",
+    "complexity": "Сложные",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1414_instruction.wav",
+    "image": "tasks/self_work/1414/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12733",
+        "image": "tasks/self_work/1414/opt_12733.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12734",
+        "image": "tasks/self_work/1414/opt_12734.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12735",
+        "image": "tasks/self_work/1414/opt_12735.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12736",
+        "image": "tasks/self_work/1414/opt_12736.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12735"
+  },
+  {
+    "sirs_id": 1415,
+    "type": "Классификация",
+    "complexity": "Сложные",
+    "instruction": "Вставь нужную фигуру в пустую клетку",
+    "instruction_audio": "audio/self_work/q_1415_instruction.wav",
+    "image": "tasks/self_work/1415/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12737",
+        "image": "tasks/self_work/1415/opt_12737.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12738",
+        "image": "tasks/self_work/1415/opt_12738.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12739",
+        "image": "tasks/self_work/1415/opt_12739.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12740",
+        "image": "tasks/self_work/1415/opt_12740.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12738"
+  },
+  {
+    "sirs_id": 1420,
+    "type": "Различие",
+    "complexity": "Простые",
+    "instruction": "Найди такой же флажок, как на данном рисунке",
+    "instruction_audio": "audio/self_work/q_1420_instruction.wav",
+    "image": "tasks/self_work/1420/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13419",
+        "image": "tasks/self_work/1420/opt_13419.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13420",
+        "image": "tasks/self_work/1420/opt_13420.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13421",
+        "image": "tasks/self_work/1420/opt_13421.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13422",
+        "image": "tasks/self_work/1420/opt_13422.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13421"
+  },
+  {
+    "sirs_id": 1421,
+    "type": "Различие",
+    "complexity": "Простые",
+    "instruction": "Найди варежку, как на данном рисунке",
+    "instruction_audio": "audio/self_work/q_1421_instruction.wav",
+    "image": "tasks/self_work/1421/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13423",
+        "image": "tasks/self_work/1421/opt_13423.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13424",
+        "image": "tasks/self_work/1421/opt_13424.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13425",
+        "image": "tasks/self_work/1421/opt_13425.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13426",
+        "image": "tasks/self_work/1421/opt_13426.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13426"
+  },
+  {
+    "sirs_id": 1422,
+    "type": "Различие",
+    "complexity": "Простые",
+    "instruction": "Найди мяч, как на данном рисунке",
+    "instruction_audio": "audio/self_work/q_1422_instruction.wav",
+    "image": "tasks/self_work/1422/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13427",
+        "image": "tasks/self_work/1422/opt_13427.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13428",
+        "image": "tasks/self_work/1422/opt_13428.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13429",
+        "image": "tasks/self_work/1422/opt_13429.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13430",
+        "image": "tasks/self_work/1422/opt_13430.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13429"
+  },
+  {
+    "sirs_id": 1423,
+    "type": "Различие",
+    "complexity": "Простые",
+    "instruction": "Найди такую же фигуру, как на картинке",
+    "instruction_audio": "audio/self_work/q_1423_instruction.wav",
+    "image": "tasks/self_work/1423/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13431",
+        "image": "tasks/self_work/1423/opt_13431.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13432",
+        "image": "tasks/self_work/1423/opt_13432.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13433",
+        "image": "tasks/self_work/1423/opt_13433.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13434",
+        "image": "tasks/self_work/1423/opt_13434.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13434"
+  },
+  {
+    "sirs_id": 1425,
+    "type": "Различие",
+    "complexity": "Сложные",
+    "instruction": "Найди точно такую же куклу, как на рисунке",
+    "instruction_audio": "audio/self_work/q_1425_instruction.wav",
+    "image": "tasks/self_work/1425/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12781",
+        "image": "tasks/self_work/1425/opt_12781.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12782",
+        "image": "tasks/self_work/1425/opt_12782.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12783",
+        "image": "tasks/self_work/1425/opt_12783.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12784",
+        "image": "tasks/self_work/1425/opt_12784.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12783"
+  },
+  {
+    "sirs_id": 1426,
+    "type": "Различие",
+    "complexity": "Сложные",
+    "instruction": "Найди такую же фигуру, как на картинке",
+    "instruction_audio": "audio/self_work/q_1426_instruction.wav",
+    "image": "tasks/self_work/1426/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12777",
+        "image": "tasks/self_work/1426/opt_12777.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12778",
+        "image": "tasks/self_work/1426/opt_12778.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12779",
+        "image": "tasks/self_work/1426/opt_12779.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12780",
+        "image": "tasks/self_work/1426/opt_12780.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12779"
+  },
+  {
+    "sirs_id": 1427,
+    "type": "Различие",
+    "complexity": "Сложные",
+    "instruction": "Найди такую же фигуру, как на картинке",
+    "instruction_audio": "audio/self_work/q_1427_instruction.wav",
+    "image": "tasks/self_work/1427/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12785",
+        "image": "tasks/self_work/1427/opt_12785.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12786",
+        "image": "tasks/self_work/1427/opt_12786.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12787",
+        "image": "tasks/self_work/1427/opt_12787.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12788",
+        "image": "tasks/self_work/1427/opt_12788.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12788"
+  },
+  {
+    "sirs_id": 1428,
+    "type": "Родственные связи",
+    "complexity": "Самые простые",
+    "instruction": "Какой хвост подходит данному животному?",
+    "instruction_audio": "audio/self_work/q_1428_instruction.wav",
+    "image": "tasks/self_work/1428/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13345",
+        "image": "tasks/self_work/1428/opt_13345.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13346",
+        "image": "tasks/self_work/1428/opt_13346.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13347",
+        "image": "tasks/self_work/1428/opt_13347.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13348",
+        "image": "tasks/self_work/1428/opt_13348.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13347"
+  },
+  {
+    "sirs_id": 1429,
+    "type": "Родственные связи",
+    "complexity": "Самые простые",
+    "instruction": "Какой хвост подходит данному животному?",
+    "instruction_audio": "audio/self_work/q_1429_instruction.wav",
+    "image": "tasks/self_work/1429/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13349",
+        "image": "tasks/self_work/1429/opt_13349.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13350",
+        "image": "tasks/self_work/1429/opt_13350.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13351",
+        "image": "tasks/self_work/1429/opt_13351.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13352",
+        "image": "tasks/self_work/1429/opt_13352.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13350"
+  },
+  {
+    "sirs_id": 1430,
+    "type": "Родственные связи",
+    "complexity": "Самые простые",
+    "instruction": "Какой хвост подходит данному животному?",
+    "instruction_audio": "audio/self_work/q_1430_instruction.wav",
+    "image": "tasks/self_work/1430/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13353",
+        "image": "tasks/self_work/1430/opt_13353.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13354",
+        "image": "tasks/self_work/1430/opt_13354.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13355",
+        "image": "tasks/self_work/1430/opt_13355.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13356",
+        "image": "tasks/self_work/1430/opt_13356.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13353"
+  },
+  {
+    "sirs_id": 1431,
+    "type": "Родственные связи",
+    "complexity": "Самые простые",
+    "instruction": "Какой хвост подходит данному животному?",
+    "instruction_audio": "audio/self_work/q_1431_instruction.wav",
+    "image": "tasks/self_work/1431/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12801",
+        "image": "tasks/self_work/1431/opt_12801.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12802",
+        "image": "tasks/self_work/1431/opt_12802.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12803",
+        "image": "tasks/self_work/1431/opt_12803.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12804",
+        "image": "tasks/self_work/1431/opt_12804.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12804"
+  },
+  {
+    "sirs_id": 1432,
+    "type": "Родственные связи",
+    "complexity": "Простые",
+    "instruction": "Какую фигуру нужно поместить в круг?",
+    "instruction_audio": "audio/self_work/q_1432_instruction.wav",
+    "image": "tasks/self_work/1432/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13435",
+        "image": "tasks/self_work/1432/opt_13435.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13436",
+        "image": "tasks/self_work/1432/opt_13436.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13437",
+        "image": "tasks/self_work/1432/opt_13437.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13438",
+        "image": "tasks/self_work/1432/opt_13438.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13438"
+  },
+  {
+    "sirs_id": 1433,
+    "type": "Родственные связи",
+    "complexity": "Простые",
+    "instruction": "Какую фигуру нужно поместить в круг?",
+    "instruction_audio": "audio/self_work/q_1433_instruction.wav",
+    "image": "tasks/self_work/1433/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13439",
+        "image": "tasks/self_work/1433/opt_13439.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13440",
+        "image": "tasks/self_work/1433/opt_13440.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13441",
+        "image": "tasks/self_work/1433/opt_13441.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13442",
+        "image": "tasks/self_work/1433/opt_13442.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13441"
+  },
+  {
+    "sirs_id": 1435,
+    "type": "Родственные связи",
+    "complexity": "Простые",
+    "instruction": "Какую фигуру нужно поместить в круг?",
+    "instruction_audio": "audio/self_work/q_1435_instruction.wav",
+    "image": "tasks/self_work/1435/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12817",
+        "image": "tasks/self_work/1435/opt_12817.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12818",
+        "image": "tasks/self_work/1435/opt_12818.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12819",
+        "image": "tasks/self_work/1435/opt_12819.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12820",
+        "image": "tasks/self_work/1435/opt_12820.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12817"
+  },
+  {
+    "sirs_id": 1436,
+    "type": "Родственные связи",
+    "complexity": "Простые",
+    "instruction": "Какую фигуру нужно поместить в круг?",
+    "instruction_audio": "audio/self_work/q_1436_instruction.wav",
+    "image": "tasks/self_work/1436/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12821",
+        "image": "tasks/self_work/1436/opt_12821.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12822",
+        "image": "tasks/self_work/1436/opt_12822.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12823",
+        "image": "tasks/self_work/1436/opt_12823.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12824",
+        "image": "tasks/self_work/1436/opt_12824.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12822"
+  },
+  {
+    "sirs_id": 1437,
+    "type": "Родственные связи",
+    "complexity": "Сложные",
+    "instruction": "Какая замочная скважина подходит к этому ключу?",
+    "instruction_audio": "audio/self_work/q_1437_instruction.wav",
+    "image": "tasks/self_work/1437/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12825",
+        "image": "tasks/self_work/1437/opt_12825.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12826",
+        "image": "tasks/self_work/1437/opt_12826.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12827",
+        "image": "tasks/self_work/1437/opt_12827.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12828",
+        "image": "tasks/self_work/1437/opt_12828.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12827"
+  },
+  {
+    "sirs_id": 1438,
+    "type": "Родственные связи",
+    "complexity": "Сложные",
+    "instruction": "Какая замочная скважина подходит к этому ключу?",
+    "instruction_audio": "audio/self_work/q_1438_instruction.wav",
+    "image": "tasks/self_work/1438/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12829",
+        "image": "tasks/self_work/1438/opt_12829.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12830",
+        "image": "tasks/self_work/1438/opt_12830.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12831",
+        "image": "tasks/self_work/1438/opt_12831.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12832",
+        "image": "tasks/self_work/1438/opt_12832.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12829"
+  },
+  {
+    "sirs_id": 1439,
+    "type": "Родственные связи",
+    "complexity": "Сложные",
+    "instruction": "Какая замочная скважина подходит к этому ключу?",
+    "instruction_audio": "audio/self_work/q_1439_instruction.wav",
+    "image": "tasks/self_work/1439/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12833",
+        "image": "tasks/self_work/1439/opt_12833.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12834",
+        "image": "tasks/self_work/1439/opt_12834.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12835",
+        "image": "tasks/self_work/1439/opt_12835.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12836",
+        "image": "tasks/self_work/1439/opt_12836.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12834"
+  },
+  {
+    "sirs_id": 1441,
+    "type": "Сравнение",
+    "complexity": "Самые простые",
+    "instruction": "Найди недостающую часть коврика",
+    "instruction_audio": "audio/self_work/q_1441_instruction.wav",
+    "image": "tasks/self_work/1441/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13357",
+        "image": "tasks/self_work/1441/opt_13357.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13358",
+        "image": "tasks/self_work/1441/opt_13358.jpg",
+        "label": "4"
+      },
+      {
+        "id": "13359",
+        "image": "tasks/self_work/1441/opt_13359.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13360",
+        "image": "tasks/self_work/1441/opt_13360.jpg",
+        "label": "5"
+      },
+      {
+        "id": "13361",
+        "image": "tasks/self_work/1441/opt_13361.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13362",
+        "image": "tasks/self_work/1441/opt_13362.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "13362"
+  },
+  {
+    "sirs_id": 1442,
+    "type": "Сравнение",
+    "complexity": "Самые простые",
+    "instruction": "Найди недостающую часть коврика",
+    "instruction_audio": "audio/self_work/q_1442_instruction.wav",
+    "image": "tasks/self_work/1442/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13381",
+        "image": "tasks/self_work/1442/opt_13381.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13382",
+        "image": "tasks/self_work/1442/opt_13382.jpg",
+        "label": "4"
+      },
+      {
+        "id": "13383",
+        "image": "tasks/self_work/1442/opt_13383.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13384",
+        "image": "tasks/self_work/1442/opt_13384.jpg",
+        "label": "5"
+      },
+      {
+        "id": "13385",
+        "image": "tasks/self_work/1442/opt_13385.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13386",
+        "image": "tasks/self_work/1442/opt_13386.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "13382"
+  },
+  {
+    "sirs_id": 1443,
+    "type": "Сравнение",
+    "complexity": "Самые простые",
+    "instruction": "Найди недостающую часть коврика",
+    "instruction_audio": "audio/self_work/q_1443_instruction.wav",
+    "image": "tasks/self_work/1443/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13377",
+        "image": "tasks/self_work/1443/opt_13377.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13378",
+        "image": "tasks/self_work/1443/opt_13378.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13379",
+        "image": "tasks/self_work/1443/opt_13379.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13380",
+        "image": "tasks/self_work/1443/opt_13380.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13379"
+  },
+  {
+    "sirs_id": 1444,
+    "type": "Сравнение",
+    "complexity": "Самые простые",
+    "instruction": "Найди недостающую часть коврика",
+    "instruction_audio": "audio/self_work/q_1444_instruction.wav",
+    "image": "tasks/self_work/1444/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13373",
+        "image": "tasks/self_work/1444/opt_13373.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13374",
+        "image": "tasks/self_work/1444/opt_13374.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13375",
+        "image": "tasks/self_work/1444/opt_13375.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13376",
+        "image": "tasks/self_work/1444/opt_13376.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13375"
+  },
+  {
+    "sirs_id": 1445,
+    "type": "Сравнение",
+    "complexity": "Простые",
+    "instruction": "Найди недостающую часть предмета",
+    "instruction_audio": "audio/self_work/q_1445_instruction.wav",
+    "image": "tasks/self_work/1445/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13443",
+        "image": "tasks/self_work/1445/opt_13443.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13444",
+        "image": "tasks/self_work/1445/opt_13444.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13445",
+        "image": "tasks/self_work/1445/opt_13445.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13446",
+        "image": "tasks/self_work/1445/opt_13446.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13444"
+  },
+  {
+    "sirs_id": 1446,
+    "type": "Сравнение",
+    "complexity": "Простые",
+    "instruction": "Найди недостающую часть предмета",
+    "instruction_audio": "audio/self_work/q_1446_instruction.wav",
+    "image": "tasks/self_work/1446/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13447",
+        "image": "tasks/self_work/1446/opt_13447.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13448",
+        "image": "tasks/self_work/1446/opt_13448.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13449",
+        "image": "tasks/self_work/1446/opt_13449.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13450",
+        "image": "tasks/self_work/1446/opt_13450.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13448"
+  },
+  {
+    "sirs_id": 1447,
+    "type": "Сравнение",
+    "complexity": "Простые",
+    "instruction": "Найди недостающую часть предмета",
+    "instruction_audio": "audio/self_work/q_1447_instruction.wav",
+    "image": "tasks/self_work/1447/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13451",
+        "image": "tasks/self_work/1447/opt_13451.jpg",
+        "label": "1"
+      },
+      {
+        "id": "13452",
+        "image": "tasks/self_work/1447/opt_13452.jpg",
+        "label": "3"
+      },
+      {
+        "id": "13453",
+        "image": "tasks/self_work/1447/opt_13453.jpg",
+        "label": "2"
+      },
+      {
+        "id": "13454",
+        "image": "tasks/self_work/1447/opt_13454.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13453"
+  },
+  {
+    "sirs_id": 1449,
+    "type": "Сравнение",
+    "complexity": "Сложные",
+    "instruction": "Найди недостающую часть предмета",
+    "instruction_audio": "audio/self_work/q_1449_instruction.wav",
+    "image": "tasks/self_work/1449/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12873",
+        "image": "tasks/self_work/1449/opt_12873.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12874",
+        "image": "tasks/self_work/1449/opt_12874.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12875",
+        "image": "tasks/self_work/1449/opt_12875.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12876",
+        "image": "tasks/self_work/1449/opt_12876.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12875"
+  },
+  {
+    "sirs_id": 1450,
+    "type": "Сравнение",
+    "complexity": "Сложные",
+    "instruction": "Найди недостающую часть предмета",
+    "instruction_audio": "audio/self_work/q_1450_instruction.wav",
+    "image": "tasks/self_work/1450/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12877",
+        "image": "tasks/self_work/1450/opt_12877.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12878",
+        "image": "tasks/self_work/1450/opt_12878.jpg",
+        "label": "4"
+      },
+      {
+        "id": "12879",
+        "image": "tasks/self_work/1450/opt_12879.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12880",
+        "image": "tasks/self_work/1450/opt_12880.jpg",
+        "label": "5"
+      },
+      {
+        "id": "12881",
+        "image": "tasks/self_work/1450/opt_12881.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12882",
+        "image": "tasks/self_work/1450/opt_12882.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "12881"
+  },
+  {
+    "sirs_id": 1451,
+    "type": "Сравнение",
+    "complexity": "Сложные",
+    "instruction": "Найди недостающую часть предмета",
+    "instruction_audio": "audio/self_work/q_1451_instruction.wav",
+    "image": "tasks/self_work/1451/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12883",
+        "image": "tasks/self_work/1451/opt_12883.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12884",
+        "image": "tasks/self_work/1451/opt_12884.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12885",
+        "image": "tasks/self_work/1451/opt_12885.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12886",
+        "image": "tasks/self_work/1451/opt_12886.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12886"
+  },
+  {
+    "sirs_id": 1452,
+    "type": "Сравнение",
+    "complexity": "Сложные",
+    "instruction": "Найди недостающую часть предмета",
+    "instruction_audio": "audio/self_work/q_1452_instruction.wav",
+    "image": "tasks/self_work/1452/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12887",
+        "image": "tasks/self_work/1452/opt_12887.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12888",
+        "image": "tasks/self_work/1452/opt_12888.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12889",
+        "image": "tasks/self_work/1452/opt_12889.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12890",
+        "image": "tasks/self_work/1452/opt_12890.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12888"
+  },
+  {
+    "sirs_id": 3654,
+    "type": "Признаки в образах",
+    "complexity": "Самые простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3654_instruction.wav",
+    "image": "tasks/self_work/3654/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30686",
+        "image": "tasks/self_work/3654/opt_30686.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30687",
+        "image": "tasks/self_work/3654/opt_30687.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30688",
+        "image": "tasks/self_work/3654/opt_30688.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30689",
+        "image": "tasks/self_work/3654/opt_30689.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30690",
+        "image": "tasks/self_work/3654/opt_30690.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30691",
+        "image": "tasks/self_work/3654/opt_30691.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30686"
+  },
+  {
+    "sirs_id": 3655,
+    "type": "Признаки в образах",
+    "complexity": "Самые простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3655_instruction.wav",
+    "image": "tasks/self_work/3655/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30692",
+        "image": "tasks/self_work/3655/opt_30692.jpg",
+        "label": "6"
+      },
+      {
+        "id": "30693",
+        "image": "tasks/self_work/3655/opt_30693.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30694",
+        "image": "tasks/self_work/3655/opt_30694.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30695",
+        "image": "tasks/self_work/3655/opt_30695.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30696",
+        "image": "tasks/self_work/3655/opt_30696.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30697",
+        "image": "tasks/self_work/3655/opt_30697.jpg",
+        "label": "1"
+      }
+    ],
+    "multiple": false,
+    "correct": "30692"
+  },
+  {
+    "sirs_id": 3656,
+    "type": "Признаки в образах",
+    "complexity": "Самые простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3656_instruction.wav",
+    "image": "tasks/self_work/3656/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30704",
+        "image": "tasks/self_work/3656/opt_30704.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30705",
+        "image": "tasks/self_work/3656/opt_30705.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30706",
+        "image": "tasks/self_work/3656/opt_30706.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30707",
+        "image": "tasks/self_work/3656/opt_30707.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30708",
+        "image": "tasks/self_work/3656/opt_30708.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30709",
+        "image": "tasks/self_work/3656/opt_30709.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30704"
+  },
+  {
+    "sirs_id": 3657,
+    "type": "Признаки в образах",
+    "complexity": "Самые простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3657_instruction.wav",
+    "image": "tasks/self_work/3657/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "31079",
+        "image": "tasks/self_work/3657/opt_31079.jpg",
+        "label": "1"
+      },
+      {
+        "id": "31080",
+        "image": "tasks/self_work/3657/opt_31080.jpg",
+        "label": "2"
+      },
+      {
+        "id": "31081",
+        "image": "tasks/self_work/3657/opt_31081.jpg",
+        "label": "3"
+      },
+      {
+        "id": "31082",
+        "image": "tasks/self_work/3657/opt_31082.jpg",
+        "label": "4"
+      },
+      {
+        "id": "31083",
+        "image": "tasks/self_work/3657/opt_31083.jpg",
+        "label": "5"
+      },
+      {
+        "id": "31084",
+        "image": "tasks/self_work/3657/opt_31084.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "31079"
+  },
+  {
+    "sirs_id": 3658,
+    "type": "Признаки в образах",
+    "complexity": "Самые простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3658_instruction.wav",
+    "image": "tasks/self_work/3658/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30716",
+        "image": "tasks/self_work/3658/opt_30716.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30717",
+        "image": "tasks/self_work/3658/opt_30717.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30718",
+        "image": "tasks/self_work/3658/opt_30718.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30719",
+        "image": "tasks/self_work/3658/opt_30719.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30720",
+        "image": "tasks/self_work/3658/opt_30720.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30721",
+        "image": "tasks/self_work/3658/opt_30721.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30716"
+  },
+  {
+    "sirs_id": 3659,
+    "type": "Признаки в образах",
+    "complexity": "Самые простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3659_instruction.wav",
+    "image": "tasks/self_work/3659/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30722",
+        "image": "tasks/self_work/3659/opt_30722.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30723",
+        "image": "tasks/self_work/3659/opt_30723.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30724",
+        "image": "tasks/self_work/3659/opt_30724.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30725",
+        "image": "tasks/self_work/3659/opt_30725.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30726",
+        "image": "tasks/self_work/3659/opt_30726.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30727",
+        "image": "tasks/self_work/3659/opt_30727.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30722"
+  },
+  {
+    "sirs_id": 3660,
+    "type": "Признаки в образах",
+    "complexity": "Самые простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3660_instruction.wav",
+    "image": "tasks/self_work/3660/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30728",
+        "image": "tasks/self_work/3660/opt_30728.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30729",
+        "image": "tasks/self_work/3660/opt_30729.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30730",
+        "image": "tasks/self_work/3660/opt_30730.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30731",
+        "image": "tasks/self_work/3660/opt_30731.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30732",
+        "image": "tasks/self_work/3660/opt_30732.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30733",
+        "image": "tasks/self_work/3660/opt_30733.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30728"
+  },
+  {
+    "sirs_id": 3661,
+    "type": "Признаки в образах",
+    "complexity": "Самые простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3661_instruction.wav",
+    "image": "tasks/self_work/3661/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30734",
+        "image": "tasks/self_work/3661/opt_30734.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30735",
+        "image": "tasks/self_work/3661/opt_30735.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30736",
+        "image": "tasks/self_work/3661/opt_30736.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30737",
+        "image": "tasks/self_work/3661/opt_30737.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30738",
+        "image": "tasks/self_work/3661/opt_30738.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30739",
+        "image": "tasks/self_work/3661/opt_30739.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30734"
+  },
+  {
+    "sirs_id": 3662,
+    "type": "Признаки в образах",
+    "complexity": "Самые простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3662_instruction.wav",
+    "image": "tasks/self_work/3662/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30740",
+        "image": "tasks/self_work/3662/opt_30740.jpg",
+        "label": "6"
+      },
+      {
+        "id": "30741",
+        "image": "tasks/self_work/3662/opt_30741.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30742",
+        "image": "tasks/self_work/3662/opt_30742.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30743",
+        "image": "tasks/self_work/3662/opt_30743.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30744",
+        "image": "tasks/self_work/3662/opt_30744.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30745",
+        "image": "tasks/self_work/3662/opt_30745.jpg",
+        "label": "1"
+      }
+    ],
+    "multiple": false,
+    "correct": "30740"
+  },
+  {
+    "sirs_id": 3663,
+    "type": "Признаки в образах",
+    "complexity": "Самые простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3663_instruction.wav",
+    "image": "tasks/self_work/3663/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30746",
+        "image": "tasks/self_work/3663/opt_30746.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30747",
+        "image": "tasks/self_work/3663/opt_30747.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30748",
+        "image": "tasks/self_work/3663/opt_30748.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30749",
+        "image": "tasks/self_work/3663/opt_30749.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30750",
+        "image": "tasks/self_work/3663/opt_30750.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30751",
+        "image": "tasks/self_work/3663/opt_30751.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30746"
+  },
+  {
+    "sirs_id": 3664,
+    "type": "Признаки в образах",
+    "complexity": "Самые простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3664_instruction.wav",
+    "image": "tasks/self_work/3664/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30752",
+        "image": "tasks/self_work/3664/opt_30752.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30753",
+        "image": "tasks/self_work/3664/opt_30753.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30754",
+        "image": "tasks/self_work/3664/opt_30754.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30755",
+        "image": "tasks/self_work/3664/opt_30755.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30756",
+        "image": "tasks/self_work/3664/opt_30756.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30757",
+        "image": "tasks/self_work/3664/opt_30757.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30752"
+  },
+  {
+    "sirs_id": 3665,
+    "type": "Признаки в образах",
+    "complexity": "Самые простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3665_instruction.wav",
+    "image": "tasks/self_work/3665/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30758",
+        "image": "tasks/self_work/3665/opt_30758.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30759",
+        "image": "tasks/self_work/3665/opt_30759.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30760",
+        "image": "tasks/self_work/3665/opt_30760.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30761",
+        "image": "tasks/self_work/3665/opt_30761.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30762",
+        "image": "tasks/self_work/3665/opt_30762.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30763",
+        "image": "tasks/self_work/3665/opt_30763.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30758"
+  },
+  {
+    "sirs_id": 3666,
+    "type": "Признаки в образах",
+    "complexity": "Самые простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3666_instruction.wav",
+    "image": "tasks/self_work/3666/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30764",
+        "image": "tasks/self_work/3666/opt_30764.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30765",
+        "image": "tasks/self_work/3666/opt_30765.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30766",
+        "image": "tasks/self_work/3666/opt_30766.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30767",
+        "image": "tasks/self_work/3666/opt_30767.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30768",
+        "image": "tasks/self_work/3666/opt_30768.jpg",
+        "label": "6"
+      },
+      {
+        "id": "30769",
+        "image": "tasks/self_work/3666/opt_30769.jpg",
+        "label": "1"
+      }
+    ],
+    "multiple": false,
+    "correct": "30764"
+  },
+  {
+    "sirs_id": 3667,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3667_instruction.wav",
+    "image": "tasks/self_work/3667/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30770",
+        "image": "tasks/self_work/3667/opt_30770.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30771",
+        "image": "tasks/self_work/3667/opt_30771.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30772",
+        "image": "tasks/self_work/3667/opt_30772.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30773",
+        "image": "tasks/self_work/3667/opt_30773.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30774",
+        "image": "tasks/self_work/3667/opt_30774.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30775",
+        "image": "tasks/self_work/3667/opt_30775.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30770"
+  },
+  {
+    "sirs_id": 3668,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3668_instruction.wav",
+    "image": "tasks/self_work/3668/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30776",
+        "image": "tasks/self_work/3668/opt_30776.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30777",
+        "image": "tasks/self_work/3668/opt_30777.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30778",
+        "image": "tasks/self_work/3668/opt_30778.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30779",
+        "image": "tasks/self_work/3668/opt_30779.jpg",
+        "label": "6"
+      },
+      {
+        "id": "30780",
+        "image": "tasks/self_work/3668/opt_30780.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30781",
+        "image": "tasks/self_work/3668/opt_30781.jpg",
+        "label": "5"
+      }
+    ],
+    "multiple": false,
+    "correct": "30776"
+  },
+  {
+    "sirs_id": 3669,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3669_instruction.wav",
+    "image": "tasks/self_work/3669/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30782",
+        "image": "tasks/self_work/3669/opt_30782.jpg",
+        "label": "6"
+      },
+      {
+        "id": "30783",
+        "image": "tasks/self_work/3669/opt_30783.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30784",
+        "image": "tasks/self_work/3669/opt_30784.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30785",
+        "image": "tasks/self_work/3669/opt_30785.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30786",
+        "image": "tasks/self_work/3669/opt_30786.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30787",
+        "image": "tasks/self_work/3669/opt_30787.jpg",
+        "label": "1"
+      }
+    ],
+    "multiple": false,
+    "correct": "30782"
+  },
+  {
+    "sirs_id": 3670,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3670_instruction.wav",
+    "image": "tasks/self_work/3670/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30788",
+        "image": "tasks/self_work/3670/opt_30788.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30789",
+        "image": "tasks/self_work/3670/opt_30789.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30790",
+        "image": "tasks/self_work/3670/opt_30790.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30791",
+        "image": "tasks/self_work/3670/opt_30791.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30792",
+        "image": "tasks/self_work/3670/opt_30792.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30793",
+        "image": "tasks/self_work/3670/opt_30793.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30788"
+  },
+  {
+    "sirs_id": 3671,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3671_instruction.wav",
+    "image": "tasks/self_work/3671/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30794",
+        "image": "tasks/self_work/3671/opt_30794.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30795",
+        "image": "tasks/self_work/3671/opt_30795.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30796",
+        "image": "tasks/self_work/3671/opt_30796.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30797",
+        "image": "tasks/self_work/3671/opt_30797.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30798",
+        "image": "tasks/self_work/3671/opt_30798.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30799",
+        "image": "tasks/self_work/3671/opt_30799.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30794"
+  },
+  {
+    "sirs_id": 3672,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3672_instruction.wav",
+    "image": "tasks/self_work/3672/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30800",
+        "image": "tasks/self_work/3672/opt_30800.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30801",
+        "image": "tasks/self_work/3672/opt_30801.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30802",
+        "image": "tasks/self_work/3672/opt_30802.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30803",
+        "image": "tasks/self_work/3672/opt_30803.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30804",
+        "image": "tasks/self_work/3672/opt_30804.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30805",
+        "image": "tasks/self_work/3672/opt_30805.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30800"
+  },
+  {
+    "sirs_id": 3673,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3673_instruction.wav",
+    "image": "tasks/self_work/3673/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30806",
+        "image": "tasks/self_work/3673/opt_30806.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30807",
+        "image": "tasks/self_work/3673/opt_30807.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30808",
+        "image": "tasks/self_work/3673/opt_30808.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30809",
+        "image": "tasks/self_work/3673/opt_30809.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30810",
+        "image": "tasks/self_work/3673/opt_30810.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30811",
+        "image": "tasks/self_work/3673/opt_30811.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30806"
+  },
+  {
+    "sirs_id": 3674,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3674_instruction.wav",
+    "image": "tasks/self_work/3674/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30812",
+        "image": "tasks/self_work/3674/opt_30812.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30813",
+        "image": "tasks/self_work/3674/opt_30813.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30814",
+        "image": "tasks/self_work/3674/opt_30814.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30815",
+        "image": "tasks/self_work/3674/opt_30815.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30816",
+        "image": "tasks/self_work/3674/opt_30816.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30817",
+        "image": "tasks/self_work/3674/opt_30817.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30812"
+  },
+  {
+    "sirs_id": 3676,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3676_instruction.wav",
+    "image": "tasks/self_work/3676/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30821",
+        "image": "tasks/self_work/3676/opt_30821.jpg",
+        "label": "6"
+      },
+      {
+        "id": "30822",
+        "image": "tasks/self_work/3676/opt_30822.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30823",
+        "image": "tasks/self_work/3676/opt_30823.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30824",
+        "image": "tasks/self_work/3676/opt_30824.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30825",
+        "image": "tasks/self_work/3676/opt_30825.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30826",
+        "image": "tasks/self_work/3676/opt_30826.jpg",
+        "label": "1"
+      }
+    ],
+    "multiple": false,
+    "correct": "30821"
+  },
+  {
+    "sirs_id": 3677,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3677_instruction.wav",
+    "image": "tasks/self_work/3677/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30827",
+        "image": "tasks/self_work/3677/opt_30827.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30828",
+        "image": "tasks/self_work/3677/opt_30828.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30829",
+        "image": "tasks/self_work/3677/opt_30829.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30830",
+        "image": "tasks/self_work/3677/opt_30830.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30831",
+        "image": "tasks/self_work/3677/opt_30831.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30832",
+        "image": "tasks/self_work/3677/opt_30832.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30827"
+  },
+  {
+    "sirs_id": 3678,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3678_instruction.wav",
+    "image": "tasks/self_work/3678/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30833",
+        "image": "tasks/self_work/3678/opt_30833.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30834",
+        "image": "tasks/self_work/3678/opt_30834.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30835",
+        "image": "tasks/self_work/3678/opt_30835.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30836",
+        "image": "tasks/self_work/3678/opt_30836.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30837",
+        "image": "tasks/self_work/3678/opt_30837.jpg",
+        "label": "6"
+      },
+      {
+        "id": "30838",
+        "image": "tasks/self_work/3678/opt_30838.jpg",
+        "label": "1"
+      }
+    ],
+    "multiple": false,
+    "correct": "30833"
+  },
+  {
+    "sirs_id": 3679,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3679_instruction.wav",
+    "image": "tasks/self_work/3679/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30839",
+        "image": "tasks/self_work/3679/opt_30839.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30840",
+        "image": "tasks/self_work/3679/opt_30840.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30841",
+        "image": "tasks/self_work/3679/opt_30841.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30842",
+        "image": "tasks/self_work/3679/opt_30842.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30843",
+        "image": "tasks/self_work/3679/opt_30843.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30844",
+        "image": "tasks/self_work/3679/opt_30844.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30839"
+  },
+  {
+    "sirs_id": 3680,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3680_instruction.wav",
+    "image": "tasks/self_work/3680/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30845",
+        "image": "tasks/self_work/3680/opt_30845.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30846",
+        "image": "tasks/self_work/3680/opt_30846.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30847",
+        "image": "tasks/self_work/3680/opt_30847.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30848",
+        "image": "tasks/self_work/3680/opt_30848.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30849",
+        "image": "tasks/self_work/3680/opt_30849.jpg",
+        "label": "6"
+      },
+      {
+        "id": "30850",
+        "image": "tasks/self_work/3680/opt_30850.jpg",
+        "label": "5"
+      }
+    ],
+    "multiple": false,
+    "correct": "30845"
+  },
+  {
+    "sirs_id": 3681,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3681_instruction.wav",
+    "image": "tasks/self_work/3681/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "31031",
+        "image": "tasks/self_work/3681/opt_31031.jpg",
+        "label": "1"
+      },
+      {
+        "id": "31032",
+        "image": "tasks/self_work/3681/opt_31032.jpg",
+        "label": "2"
+      },
+      {
+        "id": "31033",
+        "image": "tasks/self_work/3681/opt_31033.jpg",
+        "label": "3"
+      },
+      {
+        "id": "31034",
+        "image": "tasks/self_work/3681/opt_31034.jpg",
+        "label": "4"
+      },
+      {
+        "id": "31035",
+        "image": "tasks/self_work/3681/opt_31035.jpg",
+        "label": "5"
+      },
+      {
+        "id": "31036",
+        "image": "tasks/self_work/3681/opt_31036.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "31034"
+  },
+  {
+    "sirs_id": 3682,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3682_instruction.wav",
+    "image": "tasks/self_work/3682/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30857",
+        "image": "tasks/self_work/3682/opt_30857.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30858",
+        "image": "tasks/self_work/3682/opt_30858.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30859",
+        "image": "tasks/self_work/3682/opt_30859.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30860",
+        "image": "tasks/self_work/3682/opt_30860.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30861",
+        "image": "tasks/self_work/3682/opt_30861.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30862",
+        "image": "tasks/self_work/3682/opt_30862.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30859"
+  },
+  {
+    "sirs_id": 3683,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3683_instruction.wav",
+    "image": "tasks/self_work/3683/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30863",
+        "image": "tasks/self_work/3683/opt_30863.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30864",
+        "image": "tasks/self_work/3683/opt_30864.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30865",
+        "image": "tasks/self_work/3683/opt_30865.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30866",
+        "image": "tasks/self_work/3683/opt_30866.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30867",
+        "image": "tasks/self_work/3683/opt_30867.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30868",
+        "image": "tasks/self_work/3683/opt_30868.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30863"
+  },
+  {
+    "sirs_id": 3684,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3684_instruction.wav",
+    "image": "tasks/self_work/3684/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30869",
+        "image": "tasks/self_work/3684/opt_30869.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30870",
+        "image": "tasks/self_work/3684/opt_30870.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30871",
+        "image": "tasks/self_work/3684/opt_30871.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30872",
+        "image": "tasks/self_work/3684/opt_30872.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30873",
+        "image": "tasks/self_work/3684/opt_30873.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30874",
+        "image": "tasks/self_work/3684/opt_30874.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30869"
+  },
+  {
+    "sirs_id": 3685,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3685_instruction.wav",
+    "image": "tasks/self_work/3685/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30875",
+        "image": "tasks/self_work/3685/opt_30875.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30876",
+        "image": "tasks/self_work/3685/opt_30876.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30877",
+        "image": "tasks/self_work/3685/opt_30877.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30878",
+        "image": "tasks/self_work/3685/opt_30878.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30879",
+        "image": "tasks/self_work/3685/opt_30879.jpg",
+        "label": "6"
+      },
+      {
+        "id": "30880",
+        "image": "tasks/self_work/3685/opt_30880.jpg",
+        "label": "1"
+      }
+    ],
+    "multiple": false,
+    "correct": "30875"
+  },
+  {
+    "sirs_id": 3686,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3686_instruction.wav",
+    "image": "tasks/self_work/3686/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30881",
+        "image": "tasks/self_work/3686/opt_30881.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30882",
+        "image": "tasks/self_work/3686/opt_30882.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30883",
+        "image": "tasks/self_work/3686/opt_30883.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30884",
+        "image": "tasks/self_work/3686/opt_30884.jpg",
+        "label": "6"
+      },
+      {
+        "id": "30885",
+        "image": "tasks/self_work/3686/opt_30885.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30886",
+        "image": "tasks/self_work/3686/opt_30886.jpg",
+        "label": "2"
+      }
+    ],
+    "multiple": false,
+    "correct": "30881"
+  },
+  {
+    "sirs_id": 3687,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3687_instruction.wav",
+    "image": "tasks/self_work/3687/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30887",
+        "image": "tasks/self_work/3687/opt_30887.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30888",
+        "image": "tasks/self_work/3687/opt_30888.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30889",
+        "image": "tasks/self_work/3687/opt_30889.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30890",
+        "image": "tasks/self_work/3687/opt_30890.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30891",
+        "image": "tasks/self_work/3687/opt_30891.jpg",
+        "label": "6"
+      },
+      {
+        "id": "30892",
+        "image": "tasks/self_work/3687/opt_30892.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "30887"
+  },
+  {
+    "sirs_id": 3688,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3688_instruction.wav",
+    "image": "tasks/self_work/3688/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30893",
+        "image": "tasks/self_work/3688/opt_30893.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30894",
+        "image": "tasks/self_work/3688/opt_30894.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30895",
+        "image": "tasks/self_work/3688/opt_30895.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30896",
+        "image": "tasks/self_work/3688/opt_30896.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30897",
+        "image": "tasks/self_work/3688/opt_30897.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30898",
+        "image": "tasks/self_work/3688/opt_30898.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30893"
+  },
+  {
+    "sirs_id": 3689,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3689_instruction.wav",
+    "image": "tasks/self_work/3689/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30899",
+        "image": "tasks/self_work/3689/opt_30899.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30900",
+        "image": "tasks/self_work/3689/opt_30900.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30901",
+        "image": "tasks/self_work/3689/opt_30901.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30902",
+        "image": "tasks/self_work/3689/opt_30902.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30903",
+        "image": "tasks/self_work/3689/opt_30903.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30904",
+        "image": "tasks/self_work/3689/opt_30904.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30899"
+  },
+  {
+    "sirs_id": 3690,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3690_instruction.wav",
+    "image": "tasks/self_work/3690/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30905",
+        "image": "tasks/self_work/3690/opt_30905.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30906",
+        "image": "tasks/self_work/3690/opt_30906.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30907",
+        "image": "tasks/self_work/3690/opt_30907.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30908",
+        "image": "tasks/self_work/3690/opt_30908.jpg",
+        "label": "6"
+      },
+      {
+        "id": "30909",
+        "image": "tasks/self_work/3690/opt_30909.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30910",
+        "image": "tasks/self_work/3690/opt_30910.jpg",
+        "label": "2"
+      }
+    ],
+    "multiple": false,
+    "correct": "30905"
+  },
+  {
+    "sirs_id": 3691,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3691_instruction.wav",
+    "image": "tasks/self_work/3691/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30911",
+        "image": "tasks/self_work/3691/opt_30911.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30912",
+        "image": "tasks/self_work/3691/opt_30912.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30913",
+        "image": "tasks/self_work/3691/opt_30913.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30914",
+        "image": "tasks/self_work/3691/opt_30914.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30915",
+        "image": "tasks/self_work/3691/opt_30915.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30916",
+        "image": "tasks/self_work/3691/opt_30916.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30911"
+  },
+  {
+    "sirs_id": 3692,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3692_instruction.wav",
+    "image": "tasks/self_work/3692/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30917",
+        "image": "tasks/self_work/3692/opt_30917.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30918",
+        "image": "tasks/self_work/3692/opt_30918.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30919",
+        "image": "tasks/self_work/3692/opt_30919.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30920",
+        "image": "tasks/self_work/3692/opt_30920.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30921",
+        "image": "tasks/self_work/3692/opt_30921.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30922",
+        "image": "tasks/self_work/3692/opt_30922.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30917"
+  },
+  {
+    "sirs_id": 3693,
+    "type": "Признаки в образах",
+    "complexity": "Сложные",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3693_instruction.wav",
+    "image": "tasks/self_work/3693/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30923",
+        "image": "tasks/self_work/3693/opt_30923.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30924",
+        "image": "tasks/self_work/3693/opt_30924.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30925",
+        "image": "tasks/self_work/3693/opt_30925.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30926",
+        "image": "tasks/self_work/3693/opt_30926.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30927",
+        "image": "tasks/self_work/3693/opt_30927.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30928",
+        "image": "tasks/self_work/3693/opt_30928.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30923"
+  },
+  {
+    "sirs_id": 3694,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3694_instruction.wav",
+    "image": "tasks/self_work/3694/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30929",
+        "image": "tasks/self_work/3694/opt_30929.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30930",
+        "image": "tasks/self_work/3694/opt_30930.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30931",
+        "image": "tasks/self_work/3694/opt_30931.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30932",
+        "image": "tasks/self_work/3694/opt_30932.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30933",
+        "image": "tasks/self_work/3694/opt_30933.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30934",
+        "image": "tasks/self_work/3694/opt_30934.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30929"
+  },
+  {
+    "sirs_id": 3696,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3696_instruction.wav",
+    "image": "tasks/self_work/3696/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30941",
+        "image": "tasks/self_work/3696/opt_30941.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30942",
+        "image": "tasks/self_work/3696/opt_30942.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30943",
+        "image": "tasks/self_work/3696/opt_30943.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30944",
+        "image": "tasks/self_work/3696/opt_30944.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30945",
+        "image": "tasks/self_work/3696/opt_30945.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30946",
+        "image": "tasks/self_work/3696/opt_30946.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30941"
+  },
+  {
+    "sirs_id": 3697,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3697_instruction.wav",
+    "image": "tasks/self_work/3697/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30947",
+        "image": "tasks/self_work/3697/opt_30947.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30948",
+        "image": "tasks/self_work/3697/opt_30948.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30949",
+        "image": "tasks/self_work/3697/opt_30949.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30950",
+        "image": "tasks/self_work/3697/opt_30950.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30951",
+        "image": "tasks/self_work/3697/opt_30951.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30952",
+        "image": "tasks/self_work/3697/opt_30952.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30947"
+  },
+  {
+    "sirs_id": 3698,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3698_instruction.wav",
+    "image": "tasks/self_work/3698/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30953",
+        "image": "tasks/self_work/3698/opt_30953.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30954",
+        "image": "tasks/self_work/3698/opt_30954.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30955",
+        "image": "tasks/self_work/3698/opt_30955.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30956",
+        "image": "tasks/self_work/3698/opt_30956.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30957",
+        "image": "tasks/self_work/3698/opt_30957.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30958",
+        "image": "tasks/self_work/3698/opt_30958.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30953"
+  },
+  {
+    "sirs_id": 3699,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3699_instruction.wav",
+    "image": "tasks/self_work/3699/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30959",
+        "image": "tasks/self_work/3699/opt_30959.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30960",
+        "image": "tasks/self_work/3699/opt_30960.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30961",
+        "image": "tasks/self_work/3699/opt_30961.jpg",
+        "label": "6"
+      },
+      {
+        "id": "30962",
+        "image": "tasks/self_work/3699/opt_30962.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30963",
+        "image": "tasks/self_work/3699/opt_30963.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30964",
+        "image": "tasks/self_work/3699/opt_30964.jpg",
+        "label": "3"
+      }
+    ],
+    "multiple": false,
+    "correct": "30959"
+  },
+  {
+    "sirs_id": 3700,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3700_instruction.wav",
+    "image": "tasks/self_work/3700/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30965",
+        "image": "tasks/self_work/3700/opt_30965.jpg",
+        "label": "1"
+      },
+      {
+        "id": "30966",
+        "image": "tasks/self_work/3700/opt_30966.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30967",
+        "image": "tasks/self_work/3700/opt_30967.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30968",
+        "image": "tasks/self_work/3700/opt_30968.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30969",
+        "image": "tasks/self_work/3700/opt_30969.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30970",
+        "image": "tasks/self_work/3700/opt_30970.jpg",
+        "label": "6"
+      }
+    ],
+    "multiple": false,
+    "correct": "30965"
+  },
+  {
+    "sirs_id": 3701,
+    "type": "Признаки в образах",
+    "complexity": "Простые",
+    "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+    "instruction_audio": "audio/self_work/q_3701_instruction.wav",
+    "image": "tasks/self_work/3701/condition.jpg",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "30971",
+        "image": "tasks/self_work/3701/opt_30971.jpg",
+        "label": "2"
+      },
+      {
+        "id": "30972",
+        "image": "tasks/self_work/3701/opt_30972.jpg",
+        "label": "3"
+      },
+      {
+        "id": "30973",
+        "image": "tasks/self_work/3701/opt_30973.jpg",
+        "label": "4"
+      },
+      {
+        "id": "30974",
+        "image": "tasks/self_work/3701/opt_30974.jpg",
+        "label": "5"
+      },
+      {
+        "id": "30975",
+        "image": "tasks/self_work/3701/opt_30975.jpg",
+        "label": "6"
+      },
+      {
+        "id": "30976",
+        "image": "tasks/self_work/3701/opt_30976.jpg",
+        "label": "1"
+      }
+    ],
+    "multiple": false,
+    "correct": "30971"
+  }
+]

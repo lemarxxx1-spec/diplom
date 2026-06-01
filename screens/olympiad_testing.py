@@ -1,0 +1,509 @@
+from __future__ import annotations
+
+from PyQt6.QtCore import Qt, QTimer, pyqtSignal
+from PyQt6.QtGui import QFont, QIcon, QPixmap
+from PyQt6.QtWidgets import (
+    QButtonGroup,
+    QCheckBox,
+    QGroupBox,
+    QHBoxLayout,
+    QLabel,
+    QListWidget,
+    QListWidgetItem,
+    QProgressBar,
+    QPushButton,
+    QRadioButton,
+    QScrollArea,
+    QSizePolicy,
+    QVBoxLayout,
+    QWidget,
+)
+
+from services.audio import AudioPlayer, speak_lesson_instruction
+from services.session import TaskAnswer, finish_session, record_answer, start_session
+from tasks.olympiad_loader import ImageMatrixTask, OlympiadLesson, load_lesson
+from ui.adaptive import scaled_dimension
+from ui.assets import asset_path
+from ui.constants import SANS
+from ui.icons import (
+    door_icon,
+    nav_arrow_icon,
+    speaker_icon,
+    task_arrow_icon,
+    task_check_icon,
+)
+from ui.state import APP_STATE
+from ui.widgets.common import GoldenActionButton, StatusFooter
+
+SESSION_LIMIT_SEC = 40 * 60
+
+
+def _fmt_time(sec: int) -> str:
+    h, rem = divmod(max(0, sec), 3600)
+    m, s = divmod(rem, 60)
+    return f"{h}:{m:02d}:{s:02d}"
+
+
+class ScaledImageLabel(QLabel):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._source = QPixmap()
+        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Expanding,
+        )
+        self.setMinimumSize(80, 80)
+
+    def set_source(self, pm: QPixmap) -> None:
+        self._source = pm
+        self._rescale()
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._rescale()
+
+    def _rescale(self) -> None:
+        if self._source.isNull():
+            self.clear()
+            return
+        side = min(self.width(), self.height())
+        if side < 8:
+            return
+        self.setPixmap(
+            self._source.scaled(
+                side,
+                side,
+                Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation,
+            )
+        )
+
+
+class OlympiadTestingScreen(QWidget):
+    back_requested = pyqtSignal()
+    session_finished = pyqtSignal()
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._lesson: OlympiadLesson | None = None
+        self._index = 0
+        self._task_elapsed = 0
+        self._session_elapsed = 0
+        self._completed: set[int] = set()
+        self._answers: dict[int, str | list[str]] = {}
+        self._option_checks: list[QCheckBox] = []
+        self._audio = AudioPlayer()
+        self._option_images: list[ScaledImageLabel] = []
+        self._task_pixmap = QPixmap()
+
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(6, 4, 6, 4)
+        lay.setSpacing(4)
+
+        top = QHBoxLayout()
+        self.subtitle = QLabel()
+        self.subtitle.setFont(QFont(SANS, 10, QFont.Weight.Bold))
+        self.subtitle.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Preferred,
+        )
+        top.addWidget(self.subtitle, stretch=1)
+        self.timer_label = QLabel("⏳ 0:00:00 / 0:00:00 / 0:40:00")
+        self.timer_label.setFont(QFont(SANS, 10, QFont.Weight.Bold))
+        self.timer_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        top.addWidget(self.timer_label)
+        lay.addLayout(top)
+
+        body = QHBoxLayout()
+        body.setSpacing(6)
+
+        self.tasks_box = QGroupBox("Задачи (0)")
+        self.tasks_box.setMinimumWidth(scaled_dimension(110, ref=800))
+        self.tasks_box.setMaximumWidth(scaled_dimension(160, ref=800))
+        t_lay = QVBoxLayout(self.tasks_box)
+        t_lay.setSpacing(4)
+        self.task_nav_btn = QPushButton(">")
+        self.task_nav_btn.setFont(QFont(SANS, 14, QFont.Weight.Bold))
+        self.task_nav_btn.setMinimumHeight(36)
+        self.task_nav_btn.setStyleSheet(
+            "QPushButton {"
+            "background: qlineargradient(x1:0,y1:0,x2:0,y2:1,"
+            "stop:0 #FFFEF5, stop:1 #E6D5A7);"
+            "border: 1px solid #6B5A2E; border-radius: 3px; }"
+            "QPushButton:hover { background: #F0E6B8; }"
+        )
+        t_lay.addWidget(self.task_nav_btn)
+        self.task_list = QListWidget()
+        self.task_list.setObjectName("taskList")
+        self.task_list.currentRowChanged.connect(self._on_task_selected)
+        t_lay.addWidget(self.task_list, stretch=1)
+        body.addWidget(self.tasks_box)
+
+        self.cond_box = QGroupBox("Условие задачи")
+        c_lay = QVBoxLayout(self.cond_box)
+        self.instruction = QLabel()
+        self.instruction.setWordWrap(True)
+        self.instruction.setFont(QFont(SANS, 10))
+        c_lay.addWidget(self.instruction)
+        self.task_image = ScaledImageLabel()
+        self.task_image.setStyleSheet("background:white; border:2px solid #228B22;")
+        c_lay.addWidget(self.task_image, stretch=1)
+        body.addWidget(self.cond_box, stretch=3)
+
+        self.answers_box = QGroupBox("Варианты ответа")
+        self.answers_box.setObjectName("answersPanel")
+        self.answers_box.setMinimumWidth(scaled_dimension(220, ref=800))
+        ans_outer = QVBoxLayout(self.answers_box)
+        ans_outer.setContentsMargins(4, 12, 4, 4)
+        self.options_scroll = QScrollArea()
+        self.options_scroll.setWidgetResizable(True)
+        self.options_scroll.setFrameShape(QScrollArea.Shape.NoFrame)
+        self.options_scroll.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
+        self.options_widget = QWidget()
+        self.options_lay = QVBoxLayout(self.options_widget)
+        self.options_lay.setSpacing(2)
+        self.options_scroll.setWidget(self.options_widget)
+        ans_outer.addWidget(self.options_scroll)
+        self.answer_group = QButtonGroup(self)
+        self.answer_group.buttonClicked.connect(self._on_answer)
+        body.addWidget(self.answers_box, stretch=2)
+        lay.addLayout(body, stretch=1)
+
+        bottom = QHBoxLayout()
+        bottom.setSpacing(6)
+        info = QVBoxLayout()
+        self.user_name = QLabel()
+        self.user_age = QLabel()
+        self.user_name.setFont(QFont(SANS, 10, QFont.Weight.Bold))
+        self.user_age.setFont(QFont(SANS, 10))
+        info.addWidget(self.user_name)
+        info.addWidget(self.user_age)
+        info.addStretch()
+        bottom.addLayout(info)
+
+        extra = QGroupBox("Дополнительно к условию")
+        extra.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        e_lay = QHBoxLayout(extra)
+        self.audio_btn = QPushButton()
+        self.audio_btn.setObjectName("audioBtn")
+        self.audio_btn.setIcon(QIcon(speaker_icon(44)))
+        self.audio_btn.setIconSize(speaker_icon(44).size())
+        self.audio_btn.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Preferred,
+        )
+        self.audio_btn.clicked.connect(self._play_instruction)
+        e_lay.addWidget(self.audio_btn)
+        bottom.addWidget(extra, stretch=2)
+
+        ctrl = QGroupBox("Управление")
+        c_lay = QHBoxLayout(ctrl)
+        self.back_btn = GoldenActionButton("Назад", QIcon(nav_arrow_icon("left", 36)))
+        self.back_btn.clicked.connect(self._go_back)
+        self.next_btn = GoldenActionButton("Далее", QIcon(nav_arrow_icon("right", 36)))
+        self.next_btn.setEnabled(False)
+        self.next_btn.clicked.connect(self._go_next)
+        exit_btn = GoldenActionButton("", QIcon(door_icon(32)))
+        exit_btn.setFixedWidth(56)
+        exit_btn.clicked.connect(self._exit)
+        c_lay.addWidget(self.back_btn)
+        c_lay.addWidget(self.next_btn)
+        c_lay.addWidget(exit_btn)
+        bottom.addWidget(ctrl, stretch=2)
+        lay.addLayout(bottom)
+
+        self.progress = QProgressBar()
+        self.progress.setObjectName("testProgress")
+        self.progress.setRange(0, 100)
+        self.progress.setValue(0)
+        self.progress.setFormat("%p%")
+        self.progress.setTextVisible(True)
+        lay.addWidget(self.progress)
+
+        self.footer = StatusFooter()
+        lay.addWidget(self.footer)
+
+        self._timer = QTimer(self)
+        self._timer.timeout.connect(self._tick)
+
+    def start_lesson(self, lesson_id: str, mode: str = "olympiad") -> None:
+        self._begin_lesson(load_lesson(lesson_id), mode, lesson_id=lesson_id)
+
+    def start_lesson_object(
+        self, lesson: OlympiadLesson, mode: str = "self", lesson_id: str = "self_work"
+    ) -> None:
+        self._begin_lesson(lesson, mode, lesson_id=lesson_id)
+
+    def _begin_lesson(
+        self, lesson: OlympiadLesson, mode: str, lesson_id: str = ""
+    ) -> None:
+        self._lesson = lesson
+        APP_STATE.mode = mode
+        APP_STATE.level_id = 0
+        if mode == "self":
+            APP_STATE.task_types = [lesson.category] if lesson.category else []
+        else:
+            APP_STATE.task_types = [lesson.category]
+        start_session(mode, 0, APP_STATE.task_types, lesson_id=lesson_id or lesson.id)
+
+        self._index = 0
+        self._task_elapsed = 0
+        self._session_elapsed = 0
+        self._completed = set()
+        self._answers = {}
+        self.instruction.setText(self._lesson.instruction)
+        self.tasks_box.setTitle(f"Задачи ({len(self._lesson.tasks)})")
+        self.user_name.setText(APP_STATE.user_name)
+        self.user_age.setText(str(APP_STATE.user_age))
+        self.footer.refresh()
+        self._refresh_task_list()
+        self._update_progress()
+        self._show_task(0)
+
+    def _play_instruction(self) -> None:
+        if not self._lesson:
+            return
+        task = self._lesson.tasks[self._index]
+        instruction = task.instruction or self._lesson.instruction
+        instruction_audio = task.instruction_audio or self._lesson.instruction_audio
+        speak_lesson_instruction(
+            {
+                "instruction": instruction,
+                "instruction_audio": instruction_audio,
+            },
+            self._audio,
+        )
+
+    def _show_task(self, index: int) -> None:
+        if not self._lesson or index < 0 or index >= len(self._lesson.tasks):
+            return
+        self._index = index
+        task = self._lesson.tasks[index]
+        self.task_list.blockSignals(True)
+        self.task_list.setCurrentRow(index)
+        self.task_list.blockSignals(False)
+        self._refresh_task_list()
+        if APP_STATE.mode == "diag":
+            self.subtitle.setText(
+                f"1. 0 уровень (Дошкольники) -> {self._lesson.title}"
+            )
+        elif APP_STATE.mode == "self":
+            label = task.task_type or self._lesson.category
+            self.subtitle.setText(
+                f"1. 0 уровень (Дошкольники) -> {self._index + 1}. {label}"
+            )
+        else:
+            self.subtitle.setText(
+                f"1. 0 уровень (Дошкольники) -> {self._lesson.category} -> {task.id}."
+            )
+        self.instruction.setText(task.instruction or self._lesson.instruction)
+        self._task_pixmap = QPixmap(str(asset_path(task.image)))
+        self.task_image.set_source(self._task_pixmap)
+        self._build_options(task)
+        self._task_elapsed = 0
+        self._update_timer()
+        if not self._timer.isActive():
+            self._timer.start(1000)
+        self.next_btn.setEnabled(self._index in self._answers)
+        self.back_btn.setEnabled(index > 0)
+
+    def _refresh_task_list(self) -> None:
+        if not self._lesson:
+            return
+        current = self._index
+        self.task_list.clear()
+        for i, task in enumerate(self._lesson.tasks):
+            item = QListWidgetItem(f"{task.id}.")
+            if i in self._completed:
+                item.setIcon(QIcon(task_check_icon()))
+            elif i == current:
+                item.setIcon(QIcon(task_arrow_icon()))
+            self.task_list.addItem(item)
+        self.task_list.setCurrentRow(current)
+
+    def _build_options(self, task: ImageMatrixTask) -> None:
+        while self.options_lay.count():
+            item = self.options_lay.takeAt(0)
+            if item.widget():
+                item.widget().deleteLater()
+            elif item.layout():
+                self._clear_layout(item.layout())
+        self._option_images.clear()
+        self._option_checks.clear()
+        self.answer_group = QButtonGroup(self)
+        self.answer_group.setExclusive(not task.multiple)
+        if not task.multiple:
+            self.answer_group.buttonClicked.connect(self._on_answer)
+
+        for i, opt in enumerate(task.options):
+            row = QHBoxLayout()
+            row.setSpacing(8)
+            n_opts = len(task.options)
+            img_min = 88 if n_opts >= 6 else 72
+            img_max = 140 if n_opts >= 6 else 110
+            img = ScaledImageLabel()
+            img.setMinimumSize(img_min, img_min)
+            img.setMaximumHeight(img_max)
+            img.setSizePolicy(
+                QSizePolicy.Policy.Expanding,
+                QSizePolicy.Policy.Expanding,
+            )
+            img.setStyleSheet("border:1px solid #333; background:white;")
+            pm = QPixmap(str(asset_path(opt.image)))
+            if not pm.isNull():
+                img.set_source(pm)
+            self._option_images.append(img)
+            row.addWidget(img, stretch=1)
+            if task.multiple:
+                cb = QCheckBox(opt.label)
+                cb.setFont(QFont(SANS, 11, QFont.Weight.Bold))
+                cb.setProperty("option_id", opt.id)
+                cb.stateChanged.connect(self._on_answer)
+                self._option_checks.append(cb)
+                row.addWidget(cb)
+            else:
+                rb = QRadioButton(opt.label)
+                rb.setFont(QFont(SANS, 11, QFont.Weight.Bold))
+                rb.setProperty("option_id", opt.id)
+                self.answer_group.addButton(rb, i)
+                row.addWidget(rb)
+            row.addStretch(1)
+            wrap = QWidget()
+            wrap.setLayout(row)
+            wrap.setSizePolicy(
+                QSizePolicy.Policy.Expanding,
+                QSizePolicy.Policy.Expanding,
+            )
+            self.options_lay.addWidget(wrap, stretch=1)
+
+        saved = self._answers.get(task.id)
+        if saved:
+            if task.multiple and isinstance(saved, list):
+                for cb in self._option_checks:
+                    if cb.property("option_id") in saved:
+                        cb.setChecked(True)
+            elif not task.multiple and isinstance(saved, str):
+                for btn in self.answer_group.buttons():
+                    if btn.property("option_id") == saved:
+                        btn.setChecked(True)
+                        break
+
+    def _clear_layout(self, layout) -> None:
+        while layout.count():
+            item = layout.takeAt(0)
+            if item.widget():
+                item.widget().deleteLater()
+            elif item.layout():
+                self._clear_layout(item.layout())
+
+    def _on_answer(self) -> None:
+        if not self._lesson:
+            return
+        task = self._lesson.tasks[self._index]
+        if task.multiple:
+            selected = self._selected_ids()
+            if not selected:
+                return
+            self._answers[task.id] = selected
+        else:
+            selected = self._selected_id()
+            if selected is None:
+                return
+            self._answers[task.id] = selected
+        self.next_btn.setEnabled(True)
+
+    def _selected_id(self) -> str | None:
+        btn = self.answer_group.checkedButton()
+        return btn.property("option_id") if btn else None
+
+    def _selected_ids(self) -> list[str]:
+        return [
+            cb.property("option_id")
+            for cb in self._option_checks
+            if cb.isChecked()
+        ]
+
+    def _on_task_selected(self, row: int) -> None:
+        if row >= 0 and self._lesson and row < len(self._lesson.tasks) and row != self._index:
+            self._show_task(row)
+
+    def _tick(self) -> None:
+        self._task_elapsed += 1
+        self._session_elapsed += 1
+        self._update_timer()
+
+    def _update_timer(self) -> None:
+        self.timer_label.setText(
+            f"⏳ {_fmt_time(self._task_elapsed)} / "
+            f"{_fmt_time(self._session_elapsed)} / "
+            f"{_fmt_time(SESSION_LIMIT_SEC)}"
+        )
+
+    def _update_progress(self) -> None:
+        if not self._lesson:
+            self.progress.setValue(0)
+            return
+        total = len(self._lesson.tasks)
+        done = len(self._completed)
+        self.progress.setValue(int(done / total * 100) if total else 0)
+
+    def _go_back(self) -> None:
+        if self._index > 0:
+            self._show_task(self._index - 1)
+
+    def _go_next(self) -> None:
+        if not self._lesson:
+            return
+        task = self._lesson.tasks[self._index]
+        if task.multiple:
+            selected = self._selected_ids()
+            if not selected:
+                return
+            correct_ids = set(task.correct_ids or [])
+            is_correct = set(selected) == correct_ids
+            selected_str = ",".join(sorted(selected))
+            correct_str = ",".join(sorted(correct_ids))
+        else:
+            selected = self._selected_id()
+            if not selected:
+                return
+            is_correct = selected == task.correct
+            selected_str = selected
+            correct_str = task.correct
+        record_answer(
+            TaskAnswer(
+                task_id=task.id,
+                task_type=task.task_type or (self._lesson.category if self._lesson else "Олимпиада"),
+                selected=selected_str,
+                correct=correct_str,
+                is_correct=is_correct,
+                time_sec=self._task_elapsed,
+                complexity=getattr(task, "complexity", "") or "Самые простые",
+            )
+        )
+        self._answers[task.id] = selected if task.multiple else selected_str
+        self._completed.add(self._index)
+        self._update_progress()
+        if self._index + 1 < len(self._lesson.tasks):
+            self._show_task(self._index + 1)
+        else:
+            self._timer.stop()
+            finish_session(self._session_elapsed)
+            self.session_finished.emit()
+
+    def _exit(self) -> None:
+        self._timer.stop()
+        self._audio.stop()
+        self.back_requested.emit()
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        if not self._task_pixmap.isNull():
+            self.task_image.set_source(self._task_pixmap)
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        self.footer.refresh()

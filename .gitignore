@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE / agent local artifacts
+.cursor/
+agent-transcripts/
+agent-tools/
+terminals/
+mcps/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Runtime/generated logs
+*.log
+*.tmp
+

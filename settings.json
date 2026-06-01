@@ -1,0 +1,17 @@
+{
+  "font_size": 20,
+  "font_family": "Tahoma",
+  "bg_color": "#FFFFFF",
+  "text_color": "#000000",
+  "theme": "Golden (internal)",
+  "tasks_in_self_work": 3,
+  "smileys_on_error": false,
+  "show_component_numbers": true,
+  "results_table_mode": "marked",
+  "highlight_scores": true,
+  "remember_params": true,
+  "round_grades": false,
+  "olympiad_blink": true,
+  "applause": true,
+  "admin_password": "admin"
+}

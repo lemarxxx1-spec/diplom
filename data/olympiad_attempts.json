@@ -1,0 +1,593 @@
+{
+  "TestUser": [
+    {
+      "started_at": "01.06.2026 08:08:20",
+      "lesson_id": "1_5",
+      "grade": 2,
+      "correct_pct": 40,
+      "total_time_sec": 2,
+      "efficiency": "571,43",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "Признаки в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "Признаки в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": true
+        },
+        {
+          "task_id": 3,
+          "task_type": "Признаки в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 4,
+          "task_type": "Признаки в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 5,
+          "task_type": "Признаки в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    }
+  ],
+  "С": [
+    {
+      "started_at": "01.06.2026 8:13:33",
+      "lesson_id": "1_5",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 2,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 0,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 8:11:36",
+      "lesson_id": "1_1",
+      "grade": 2,
+      "correct_pct": 40,
+      "total_time_sec": 9,
+      "efficiency": "126,98",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 3,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 3,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 3,
+          "is_correct": true
+        },
+        {
+          "task_id": 4,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 5,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 8:11:16",
+      "lesson_id": "1_5",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 2,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 0,
+          "is_correct": false
+        }
+      ]
+    }
+  ],
+  "ё": [
+    {
+      "started_at": "01.06.2026 10:14:48",
+      "lesson_id": "1_6",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 2,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 10:08:10",
+      "lesson_id": "1_7",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 2,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 10:02:20",
+      "lesson_id": "1_6",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 2,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 9:52:50",
+      "lesson_id": "1_7",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 2,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 9:42:42",
+      "lesson_id": "1_8",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 2,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 9:38:22",
+      "lesson_id": "1_6",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 2,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 9:28:10",
+      "lesson_id": "1_7",
+      "grade": 5,
+      "correct_pct": 100,
+      "total_time_sec": 7,
+      "efficiency": "163,27",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 5,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": true
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 9:27:49",
+      "lesson_id": "1_7",
+      "grade": 3,
+      "correct_pct": 50,
+      "total_time_sec": 7,
+      "efficiency": "81,63",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 4,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 3,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 9:27:05",
+      "lesson_id": "2_1_2",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 4,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "2. 2 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "2. 2 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 0,
+          "is_correct": false
+        },
+        {
+          "task_id": 3,
+          "task_type": "2. 2 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 4,
+          "task_type": "2. 2 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 9:26:24",
+      "lesson_id": "1_1",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 27,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 7,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 3,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 4,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 5,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 9:25:24",
+      "lesson_id": "5_1",
+      "grade": 3,
+      "correct_pct": 66,
+      "total_time_sec": 6,
+      "efficiency": "190,48",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": true
+        },
+        {
+          "task_id": 3,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 4,
+          "is_correct": true
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 9:12:34",
+      "lesson_id": "1_6",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 3,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 8:59:26",
+      "lesson_id": "1_7",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 3,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 8:57:31",
+      "lesson_id": "1_5",
+      "grade": 3,
+      "correct_pct": 50,
+      "total_time_sec": 5,
+      "efficiency": "114,29",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 4,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 8:53:58",
+      "lesson_id": "1_8",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 4,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "01.06.2026 8:31:13",
+      "lesson_id": "1_1",
+      "grade": 4,
+      "correct_pct": 80,
+      "total_time_sec": 11,
+      "efficiency": "207,79",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 3,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": true
+        },
+        {
+          "task_id": 3,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": true
+        },
+        {
+          "task_id": 4,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": true
+        },
+        {
+          "task_id": 5,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "training_4_9",
+  "title": "Различие обучение 2",
+  "category": "4. Обучение (Дошкольники)",
+  "level": 0,
+  "instruction": "Какого предмета здесь не хватает?",
+  "instruction_audio": "audio/training/lesson_4_9_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Какого предмета здесь не хватает?",
+      "instruction_audio": "audio/training/q_1486_instruction.wav",
+      "image": "tasks/training/4_9/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13029",
+          "image": "tasks/training/4_9/options/t1_opt_13029.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13030",
+          "image": "tasks/training/4_9/options/t1_opt_13030.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13031",
+          "image": "tasks/training/4_9/options/t1_opt_13031.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13032",
+          "image": "tasks/training/4_9/options/t1_opt_13032.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13031"
+    },
+    {
+      "id": 2,
+      "instruction": "Найди такую же фигуру, как на картинке",
+      "instruction_audio": "audio/training/q_1487_instruction.wav",
+      "image": "tasks/training/4_9/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13033",
+          "image": "tasks/training/4_9/options/t2_opt_13033.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13034",
+          "image": "tasks/training/4_9/options/t2_opt_13034.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13035",
+          "image": "tasks/training/4_9/options/t2_opt_13035.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13036",
+          "image": "tasks/training/4_9/options/t2_opt_13036.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13036"
+    },
+    {
+      "id": 3,
+      "instruction": "Найди такую же фигуру, как на картинке",
+      "instruction_audio": "audio/training/q_1488_instruction.wav",
+      "image": "tasks/training/4_9/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13037",
+          "image": "tasks/training/4_9/options/t3_opt_13037.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13038",
+          "image": "tasks/training/4_9/options/t3_opt_13038.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13039",
+          "image": "tasks/training/4_9/options/t3_opt_13039.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13040",
+          "image": "tasks/training/4_9/options/t3_opt_13040.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13039"
+    },
+    {
+      "id": 4,
+      "instruction": "Найди такую же фигуру, как на картинке",
+      "instruction_audio": "audio/training/q_1489_instruction.wav",
+      "image": "tasks/training/4_9/tasks/task04.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13041",
+          "image": "tasks/training/4_9/options/t4_opt_13041.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13042",
+          "image": "tasks/training/4_9/options/t4_opt_13042.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13043",
+          "image": "tasks/training/4_9/options/t4_opt_13043.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13044",
+          "image": "tasks/training/4_9/options/t4_opt_13044.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13044"
+    }
+  ]
+}

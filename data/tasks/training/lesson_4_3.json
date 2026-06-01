@@ -1,0 +1,190 @@
+{
+  "id": "training_4_3",
+  "title": "Аналогия обучение самые простые",
+  "category": "4. Обучение (Дошкольники)",
+  "level": 0,
+  "instruction": "Вставь нужную фигуру в пустую клетку",
+  "instruction_audio": "audio/training/lesson_4_3_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/training/q_1458_instruction.wav",
+      "image": "tasks/training/4_3/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13223",
+          "image": "tasks/training/4_3/options/t1_opt_13223.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13224",
+          "image": "tasks/training/4_3/options/t1_opt_13224.jpg",
+          "label": "4"
+        },
+        {
+          "id": "13225",
+          "image": "tasks/training/4_3/options/t1_opt_13225.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13226",
+          "image": "tasks/training/4_3/options/t1_opt_13226.jpg",
+          "label": "5"
+        },
+        {
+          "id": "13227",
+          "image": "tasks/training/4_3/options/t1_opt_13227.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13228",
+          "image": "tasks/training/4_3/options/t1_opt_13228.jpg",
+          "label": "6"
+        }
+      ],
+      "multiple": false,
+      "correct": "13226"
+    },
+    {
+      "id": 2,
+      "instruction": "Вставь нужную фигуру вместо знака вопроса",
+      "instruction_audio": "audio/training/q_1454_instruction.wav",
+      "image": "tasks/training/4_3/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13207",
+          "image": "tasks/training/4_3/options/t2_opt_13207.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13208",
+          "image": "tasks/training/4_3/options/t2_opt_13208.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13209",
+          "image": "tasks/training/4_3/options/t2_opt_13209.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13210",
+          "image": "tasks/training/4_3/options/t2_opt_13210.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13210"
+    },
+    {
+      "id": 3,
+      "instruction": "Вставь нужную фигуру вместо знака вопроса",
+      "instruction_audio": "audio/training/q_1455_instruction.wav",
+      "image": "tasks/training/4_3/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13211",
+          "image": "tasks/training/4_3/options/t3_opt_13211.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13212",
+          "image": "tasks/training/4_3/options/t3_opt_13212.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13213",
+          "image": "tasks/training/4_3/options/t3_opt_13213.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13214",
+          "image": "tasks/training/4_3/options/t3_opt_13214.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13213"
+    },
+    {
+      "id": 4,
+      "instruction": "Вставь нужную фигуру вместо знака вопроса",
+      "instruction_audio": "audio/training/q_1456_instruction.wav",
+      "image": "tasks/training/4_3/tasks/task04.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13215",
+          "image": "tasks/training/4_3/options/t4_opt_13215.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13216",
+          "image": "tasks/training/4_3/options/t4_opt_13216.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13217",
+          "image": "tasks/training/4_3/options/t4_opt_13217.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13218",
+          "image": "tasks/training/4_3/options/t4_opt_13218.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13217"
+    },
+    {
+      "id": 5,
+      "instruction": "Вставь нужную фигуру вместо знака вопроса",
+      "instruction_audio": "audio/training/q_1457_instruction.wav",
+      "image": "tasks/training/4_3/tasks/task05.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13219",
+          "image": "tasks/training/4_3/options/t5_opt_13219.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13220",
+          "image": "tasks/training/4_3/options/t5_opt_13220.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13221",
+          "image": "tasks/training/4_3/options/t5_opt_13221.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13222",
+          "image": "tasks/training/4_3/options/t5_opt_13222.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13220"
+    }
+  ]
+}

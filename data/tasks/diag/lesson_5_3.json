@@ -1,0 +1,126 @@
+{
+  "id": "diag_5_3",
+  "title": "Классификация диагностика 1",
+  "category": "5. Диагностика (Дошкольники)",
+  "level": 0,
+  "instruction": "Вставь нужную фигуру в пустую клетку",
+  "instruction_audio": "audio/diag/lesson_5_3_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/diag/q_1506_instruction.wav",
+      "image": "tasks/diag/5_3/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12287",
+          "image": "tasks/diag/5_3/options/t1_opt_12287.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12288",
+          "image": "tasks/diag/5_3/options/t1_opt_12288.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12289",
+          "image": "tasks/diag/5_3/options/t1_opt_12289.jpg",
+          "label": "2"
+        },
+        {
+          "id": "12290",
+          "image": "tasks/diag/5_3/options/t1_opt_12290.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "12290"
+    },
+    {
+      "id": 2,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/diag/q_1507_instruction.wav",
+      "image": "tasks/diag/5_3/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12291",
+          "image": "tasks/diag/5_3/options/t2_opt_12291.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12292",
+          "image": "tasks/diag/5_3/options/t2_opt_12292.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12293",
+          "image": "tasks/diag/5_3/options/t2_opt_12293.jpg",
+          "label": "2"
+        },
+        {
+          "id": "12294",
+          "image": "tasks/diag/5_3/options/t2_opt_12294.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "12293"
+    },
+    {
+      "id": 3,
+      "instruction": "Какие предметы пригодятся тебе зимой?",
+      "instruction_audio": "audio/diag/q_1505_instruction.wav",
+      "image": "tasks/diag/5_3/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13111",
+          "image": "tasks/diag/5_3/options/t3_opt_13111.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13112",
+          "image": "tasks/diag/5_3/options/t3_opt_13112.jpg",
+          "label": "4"
+        },
+        {
+          "id": "13113",
+          "image": "tasks/diag/5_3/options/t3_opt_13113.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13114",
+          "image": "tasks/diag/5_3/options/t3_opt_13114.jpg",
+          "label": "5"
+        },
+        {
+          "id": "13115",
+          "image": "tasks/diag/5_3/options/t3_opt_13115.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13116",
+          "image": "tasks/diag/5_3/options/t3_opt_13116.jpg",
+          "label": "6"
+        }
+      ],
+      "multiple": true,
+      "correct": [
+        "13111",
+        "13112",
+        "13115"
+      ]
+    }
+  ]
+}

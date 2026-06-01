@@ -1,0 +1,122 @@
+{
+  "id": "diag_5_5",
+  "title": "Различие диагностика 1",
+  "category": "5. Диагностика (Дошкольники)",
+  "level": 0,
+  "instruction": "Найди такой же флажок, как на данном рисунке",
+  "instruction_audio": "audio/diag/lesson_5_5_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Найди такой же флажок, как на данном рисунке",
+      "instruction_audio": "audio/diag/q_1512_instruction.wav",
+      "image": "tasks/diag/5_5/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13125",
+          "image": "tasks/diag/5_5/options/t1_opt_13125.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13126",
+          "image": "tasks/diag/5_5/options/t1_opt_13126.jpg",
+          "label": "4"
+        },
+        {
+          "id": "13127",
+          "image": "tasks/diag/5_5/options/t1_opt_13127.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13128",
+          "image": "tasks/diag/5_5/options/t1_opt_13128.jpg",
+          "label": "5"
+        },
+        {
+          "id": "13129",
+          "image": "tasks/diag/5_5/options/t1_opt_13129.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13130",
+          "image": "tasks/diag/5_5/options/t1_opt_13130.jpg",
+          "label": "6"
+        }
+      ],
+      "multiple": false,
+      "correct": "13127"
+    },
+    {
+      "id": 2,
+      "instruction": "Найди такую же фигуру, как на картинке",
+      "instruction_audio": "audio/diag/q_1513_instruction.wav",
+      "image": "tasks/diag/5_5/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13131",
+          "image": "tasks/diag/5_5/options/t2_opt_13131.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13132",
+          "image": "tasks/diag/5_5/options/t2_opt_13132.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13133",
+          "image": "tasks/diag/5_5/options/t2_opt_13133.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13134",
+          "image": "tasks/diag/5_5/options/t2_opt_13134.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13132"
+    },
+    {
+      "id": 3,
+      "instruction": "Покажи не красный и не синий цветок",
+      "instruction_audio": "audio/diag/q_1511_instruction.wav",
+      "image": "tasks/diag/5_5/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13121",
+          "image": "tasks/diag/5_5/options/t3_opt_13121.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13122",
+          "image": "tasks/diag/5_5/options/t3_opt_13122.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13123",
+          "image": "tasks/diag/5_5/options/t3_opt_13123.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13124",
+          "image": "tasks/diag/5_5/options/t3_opt_13124.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13123"
+    }
+  ]
+}

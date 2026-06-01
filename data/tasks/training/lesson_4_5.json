@@ -1,0 +1,146 @@
+{
+  "id": "training_4_5",
+  "title": "Классификация обучение простые",
+  "category": "4. Обучение (Дошкольники)",
+  "level": 0,
+  "instruction": "Вставь нужную фигуру в пустую клетку",
+  "instruction_audio": "audio/training/lesson_4_5_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/training/q_1408_instruction.wav",
+      "image": "tasks/training/4_5/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13403",
+          "image": "tasks/training/4_5/options/t1_opt_13403.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13404",
+          "image": "tasks/training/4_5/options/t1_opt_13404.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13405",
+          "image": "tasks/training/4_5/options/t1_opt_13405.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13406",
+          "image": "tasks/training/4_5/options/t1_opt_13406.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13406"
+    },
+    {
+      "id": 2,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/training/q_1409_instruction.wav",
+      "image": "tasks/training/4_5/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13407",
+          "image": "tasks/training/4_5/options/t2_opt_13407.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13408",
+          "image": "tasks/training/4_5/options/t2_opt_13408.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13409",
+          "image": "tasks/training/4_5/options/t2_opt_13409.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13410",
+          "image": "tasks/training/4_5/options/t2_opt_13410.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13409"
+    },
+    {
+      "id": 3,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/training/q_1410_instruction.wav",
+      "image": "tasks/training/4_5/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13411",
+          "image": "tasks/training/4_5/options/t3_opt_13411.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13412",
+          "image": "tasks/training/4_5/options/t3_opt_13412.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13413",
+          "image": "tasks/training/4_5/options/t3_opt_13413.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13414",
+          "image": "tasks/training/4_5/options/t3_opt_13414.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13413"
+    },
+    {
+      "id": 4,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/training/q_1411_instruction.wav",
+      "image": "tasks/training/4_5/tasks/task04.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13415",
+          "image": "tasks/training/4_5/options/t4_opt_13415.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13416",
+          "image": "tasks/training/4_5/options/t4_opt_13416.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13417",
+          "image": "tasks/training/4_5/options/t4_opt_13417.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13418",
+          "image": "tasks/training/4_5/options/t4_opt_13418.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13418"
+    }
+  ]
+}

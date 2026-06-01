@@ -1,0 +1,10 @@
+{
+  "database": "Logic_DB",
+  "preschool_user": {
+    "login": "Ф",
+    "password": "1",
+    "age": 3,
+    "status": "Preschooler"
+  },
+  "worktype_note": "PostgreSQL schema differs from Access DB.mdb"
+}

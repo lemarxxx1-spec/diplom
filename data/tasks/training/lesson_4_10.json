@@ -1,0 +1,166 @@
+{
+  "id": "training_4_10",
+  "title": "Сравнение обучение 2",
+  "category": "4. Обучение (Дошкольники)",
+  "level": 0,
+  "instruction": "Найди недостающую часть коврика",
+  "instruction_audio": "audio/training/lesson_4_10_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Найди недостающую часть коврика",
+      "instruction_audio": "audio/training/q_1492_instruction.wav",
+      "image": "tasks/training/4_10/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13057",
+          "image": "tasks/training/4_10/options/t1_opt_13057.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13058",
+          "image": "tasks/training/4_10/options/t1_opt_13058.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13059",
+          "image": "tasks/training/4_10/options/t1_opt_13059.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13060",
+          "image": "tasks/training/4_10/options/t1_opt_13060.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13059"
+    },
+    {
+      "id": 2,
+      "instruction": "Найди недостающую часть предмета",
+      "instruction_audio": "audio/training/q_1490_instruction.wav",
+      "image": "tasks/training/4_10/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13045",
+          "image": "tasks/training/4_10/options/t2_opt_13045.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13046",
+          "image": "tasks/training/4_10/options/t2_opt_13046.jpg",
+          "label": "4"
+        },
+        {
+          "id": "13047",
+          "image": "tasks/training/4_10/options/t2_opt_13047.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13048",
+          "image": "tasks/training/4_10/options/t2_opt_13048.jpg",
+          "label": "5"
+        },
+        {
+          "id": "13049",
+          "image": "tasks/training/4_10/options/t2_opt_13049.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13050",
+          "image": "tasks/training/4_10/options/t2_opt_13050.jpg",
+          "label": "6"
+        }
+      ],
+      "multiple": false,
+      "correct": "13046"
+    },
+    {
+      "id": 3,
+      "instruction": "Найди недостающую часть предмета",
+      "instruction_audio": "audio/training/q_1491_instruction.wav",
+      "image": "tasks/training/4_10/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13051",
+          "image": "tasks/training/4_10/options/t3_opt_13051.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13052",
+          "image": "tasks/training/4_10/options/t3_opt_13052.jpg",
+          "label": "4"
+        },
+        {
+          "id": "13053",
+          "image": "tasks/training/4_10/options/t3_opt_13053.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13054",
+          "image": "tasks/training/4_10/options/t3_opt_13054.jpg",
+          "label": "5"
+        },
+        {
+          "id": "13055",
+          "image": "tasks/training/4_10/options/t3_opt_13055.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13056",
+          "image": "tasks/training/4_10/options/t3_opt_13056.jpg",
+          "label": "6"
+        }
+      ],
+      "multiple": false,
+      "correct": "13055"
+    },
+    {
+      "id": 4,
+      "instruction": "Найди фигуру, которая является заплаткой коврика",
+      "instruction_audio": "audio/training/q_1493_instruction.wav",
+      "image": "tasks/training/4_10/tasks/task04.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13061",
+          "image": "tasks/training/4_10/options/t4_opt_13061.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13062",
+          "image": "tasks/training/4_10/options/t4_opt_13062.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13063",
+          "image": "tasks/training/4_10/options/t4_opt_13063.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13064",
+          "image": "tasks/training/4_10/options/t4_opt_13064.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13064"
+    }
+  ]
+}
