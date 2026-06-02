@@ -244,4 +244,15 @@ class AnimalGradeDialog(QDialog):
 
     def closeEvent(self, event) -> None:
         self._player.stop()
+        self._player.setSource(QUrl())
         super().closeEvent(event)
+
+    def reject(self) -> None:
+        self._player.stop()
+        self._player.setSource(QUrl())
+        super().reject()
+
+    def accept(self) -> None:
+        self._player.stop()
+        self._player.setSource(QUrl())
+        super().accept()

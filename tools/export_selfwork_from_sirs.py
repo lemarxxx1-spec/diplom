@@ -11,35 +11,56 @@ import psycopg2
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DATA = ROOT / "data" / "tasks" / "self_work"
 OUT_ASSETS = ROOT / "assets" / "tasks" / "self_work"
+VIDEO_OUT = ROOT / "assets" / "videos" / "self_work"
 SELF_TRAJECT_ID = 413
 
-COMPLEXITY_MAP = {
-    "Самые простые (1)": "Самые простые",
-    "Простые (2)": "Простые",
-    "Сложные (3)": "Сложные",
-}
+IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".gif"}
+VIDEO_EXTS = {".mp4", ".avi", ".wmv", ".mkv"}
 
 
-def save_multim(cur, multim_id: int, dest: Path) -> bool:
+def _fetch_blob(cur, multim_id: int) -> tuple[bytes, str] | None:
     cur.execute(
         "SELECT ba_file, ext_file FROM multim WHERE id = %s",
         (multim_id,),
     )
     row = cur.fetchone()
     if not row or not row[0]:
+        return None
+    ext = (row[1] or "").lower()
+    return row[0], ext
+
+
+def save_image(cur, multim_id: int, dest: Path) -> bool:
+    blob = _fetch_blob(cur, multim_id)
+    if not blob:
         return False
-    ext = (row[1] or ".jpg").lower()
-    if ext not in {".jpg", ".jpeg", ".png", ".bmp", ".gif"}:
+    data, ext = blob
+    if ext not in IMAGE_EXTS:
         ext = ".jpg"
+    dest = dest.with_suffix(ext)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_bytes(row[0])
+    dest.write_bytes(data)
     return True
+
+
+def save_video(cur, multim_id: int, dest: Path) -> Path | None:
+    blob = _fetch_blob(cur, multim_id)
+    if not blob:
+        return None
+    data, ext = blob
+    if ext not in VIDEO_EXTS:
+        ext = ".mp4"
+    dest = dest.with_suffix(ext)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(data)
+    return dest
 
 
 def export(password: str) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     OUT_DATA.mkdir(parents=True, exist_ok=True)
     OUT_ASSETS.mkdir(parents=True, exist_ok=True)
+    VIDEO_OUT.mkdir(parents=True, exist_ok=True)
 
     conn = psycopg2.connect(
         host="localhost",
@@ -55,14 +76,14 @@ def export(password: str) -> None:
             q.nazvanie,
             qt.nazvanie,
             cx.nazvanie,
-            q.condition_photo_id
+            q.condition_photo_id,
+            q.solve_video_id
         FROM traject_lessons tl
         JOIN lessonsquestions lq ON lq.lesson_id = tl.lessons_id
         JOIN questions q ON q.id = lq.question_id
         JOIN questiontypes qt ON qt.id = q.question_type_id
         JOIN complexity cx ON cx.id = q.complexity_id
         WHERE tl.traject_id = %s
-          AND q.condition_photo_id IS NOT NULL
         ORDER BY q.id
         """,
         (SELF_TRAJECT_ID,),
@@ -70,12 +91,14 @@ def export(password: str) -> None:
     questions = cur.fetchall()
     exported: list[dict] = []
 
-    for qid, instruction, qtype, complexity, cond_id in questions:
+    for qid, instruction, qtype, complexity, cond_id, solve_video_id in questions:
         folder = OUT_ASSETS / str(qid)
-        cond_path = folder / "condition.jpg"
-        if not save_multim(cur, cond_id, cond_path):
-            print(f"skip {qid}: no condition image")
-            continue
+        image_rel = ""
+        if cond_id:
+            cond_path = folder / "condition"
+            if save_image(cur, cond_id, cond_path):
+                ext = next(folder.glob("condition.*")).suffix
+                image_rel = f"tasks/self_work/{qid}/condition{ext}"
 
         cur.execute(
             """
@@ -92,11 +115,12 @@ def export(password: str) -> None:
         for aid, label, righted, pic_id in answers:
             if not pic_id:
                 continue
-            opt_path = folder / f"opt_{aid}.jpg"
-            if not save_multim(cur, pic_id, opt_path):
+            opt_base = folder / f"opt_{aid}"
+            if not save_image(cur, pic_id, opt_base):
                 continue
+            ext = next(folder.glob(f"opt_{aid}.*")).suffix
             opt_id = str(aid)
-            rel = f"tasks/self_work/{qid}/opt_{aid}.jpg"
+            rel = f"tasks/self_work/{qid}/opt_{aid}{ext}"
             options.append({"id": opt_id, "image": rel, "label": str(label).strip()})
             if righted:
                 correct_ids.append(opt_id)
@@ -112,7 +136,7 @@ def export(password: str) -> None:
             "complexity": complexity,
             "instruction": (instruction or "").strip(),
             "instruction_audio": f"audio/self_work/q_{qid}_instruction.wav",
-            "image": f"tasks/self_work/{qid}/condition.jpg",
+            "image": image_rel,
             "empty_cell": [0, 0],
             "options": options,
             "multiple": multiple,
@@ -122,8 +146,15 @@ def export(password: str) -> None:
         else:
             task["correct"] = correct_ids[0] if correct_ids else options[0]["id"]
 
+        if solve_video_id:
+            video_dest = save_video(cur, solve_video_id, VIDEO_OUT / str(qid))
+            if video_dest is not None:
+                task["solve_video"] = f"videos/self_work/{video_dest.name}"
+
         exported.append(task)
-        print(f"exported {qid} ({qtype}, {complexity}) opts={len(options)}")
+        tag = "no condition" if not image_rel else "with condition"
+        vid = " +video" if task.get("solve_video") else ""
+        print(f"exported {qid} ({qtype}, {complexity}) opts={len(options)} {tag}{vid}")
 
     index_path = OUT_DATA / "questions.json"
     index_path.write_text(

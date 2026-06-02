@@ -91,3 +91,24 @@ def next_user_id() -> str:
     users = load_users()
     nums = [int(u.id) for u in users if u.id.isdigit()]
     return str(max(nums, default=0) + 1)
+
+
+def update_user(user: UserRecord) -> bool:
+    users = load_users()
+    for i, row in enumerate(users):
+        if row.id == user.id:
+            users[i] = user
+            save_users(users)
+            return True
+    return False
+
+
+def delete_user(user_id: str) -> bool:
+    users = load_users()
+    if len(users) <= 1:
+        return False
+    new_users = [u for u in users if u.id != user_id]
+    if len(new_users) == len(users):
+        return False
+    save_users(new_users)
+    return True

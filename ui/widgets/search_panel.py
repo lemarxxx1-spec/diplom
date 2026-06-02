@@ -36,6 +36,7 @@ class SearchPanel(QWidget):
         lay.addLayout(row)
 
         mag = QLabel()
+        mag.setObjectName("searchIcon")
         mag.setPixmap(magnifier_icon(100, 100))
         mag.setAlignment(Qt.AlignmentFlag.AlignCenter)
         lay.addWidget(mag)

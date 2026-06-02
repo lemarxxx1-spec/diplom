@@ -87,6 +87,28 @@ def populate_lesson_tree(
         tree.setCurrentItem(first_lesson)
 
 
+def populate_task_type_tree(
+    tree: QTreeWidget,
+    task_types: list[str],
+    *,
+    user_key: str | None = None,
+) -> None:
+    """Оценки по типам задач (самостоятельная работа)."""
+    from services.task_type_progress import get_type_grade
+
+    user_key = user_key or APP_STATE.user_name
+    tree.clear()
+    bold = QFont(SANS, 10, QFont.Weight.Bold)
+    for name in task_types:
+        grade = get_type_grade(user_key, name)
+        item = QTreeWidgetItem(["", name])
+        style_grade_cell(item, 0, grade)
+        item.setFont(1, bold)
+        tree.addTopLevelItem(item)
+    if tree.topLevelItemCount():
+        tree.setCurrentItem(tree.topLevelItem(0))
+
+
 def setup_lesson_tree(tree: QTreeWidget) -> None:
     tree.setHeaderLabels(["Оценка", "Наименование"])
     lock_tree_columns(tree, [52, None])

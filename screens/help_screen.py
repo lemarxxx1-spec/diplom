@@ -16,6 +16,7 @@ from PyQt6.QtWidgets import (
 )
 
 from services.data_loader import load_help
+from ui.icons import ACTION_BTN_ICON, exit_icon
 from ui.widgets.common import GoldenActionButton, ScreenHeader, StatusFooter
 from ui.widgets.search_panel import SearchPanel
 
@@ -62,7 +63,7 @@ class HelpScreen(QWidget):
 
         actions = QHBoxLayout()
         actions.addWidget(GoldenActionButton("Просмотреть"))
-        back = GoldenActionButton("Выход")
+        back = GoldenActionButton("Выход", exit_icon(ACTION_BTN_ICON))
         back.clicked.connect(self.closed.emit)
         actions.addWidget(back)
         lay.addLayout(actions)

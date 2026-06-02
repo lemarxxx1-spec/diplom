@@ -20,7 +20,10 @@ from PyQt6.QtWidgets import (
 
 DEFAULT_WIDTH_RATIO = 0.7
 DEFAULT_HEIGHT_RATIO = 0.7
-DEFAULT_MIN_SIZE = (1024, 720)
+DEFAULT_MIN_SIZE = (1024, 768)
+
+# Logic.exe: окно 1024×768, клиент ~1024×729 (замер).
+ORIGINAL_WINDOW_SIZE = (1024, 768)
 
 
 def set_dpi_awareness() -> None:
@@ -57,12 +60,22 @@ def available_screen_size() -> tuple[int, int]:
 
 
 def is_compact_screen() -> bool:
-    """Экран меньше эталонного минимума (1024×720), напр. 800×600."""
+    """Экран меньше эталонного минимума (1024×768), напр. 800×600."""
     screen_w, screen_h = available_screen_size()
     return screen_w < DEFAULT_MIN_SIZE[0] or screen_h < DEFAULT_MIN_SIZE[1]
 
 
-def viewport_scale(*, ref_width: int = 1024, ref_height: int = 720) -> float:
+def logic_viewport_scale() -> float:
+    """Масштаб UI как в Logic.exe: 1.0 на 1024×768, меньше на маленьких экранах."""
+    screen_w, screen_h = available_screen_size()
+    return min(
+        1.0,
+        screen_w / ORIGINAL_WINDOW_SIZE[0],
+        screen_h / ORIGINAL_WINDOW_SIZE[1],
+    )
+
+
+def viewport_scale(*, ref_width: int = 1024, ref_height: int = 768) -> float:
     """Коэффициент масштабирования декоративных элементов под текущий экран."""
     screen_w, screen_h = available_screen_size()
     return min(1.0, screen_w / ref_width, screen_h / ref_height)
@@ -141,6 +154,20 @@ def apply_adaptive_window(
     window.setMinimumSize(*eff_min)
     window.resize(width, height)
     window.move(x, y)
+
+
+def apply_logic_window(window: QWidget) -> None:
+    """Размер и позиция окна как у Logic.exe: 1024×768 по центру экрана."""
+    screen_w, screen_h = available_screen_size()
+    width = min(ORIGINAL_WINDOW_SIZE[0], screen_w)
+    height = min(ORIGINAL_WINDOW_SIZE[1], screen_h)
+    compact_min = effective_min_size((800, 600), screen_w, screen_h)
+    window.setMinimumSize(
+        min(compact_min[0], width),
+        min(compact_min[1], height),
+    )
+    window.resize(width, height)
+    window.move(max(0, (screen_w - width) // 2), max(0, (screen_h - height) // 2))
 
 
 def horizontal_scroll_row(content: QWidget, *, row_height: int | None = None) -> QScrollArea:

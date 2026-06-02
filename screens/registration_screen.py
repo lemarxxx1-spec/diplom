@@ -148,9 +148,6 @@ class RegistrationScreen(QWidget):
         a.addWidget(cancel_btn)
         lay.addWidget(actions)
 
-        version = QLabel("Версия 2.0.7.49 | 29.03.2024 |")
-        version.setStyleSheet("color:#333; padding:2px 4px;")
-        lay.addWidget(version)
         self.footer = StatusFooter()
         lay.addWidget(self.footer)
 

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtWidgets import (
     QMainWindow,
     QMessageBox,
@@ -9,6 +9,7 @@ from PyQt6.QtWidgets import (
 )
 
 from screens.admin_dialog import AdminDialog
+from screens.admin_screen import AdminScreen
 from screens.diag_wizard import DiagWizard
 from screens.login_screen import LoginScreen
 from screens.registration_screen import RegistrationScreen
@@ -19,7 +20,8 @@ from screens.olympiad_testing import OlympiadTestingScreen
 from screens.olympiad_wizard import OlympiadWizard
 from screens.reports_screen import ReportsScreen
 from screens.results_screen import ResultsScreen
-from screens.report_params_screen import ReportParamsScreen
+from screens.report_params_screen import ReportParamsDialog
+from ui.blur_overlay import BlurOverlay
 from screens.self_work_wizard import SelfWorkWizard
 from ui.adaptive import set_expanding
 from ui.state import APP_STATE
@@ -52,13 +54,15 @@ class MainWindow(QMainWindow):
         self.olympiad_results = OlympiadResultsScreen()
         self.results = ResultsScreen()
         self.reports = ReportsScreen()
-        self.report_params = ReportParamsScreen()
         self.grades = GradesScreen()
+        self.admin = AdminScreen()
+        self._admin_back: str = "login"
 
         for w in (
             self.login,
             self.registration,
             self.menu,
+            self.admin,
             self.self_wizard,
             self.diag_wizard,
             self.olympiad_wizard,
@@ -66,7 +70,6 @@ class MainWindow(QMainWindow):
             self.olympiad_results,
             self.results,
             self.reports,
-            self.report_params,
             self.grades,
         ):
             self.stack.addWidget(w)
@@ -93,11 +96,15 @@ class MainWindow(QMainWindow):
         self.olympiad_results.back_requested.connect(self.go_menu)
         self.olympiad_results.reports_requested.connect(lambda: self.go_reports("olympiad"))
         self.results.reports_requested.connect(lambda: self.go_reports("diag"))
-        self.reports.params_requested.connect(self.go_report_params)
-        self.report_params.back_requested.connect(lambda wt: self.go_reports(wt))
+        self._report_back_target = "reports"
+        self.reports.params_requested.connect(self._open_report_params)
         self.results.back_requested.connect(self.go_menu)
         self.reports.back_requested.connect(self._on_reports_back)
         self.grades.back_requested.connect(self.go_menu)
+        self.grades.params_requested.connect(
+            lambda wt, rn, kr: self._open_report_params(wt, rn, kr, from_grades=True)
+        )
+        self.admin.back_requested.connect(self._on_admin_back)
 
     def _on_reports_back(self) -> None:
         work_type = getattr(self.reports, "current_work_type", "diag")
@@ -127,11 +134,25 @@ class MainWindow(QMainWindow):
         self._set(self.registration, "Регистрация")
 
     def _on_login_admin(self) -> None:
+        self._open_admin("login")
+
+    def _open_admin(self, back_target: str) -> None:
         dlg = AdminDialog(self)
         if dlg.exec() and dlg.check_password():
-            QMessageBox.information(self, "Администрирование", "Вход выполнен.")
+            self._admin_back = back_target
+            self.go_admin()
         elif dlg.result():
             QMessageBox.warning(self, "Администрирование", "Неверный пароль.")
+
+    def go_admin(self) -> None:
+        self.admin.refresh()
+        self._set(self.admin, "Администрирование")
+
+    def _on_admin_back(self) -> None:
+        if self._admin_back == "menu" and APP_STATE.logged_in:
+            self.go_menu()
+        else:
+            self.go_login()
 
     def go_menu(self) -> None:
         if not APP_STATE.logged_in:
@@ -208,6 +229,7 @@ class MainWindow(QMainWindow):
             APP_STATE.task_types,
             APP_STATE.complexities,
             count,
+            user_name=APP_STATE.user_name,
         )
         if not lesson.tasks:
             if not pool_available():
@@ -230,7 +252,10 @@ class MainWindow(QMainWindow):
             self.go_self()
             return
         self.olympiad_testing.start_lesson_object(lesson, mode="self")
-        self._set(self.olympiad_testing, "Тестирование")
+        self._set(
+            self.olympiad_testing,
+            "Тестирование по Самостоятельной работе - без авто-выбора",
+        )
 
     def go_results(self) -> None:
         self.results.refresh()
@@ -248,18 +273,30 @@ class MainWindow(QMainWindow):
                 pass
         self._set(self.reports, "Выбор отчета")
 
-    def go_report_params(
+    def _open_report_params(
         self,
         work_type: str,
         report_name: str,
         kind_is_report: bool,
+        *,
+        from_grades: bool = False,
     ) -> None:
-        self.report_params.configure(
+        self._report_back_target = "grades" if from_grades else "reports"
+        overlay = BlurOverlay(self.stack, self)
+        overlay.show()
+        QTimer.singleShot(0, overlay.refresh)
+        dlg = ReportParamsDialog(self)
+        dlg.setWindowTitle(window_title("Выбор параметров для отчета"))
+        dlg.configure(
             work_type=work_type,
             report_name=report_name,
             kind_is_report=kind_is_report,
         )
-        self._set(self.report_params, "Выбор параметров для отчета")
+        try:
+            dlg.exec()
+        finally:
+            overlay.close()
+            overlay.deleteLater()
 
     def _on_menu(self, key: str) -> None:
         if key == "olympiad":
@@ -271,10 +308,6 @@ class MainWindow(QMainWindow):
         elif key == "exit":
             self.go_login()
         elif key == "admin":
-            dlg = AdminDialog(self)
-            if dlg.exec() and dlg.check_password():
-                QMessageBox.information(self, "Администрирование", "Вход выполнен.")
-            elif dlg.result():
-                QMessageBox.warning(self, "Администрирование", "Неверный пароль.")
+            self._open_admin("menu")
         elif key == "grades":
             self.go_grades()

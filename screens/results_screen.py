@@ -15,12 +15,11 @@ from PyQt6.QtWidgets import (
 from screens.animal_grade_dialog import AnimalGradeDialog
 from services.reports_export import export_diag_results_to_docx
 from services.session import get_session, olympiad_grade
-from services.task_type_progress import get_type_grade
 from ui.adaptive import action_group_box, bind_screen_sections, scaled_dimension, set_expanding
 from ui.constants import SERIF
-from ui.norms import NormColumnDelegate, grade_from_percent, style_norm_item
+from ui.norms import NormColumnDelegate, norm_grade_for_diag_answer, style_norm_item
 from ui.table_utils import lock_table_columns
-from ui.icons import document_icon, door_icon, save_disk_icon
+from ui.icons import ACTION_BTN_ICON, animal_grade_icon, document_icon, door_back_icon, save_disk_icon
 from ui.state import APP_STATE
 from ui.widgets.common import AdaptiveComboBox, GoldenActionButton, StatusFooter
 
@@ -75,14 +74,14 @@ class ResultsScreen(QWidget):
         tabs.addTab(tab, "Уровень развития")
         lay.addWidget(tabs, stretch=1)
 
-        reports_btn = GoldenActionButton("Ведомости", QIcon(document_icon(32)))
+        reports_btn = GoldenActionButton("Ведомости", QIcon(document_icon(ACTION_BTN_ICON)))
         reports_btn.clicked.connect(self.reports_requested.emit)
-        animal_btn = GoldenActionButton("Оценка животными")
+        animal_btn = GoldenActionButton("Оценка животными", QIcon(animal_grade_icon()))
         animal_btn.clicked.connect(self._show_animal_grade)
-        save_btn = GoldenActionButton("", QIcon(save_disk_icon(32)))
+        save_btn = GoldenActionButton("", QIcon(save_disk_icon()))
         save_btn.setToolTip("Сохранить ведомость в Word")
         save_btn.clicked.connect(self._save_to_word)
-        back = GoldenActionButton("Назад", QIcon(door_icon(32)))
+        back = GoldenActionButton("Назад", door_back_icon(ACTION_BTN_ICON))
         back.clicked.connect(self.back_requested.emit)
         lay.addWidget(
             action_group_box(
@@ -125,9 +124,7 @@ class ResultsScreen(QWidget):
             self.table.setItem(row, 0, QTableWidgetItem(""))
             self.table.setItem(row, 1, QTableWidgetItem(ans.task_type))
             self.table.setItem(row, 2, QTableWidgetItem(result))
-            norm_grade = get_type_grade(APP_STATE.user_name, ans.task_type)
-            if norm_grade is None:
-                norm_grade = grade_from_percent(1 if ans.is_correct else 0, 1)
+            norm_grade = norm_grade_for_diag_answer(ans.is_correct)
             norm_item = QTableWidgetItem("")
             style_norm_item(norm_item, norm_grade)
             self.table.setItem(row, 3, norm_item)

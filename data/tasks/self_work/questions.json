@@ -33,7 +33,8 @@
       }
     ],
     "multiple": false,
-    "correct": "30393"
+    "correct": "30393",
+    "solve_video": "videos/self_work/1389.mp4"
   },
   {
     "sirs_id": 1390,
@@ -69,7 +70,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13263"
+    "correct": "13263",
+    "solve_video": "videos/self_work/1390.mp4"
   },
   {
     "sirs_id": 1391,
@@ -151,7 +153,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13309"
+    "correct": "13309",
+    "solve_video": "videos/self_work/1392.mp4"
   },
   {
     "sirs_id": 1393,
@@ -187,7 +190,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13306"
+    "correct": "13306",
+    "solve_video": "videos/self_work/1393.mp4"
   },
   {
     "sirs_id": 1394,
@@ -223,7 +227,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13389"
+    "correct": "13389",
+    "solve_video": "videos/self_work/1394.mp4"
   },
   {
     "sirs_id": 1395,
@@ -259,7 +264,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13392"
+    "correct": "13392",
+    "solve_video": "videos/self_work/1395.mp4"
   },
   {
     "sirs_id": 1396,
@@ -295,7 +301,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13395"
+    "correct": "13395",
+    "solve_video": "videos/self_work/1396.mp4"
   },
   {
     "sirs_id": 1397,
@@ -331,7 +338,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13400"
+    "correct": "13400",
+    "solve_video": "videos/self_work/1397.mp4"
   },
   {
     "sirs_id": 1398,
@@ -367,7 +375,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13458"
+    "correct": "13458",
+    "solve_video": "videos/self_work/1398.mp4"
   },
   {
     "sirs_id": 1399,
@@ -403,7 +412,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13460"
+    "correct": "13460",
+    "solve_video": "videos/self_work/1399.mp4"
   },
   {
     "sirs_id": 1400,
@@ -439,7 +449,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12683"
+    "correct": "12683",
+    "solve_video": "videos/self_work/1400.mp4"
   },
   {
     "sirs_id": 1401,
@@ -475,7 +486,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12690"
+    "correct": "12690",
+    "solve_video": "videos/self_work/1401.mp4"
   },
   {
     "sirs_id": 1404,
@@ -511,7 +523,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13313"
+    "correct": "13313",
+    "solve_video": "videos/self_work/1404.mp4"
   },
   {
     "sirs_id": 1405,
@@ -547,7 +560,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13315"
+    "correct": "13315",
+    "solve_video": "videos/self_work/1405.mp4"
   },
   {
     "sirs_id": 1406,
@@ -583,7 +597,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13321"
+    "correct": "13321",
+    "solve_video": "videos/self_work/1406.mp4"
   },
   {
     "sirs_id": 1407,
@@ -633,7 +648,8 @@
       "13323",
       "13325",
       "13326"
-    ]
+    ],
+    "solve_video": "videos/self_work/1407.mp4"
   },
   {
     "sirs_id": 1408,
@@ -669,7 +685,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13406"
+    "correct": "13406",
+    "solve_video": "videos/self_work/1408.mp4"
   },
   {
     "sirs_id": 1409,
@@ -705,7 +722,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13409"
+    "correct": "13409",
+    "solve_video": "videos/self_work/1409.mp4"
   },
   {
     "sirs_id": 1410,
@@ -741,7 +759,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13413"
+    "correct": "13413",
+    "solve_video": "videos/self_work/1410.mp4"
   },
   {
     "sirs_id": 1411,
@@ -777,7 +796,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13418"
+    "correct": "13418",
+    "solve_video": "videos/self_work/1411.mp4"
   },
   {
     "sirs_id": 1412,
@@ -813,7 +833,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12727"
+    "correct": "12727",
+    "solve_video": "videos/self_work/1412.mp4"
   },
   {
     "sirs_id": 1413,
@@ -849,7 +870,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12729"
+    "correct": "12729",
+    "solve_video": "videos/self_work/1413.mp4"
   },
   {
     "sirs_id": 1414,
@@ -885,7 +907,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12735"
+    "correct": "12735",
+    "solve_video": "videos/self_work/1414.mp4"
   },
   {
     "sirs_id": 1415,
@@ -921,7 +944,162 @@
       }
     ],
     "multiple": false,
-    "correct": "12738"
+    "correct": "12738",
+    "solve_video": "videos/self_work/1415.mp4"
+  },
+  {
+    "sirs_id": 1416,
+    "type": "Различие",
+    "complexity": "Самые простые",
+    "instruction": "Покажи не красный и не синий цветок",
+    "instruction_audio": "audio/self_work/q_1416_instruction.wav",
+    "image": "",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13329",
+        "image": "tasks/self_work/1416/opt_13329.png",
+        "label": "1"
+      },
+      {
+        "id": "13330",
+        "image": "tasks/self_work/1416/opt_13330.png",
+        "label": "3"
+      },
+      {
+        "id": "13331",
+        "image": "tasks/self_work/1416/opt_13331.png",
+        "label": "2"
+      },
+      {
+        "id": "13332",
+        "image": "tasks/self_work/1416/opt_13332.png",
+        "label": "4"
+      }
+    ],
+    "multiple": true,
+    "correct": [
+      "13330",
+      "13332"
+    ],
+    "solve_video": "videos/self_work/1416.mp4"
+  },
+  {
+    "sirs_id": 1417,
+    "type": "Различие",
+    "complexity": "Самые простые",
+    "instruction": "Покажи не зелёный и не жёлтый флажок",
+    "instruction_audio": "audio/self_work/q_1417_instruction.wav",
+    "image": "",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13333",
+        "image": "tasks/self_work/1417/opt_13333.png",
+        "label": "1"
+      },
+      {
+        "id": "13334",
+        "image": "tasks/self_work/1417/opt_13334.png",
+        "label": "3"
+      },
+      {
+        "id": "13335",
+        "image": "tasks/self_work/1417/opt_13335.png",
+        "label": "2"
+      },
+      {
+        "id": "13336",
+        "image": "tasks/self_work/1417/opt_13336.png",
+        "label": "4"
+      }
+    ],
+    "multiple": true,
+    "correct": [
+      "13335",
+      "13336"
+    ],
+    "solve_video": "videos/self_work/1417.mp4"
+  },
+  {
+    "sirs_id": 1418,
+    "type": "Различие",
+    "complexity": "Самые простые",
+    "instruction": "Покажи не большой и не маленький мячик",
+    "instruction_audio": "audio/self_work/q_1418_instruction.wav",
+    "image": "",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13337",
+        "image": "tasks/self_work/1418/opt_13337.png",
+        "label": "1"
+      },
+      {
+        "id": "13338",
+        "image": "tasks/self_work/1418/opt_13338.png",
+        "label": "3"
+      },
+      {
+        "id": "13339",
+        "image": "tasks/self_work/1418/opt_13339.png",
+        "label": "2"
+      },
+      {
+        "id": "13340",
+        "image": "tasks/self_work/1418/opt_13340.png",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13337",
+    "solve_video": "videos/self_work/1418.mp4"
+  },
+  {
+    "sirs_id": 1419,
+    "type": "Различие",
+    "complexity": "Самые простые",
+    "instruction": "Покажи не короткую и не длинную ленточку",
+    "instruction_audio": "audio/self_work/q_1419_instruction.wav",
+    "image": "",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "13341",
+        "image": "tasks/self_work/1419/opt_13341.png",
+        "label": "1"
+      },
+      {
+        "id": "13342",
+        "image": "tasks/self_work/1419/opt_13342.png",
+        "label": "3"
+      },
+      {
+        "id": "13343",
+        "image": "tasks/self_work/1419/opt_13343.png",
+        "label": "2"
+      },
+      {
+        "id": "13344",
+        "image": "tasks/self_work/1419/opt_13344.png",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "13342",
+    "solve_video": "videos/self_work/1419.mp4"
   },
   {
     "sirs_id": 1420,
@@ -957,7 +1135,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13421"
+    "correct": "13421",
+    "solve_video": "videos/self_work/1420.mp4"
   },
   {
     "sirs_id": 1421,
@@ -993,7 +1172,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13426"
+    "correct": "13426",
+    "solve_video": "videos/self_work/1421.mp4"
   },
   {
     "sirs_id": 1422,
@@ -1029,7 +1209,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13429"
+    "correct": "13429",
+    "solve_video": "videos/self_work/1422.mp4"
   },
   {
     "sirs_id": 1423,
@@ -1065,7 +1246,45 @@
       }
     ],
     "multiple": false,
-    "correct": "13434"
+    "correct": "13434",
+    "solve_video": "videos/self_work/1423.mp4"
+  },
+  {
+    "sirs_id": 1424,
+    "type": "Различие",
+    "complexity": "Сложные",
+    "instruction": "Найди рисунок, на котором машинка на скамейке, а мячик - под скамейкой",
+    "instruction_audio": "audio/self_work/q_1424_instruction.wav",
+    "image": "",
+    "empty_cell": [
+      0,
+      0
+    ],
+    "options": [
+      {
+        "id": "12773",
+        "image": "tasks/self_work/1424/opt_12773.jpg",
+        "label": "1"
+      },
+      {
+        "id": "12774",
+        "image": "tasks/self_work/1424/opt_12774.jpg",
+        "label": "3"
+      },
+      {
+        "id": "12775",
+        "image": "tasks/self_work/1424/opt_12775.jpg",
+        "label": "2"
+      },
+      {
+        "id": "12776",
+        "image": "tasks/self_work/1424/opt_12776.jpg",
+        "label": "4"
+      }
+    ],
+    "multiple": false,
+    "correct": "12774",
+    "solve_video": "videos/self_work/1424.mp4"
   },
   {
     "sirs_id": 1425,
@@ -1101,7 +1320,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12783"
+    "correct": "12783",
+    "solve_video": "videos/self_work/1425.mp4"
   },
   {
     "sirs_id": 1426,
@@ -1137,7 +1357,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12779"
+    "correct": "12779",
+    "solve_video": "videos/self_work/1426.mp4"
   },
   {
     "sirs_id": 1427,
@@ -1173,7 +1394,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12788"
+    "correct": "12788",
+    "solve_video": "videos/self_work/1427.mp4"
   },
   {
     "sirs_id": 1428,
@@ -1209,7 +1431,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13347"
+    "correct": "13347",
+    "solve_video": "videos/self_work/1428.mp4"
   },
   {
     "sirs_id": 1429,
@@ -1245,7 +1468,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13350"
+    "correct": "13350",
+    "solve_video": "videos/self_work/1429.mp4"
   },
   {
     "sirs_id": 1430,
@@ -1317,7 +1541,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12804"
+    "correct": "12804",
+    "solve_video": "videos/self_work/1431.mp4"
   },
   {
     "sirs_id": 1432,
@@ -1353,7 +1578,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13438"
+    "correct": "13438",
+    "solve_video": "videos/self_work/1432.mp4"
   },
   {
     "sirs_id": 1433,
@@ -1389,7 +1615,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13441"
+    "correct": "13441",
+    "solve_video": "videos/self_work/1433.mp4"
   },
   {
     "sirs_id": 1435,
@@ -1461,7 +1688,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12822"
+    "correct": "12822",
+    "solve_video": "videos/self_work/1436.mp4"
   },
   {
     "sirs_id": 1437,
@@ -1497,7 +1725,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12827"
+    "correct": "12827",
+    "solve_video": "videos/self_work/1437.mp4"
   },
   {
     "sirs_id": 1438,
@@ -1533,7 +1762,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12829"
+    "correct": "12829",
+    "solve_video": "videos/self_work/1438.mp4"
   },
   {
     "sirs_id": 1439,
@@ -1569,7 +1799,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12834"
+    "correct": "12834",
+    "solve_video": "videos/self_work/1439.mp4"
   },
   {
     "sirs_id": 1441,
@@ -1615,7 +1846,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13362"
+    "correct": "13362",
+    "solve_video": "videos/self_work/1441.mp4"
   },
   {
     "sirs_id": 1442,
@@ -1661,7 +1893,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13382"
+    "correct": "13382",
+    "solve_video": "videos/self_work/1442.mp4"
   },
   {
     "sirs_id": 1443,
@@ -1697,7 +1930,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13379"
+    "correct": "13379",
+    "solve_video": "videos/self_work/1443.mp4"
   },
   {
     "sirs_id": 1444,
@@ -1733,7 +1967,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13375"
+    "correct": "13375",
+    "solve_video": "videos/self_work/1444.mp4"
   },
   {
     "sirs_id": 1445,
@@ -1769,7 +2004,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13444"
+    "correct": "13444",
+    "solve_video": "videos/self_work/1445.mp4"
   },
   {
     "sirs_id": 1446,
@@ -1805,7 +2041,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13448"
+    "correct": "13448",
+    "solve_video": "videos/self_work/1446.mp4"
   },
   {
     "sirs_id": 1447,
@@ -1841,7 +2078,8 @@
       }
     ],
     "multiple": false,
-    "correct": "13453"
+    "correct": "13453",
+    "solve_video": "videos/self_work/1447.mp4"
   },
   {
     "sirs_id": 1449,
@@ -1877,7 +2115,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12875"
+    "correct": "12875",
+    "solve_video": "videos/self_work/1449.mp4"
   },
   {
     "sirs_id": 1450,
@@ -1923,7 +2162,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12881"
+    "correct": "12881",
+    "solve_video": "videos/self_work/1450.mp4"
   },
   {
     "sirs_id": 1451,
@@ -1959,7 +2199,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12886"
+    "correct": "12886",
+    "solve_video": "videos/self_work/1451.mp4"
   },
   {
     "sirs_id": 1452,
@@ -1995,7 +2236,8 @@
       }
     ],
     "multiple": false,
-    "correct": "12888"
+    "correct": "12888",
+    "solve_video": "videos/self_work/1452.mp4"
   },
   {
     "sirs_id": 3654,

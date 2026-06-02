@@ -84,7 +84,7 @@ class SettingsScreen(QWidget):
         lay = QVBoxLayout(w)
 
         self.tasks_slider = QSlider(Qt.Orientation.Horizontal)
-        self.tasks_slider.setRange(1, 10)
+        self.tasks_slider.setRange(1, 105)
         self.tasks_slider.setValue(self.settings["tasks_in_self_work"])
         lay.addWidget(QLabel(f"Количество задач в самостоятельной работе ({self.settings['tasks_in_self_work']})"))
         lay.addWidget(self.tasks_slider)

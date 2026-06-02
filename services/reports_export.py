@@ -390,6 +390,136 @@ def export_olympiad_results_to_docx(
     )
 
 
+def _escape_xml(text: str) -> str:
+    return (
+        str(text)
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def _build_simple_document_xml(
+    title: str,
+    info_lines: list[str],
+    headers: list[str],
+    rows: list[list[str]],
+) -> str:
+    body: list[str] = [
+        "<w:body>",
+        f'<w:p><w:pPr><w:jc w:val="center"/></w:pPr>'
+        f'<w:r><w:rPr><w:b/><w:sz w:val="28"/></w:rPr>'
+        f"<w:t>{_escape_xml(title)}</w:t></w:r></w:p>",
+    ]
+    for line in info_lines:
+        if not line.strip():
+            continue
+        body.append(
+            f'<w:p><w:r><w:t>{_escape_xml(line)}</w:t></w:r></w:p>'
+        )
+    if headers:
+        cols = len(headers)
+        body.append(
+            '<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/></w:tblPr>'
+        )
+        body.append("<w:tr>")
+        for header in headers:
+            body.append(
+                f'<w:tc><w:p><w:r><w:rPr><w:b/></w:rPr>'
+                f"<w:t>{_escape_xml(header)}</w:t></w:r></w:p></w:tc>"
+            )
+        body.append("</w:tr>")
+        for row_vals in rows:
+            body.append("<w:tr>")
+            for c in range(cols):
+                val = row_vals[c] if c < len(row_vals) else ""
+                body.append(
+                    f'<w:tc><w:p><w:r><w:t>{_escape_xml(val)}</w:t></w:r></w:p></w:tc>'
+                )
+            body.append("</w:tr>")
+        body.append("</w:tbl>")
+    body.append("</w:body>")
+    return (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+        + "".join(body)
+        + "</w:document>"
+    )
+
+
+def _save_report_docx_zipfile(path: str, document_xml: str) -> None:
+    import zipfile
+
+    content_types = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>"""
+    rels = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>"""
+    doc_rels = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>"""
+
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("[Content_Types].xml", content_types)
+        zf.writestr("_rels/.rels", rels)
+        zf.writestr("word/_rels/document.xml.rels", doc_rels)
+        zf.writestr("word/document.xml", document_xml.encode("utf-8"))
+
+
+def _export_rows_table(document, headers: list[str], rows: list[list[str]]) -> None:
+    if not headers:
+        return
+    doc_table = document.add_table(rows=1 + len(rows), cols=len(headers))
+    doc_table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    doc_table.style = "Table Grid"
+    for c, text in enumerate(headers):
+        cell = doc_table.cell(0, c)
+        cell.text = text
+        for paragraph in cell.paragraphs:
+            for run in paragraph.runs:
+                run.bold = True
+    for r, row_vals in enumerate(rows, start=1):
+        for c, text in enumerate(row_vals):
+            doc_table.cell(r, c).text = "" if text is None else str(text)
+
+
+def _save_report_docx(
+    parent: QWidget,
+    *,
+    title: str,
+    info_lines: list[str],
+    headers: list[str],
+    rows: list[list[str]],
+    filename_hint: str,
+) -> bool:
+    path = _choose_docx_path(parent, filename_hint)
+    if not path:
+        return False
+
+    parent_dir = os.path.dirname(path)
+    if parent_dir:
+        os.makedirs(parent_dir, exist_ok=True)
+
+    if Document is not None:
+        document = Document()
+        _fill_header(document, title, info_lines)
+        _export_rows_table(document, headers, rows)
+        document.core_properties.title = title
+        document.core_properties.subject = "СИРС-5.1 АСО Словесно-логическое мышление"
+        document.save(path)
+    else:
+        xml = _build_simple_document_xml(title, info_lines, headers, rows)
+        _save_report_docx_zipfile(path, xml)
+
+    QMessageBox.information(parent, "Экспорт в Word", f"Файл сохранён:\n{path}")
+    return True
+
+
 def export_report_to_word_com(
     parent: QWidget,
     *,
@@ -398,64 +528,24 @@ def export_report_to_word_com(
     headers: list[str],
     rows: list[list[str]],
     filename_hint: str,
-) -> None:
-    """Генерирует простой Word-отчет (COM), чтобы не зависеть от python-docx."""
-    if not _word_com_available():
+) -> bool:
+    """Сохраняет отчёт в .docx без Microsoft Word."""
+    try:
+        return _save_report_docx(
+            parent,
+            title=title,
+            info_lines=info_lines,
+            headers=headers,
+            rows=rows,
+            filename_hint=filename_hint,
+        )
+    except Exception as exc:
         QMessageBox.warning(
             parent,
             "Экспорт в Word",
-            "Не удалось найти COM-библиотеку Word (win32com).\n\n"
-            "Поставьте python-docx или убедитесь, что на ПК установлен Microsoft Word.",
+            f"Не удалось сохранить отчёт:\n{exc}",
         )
-        return
-
-    path = _choose_docx_path(parent, filename_hint)
-    if not path:
-        return
-
-    try:
-        word = win32com.client.Dispatch("Word.Application")  # type: ignore[name-defined]
-        word.Visible = False
-        doc = word.Documents.Add()
-
-        # Заголовок.
-        p = doc.Paragraphs.Add()
-        p.Range.Text = title
-        try:
-            p.Range.Font.Bold = True
-            p.Range.Font.Size = 14
-        except Exception:
-            pass
-        doc.Paragraphs.Add().Range.Text = ""
-
-        for line in info_lines:
-            if not line.strip():
-                continue
-            pr = doc.Paragraphs.Add()
-            pr.Range.Text = line
-
-        doc.Paragraphs.Add().Range.Text = ""
-
-        # Таблица.
-        qt_table = QTableWidget(len(rows), len(headers))
-        qt_table.setHorizontalHeaderLabels(headers)
-        for r, row_vals in enumerate(rows):
-            for c, val in enumerate(row_vals):
-                from PyQt6.QtWidgets import QTableWidgetItem
-                qt_table.setItem(r, c, QTableWidgetItem("" if val is None else str(val)))
-
-        # include_check_column не нужен для отчета — просто выровняем поведение.
-        # (Если первая колонка пустая — пропускаем её, чтобы не ломать структуру.)
-        _export_table_with_word_com(doc, qt_table, include_check_column=False)
-
-        doc.SaveAs(str(path))
-        doc.Close()
-        word.Quit()
-    except Exception as e:  # pragma: no cover
-        QMessageBox.warning(parent, "Экспорт в Word", _friendly_word_com_error(e))
-        return
-
-    QMessageBox.information(parent, "Экспорт в Word", f"Файл сохранён:\n{path}")
+        return False
 
 
 def _parse_period_date(date_str: str) -> datetime | None:
@@ -490,7 +580,7 @@ def export_period_report_to_word(
     extra_flags: dict[str, bool] | None = None,
     top_n: str = "all",
     score_limit: int = 0,
-) -> None:
+) -> bool:
     """Формирование отчета по выбранному периоду (упрощённая версия для клона)."""
     start_dt = _parse_period_date(period_start)
     end_dt = _parse_period_date(period_end)
@@ -547,8 +637,7 @@ def export_period_report_to_word(
         if top_n in {"10", "100", "1000"}:
             rows = rows[: int(top_n)]
 
-    elif work_type == "diag":
-        # В текущем клоне нет дат для диагностики — используем накопленные оценки.
+    elif work_type in ("diag", "self"):
         entry = {}
         try:
             root = Path(__file__).resolve().parents[1]
@@ -563,7 +652,6 @@ def export_period_report_to_word(
             rows.append([str(task_type), str(int(grade))])
 
     else:
-        # self work: используем lesson_progress
         try:
             grades = get_user_grades(user_name)
         except Exception:
@@ -580,7 +668,7 @@ def export_period_report_to_word(
     safe_name = (report_name or "report").replace("/", "-").replace("\\", "-")
     filename_hint = f"Отчет_{work_type}_{safe_name}.docx"
 
-    export_report_to_word_com(
+    return export_report_to_word_com(
         parent,
         title="СИРС-5.1 АСО — Ведомость/Отчет",
         info_lines=info_lines,

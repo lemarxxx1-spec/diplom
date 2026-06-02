@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import (
     QButtonGroup,
     QCheckBox,
@@ -17,7 +16,7 @@ from PyQt6.QtWidgets import (
 )
 
 from ui.norms import NormColumnDelegate, style_norm_item
-from ui.icons import check_icon, door_icon
+from ui.icons import ACTION_BTN_ICON, door_back_icon, next_icon, start_icon
 from ui.widgets.common import GoldenActionButton
 from ui.widgets.search_panel import SearchPanel
 from ui.widgets.wizard_sidebar import WizardSidebar
@@ -171,7 +170,12 @@ class ParamWizardPage(QWidget):
 
         actions = QGroupBox("Выберите действие")
         a_lay = QHBoxLayout(actions)
-        self.next_btn = GoldenActionButton(next_label, QIcon(check_icon(32)))
+        action_icon = (
+            start_icon(ACTION_BTN_ICON)
+            if next_label.startswith("Начать")
+            else next_icon(ACTION_BTN_ICON)
+        )
+        self.next_btn = GoldenActionButton(next_label, action_icon)
         self.next_btn.setEnabled(False)
         self.next_btn.clicked.connect(self.next_clicked.emit)
         a_lay.addWidget(self.next_btn)
@@ -184,7 +188,7 @@ class ParamWizardPage(QWidget):
                 self.extra_btns[key] = btn
                 a_lay.addWidget(btn)
 
-        self.back_btn = GoldenActionButton("Назад", QIcon(door_icon(32)))
+        self.back_btn = GoldenActionButton("Назад", door_back_icon(ACTION_BTN_ICON))
         self.back_btn.clicked.connect(self.back_clicked.emit)
         a_lay.addWidget(self.back_btn)
         content.addWidget(actions)

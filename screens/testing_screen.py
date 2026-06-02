@@ -16,13 +16,14 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from services.audio import AudioPlayer, ensure_instruction_audio
 from services.session import TaskAnswer, get_session, record_answer, start_session
 from services.settings import load_settings
 from tasks.loader import AnalogyTask, tasks_for_session
 from ui.constants import SANS
-from ui.icons import door_icon
+from ui.icons import ACTION_BTN_ICON, back_icon, exit_icon, next_icon
 from ui.state import APP_STATE
-from ui.widgets.common import GoldenActionButton, StatusFooter
+from ui.widgets.common import GoldenActionButton, SpeakerButton, StatusFooter
 
 
 class TestingScreen(QWidget):
@@ -37,6 +38,7 @@ class TestingScreen(QWidget):
         self._grid_labels: list[list[QLabel]] = []
         self._option_buttons: list[QRadioButton] = []
         self._option_labels: dict[str, str] = {}
+        self._audio = AudioPlayer()
 
         lay = QVBoxLayout(self)
         top = QHBoxLayout()
@@ -85,17 +87,19 @@ class TestingScreen(QWidget):
 
         extra = QGroupBox("Дополнительно к условию")
         e_lay = QHBoxLayout(extra)
-        e_lay.addWidget(QPushButton("🔊"))
+        self.audio_btn = SpeakerButton()
+        self.audio_btn.clicked.connect(self._play_instruction)
+        e_lay.addWidget(self.audio_btn)
         bottom.addWidget(extra)
 
         ctrl = QGroupBox("Управление")
         c_lay = QHBoxLayout(ctrl)
-        self.back_btn = GoldenActionButton("Назад")
+        self.back_btn = GoldenActionButton("Назад", back_icon(ACTION_BTN_ICON))
         self.back_btn.clicked.connect(self._go_back)
-        self.next_btn = GoldenActionButton("Далее")
+        self.next_btn = GoldenActionButton("Далее", next_icon(ACTION_BTN_ICON))
         self.next_btn.setEnabled(False)
         self.next_btn.clicked.connect(self._go_next)
-        exit_btn = GoldenActionButton("", QIcon(door_icon(32)))
+        exit_btn = GoldenActionButton("", exit_icon(ACTION_BTN_ICON))
         exit_btn.clicked.connect(self._exit)
         c_lay.addWidget(self.back_btn)
         c_lay.addWidget(self.next_btn)
@@ -206,6 +210,15 @@ class TestingScreen(QWidget):
     def _on_answer_selected(self) -> None:
         self.next_btn.setEnabled(True)
 
+    def _play_instruction(self) -> None:
+        if not self._tasks or self._index >= len(self._tasks):
+            return
+        task = self._tasks[self._index]
+        mode = APP_STATE.mode or "diag"
+        rel = f"audio/{mode}/task_{task.id}_instruction.wav"
+        path = ensure_instruction_audio(task.instruction, rel)
+        self._audio.play_file(path)
+
     def _on_task_selected(self, row: int) -> None:
         if row >= 0 and row < len(self._tasks):
             self._timer.stop()
@@ -267,6 +280,7 @@ class TestingScreen(QWidget):
 
     def _exit(self) -> None:
         self._timer.stop()
+        self._audio.stop()
         self.back_requested.emit()
 
     def showEvent(self, event) -> None:

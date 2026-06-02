@@ -1,10 +1,25 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
-from PyQt6.QtCore import Qt, QPoint
-from PyQt6.QtGui import QColor, QFont, QPainter, QPen, QPixmap
+from PyQt6.QtCore import Qt, QPoint, QPointF, QRectF, QSize
+from PyQt6.QtGui import (
+    QColor,
+    QFont,
+    QImage,
+    QPainter,
+    QPainterPath,
+    QPen,
+    QPixmap,
+    QPolygonF,
+    QRadialGradient,
+)
 from PyQt6.QtWidgets import QLabel
+
+_MENU_ICON_DIR = Path(__file__).resolve().parents[1] / "assets" / "images" / "menu"
+ACTION_BTN_ICON = 52
+SPEAKER_BTN_ICON = 72
 
 
 def _pixmap(draw_fn, size: int = 32) -> QPixmap:
@@ -73,6 +88,119 @@ def check_icon(size: int = 40) -> QPixmap:
     return _pixmap(draw, size)
 
 
+def next_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
+    """Зелёная стрелка для кнопок «Далее»."""
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "next.png"
+    loaded = _tight_scaled_png(path, size)
+    if loaded is not None:
+        return loaded
+    return nav_arrow_icon("right", size)
+
+
+def start_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
+    """Зелёная галочка для кнопок «Начать»."""
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "start.png"
+    loaded = _tight_scaled_png(path, size)
+    if loaded is not None:
+        return loaded
+    return check_icon(size)
+
+
+def _crop_transparent(pm: QPixmap, *, alpha_min: int = 32) -> QPixmap:
+    img = pm.toImage().convertToFormat(QImage.Format.Format_ARGB32)
+    w, h = img.width(), img.height()
+    min_x, min_y, max_x, max_y = w, h, -1, -1
+    for y in range(h):
+        for x in range(w):
+            if QColor(img.pixel(x, y)).alpha() > alpha_min:
+                min_x = min(min_x, x)
+                min_y = min(min_y, y)
+                max_x = max(max_x, x)
+                max_y = max(max_y, y)
+    if max_x < min_x or max_y < min_y:
+        return pm
+    return pm.copy(min_x, min_y, max_x - min_x + 1, max_y - min_y + 1)
+
+
+def _tight_scaled_png(path: Path, size: int) -> QPixmap | None:
+    if not path.is_file():
+        return None
+    src = QPixmap(str(path))
+    if src.isNull():
+        return None
+    cropped = _crop_transparent(src)
+    scaled = cropped.scaled(
+        size,
+        size,
+        Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+        Qt.TransformationMode.SmoothTransformation,
+    )
+    x = max(0, (scaled.width() - size) // 2)
+    y = max(0, (scaled.height() - size) // 2)
+    return scaled.copy(x, y, min(size, scaled.width()), min(size, scaled.height()))
+
+
+def _scaled_png(path: Path, size: int) -> QPixmap | None:
+    if not path.is_file():
+        return None
+    src = QPixmap(str(path))
+    if src.isNull():
+        return None
+    return src.scaled(
+        size,
+        size,
+        Qt.AspectRatioMode.KeepAspectRatio,
+        Qt.TransformationMode.SmoothTransformation,
+    )
+
+
+def exit_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
+    """Красная кнопка питания для «Выход»."""
+    return power_icon(size)
+
+
+def door_back_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
+    """Дверь со стрелкой для кнопок «Назад» в мастерах."""
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "exit_door.png"
+    loaded = _tight_scaled_png(path, size)
+    if loaded is not None:
+        return loaded
+
+    def draw(p: QPainter, s: int) -> None:
+        p.setBrush(QColor("#8B4513"))
+        p.setPen(QPen(QColor("#333"), 1))
+        door_x = s * 5 // 12
+        door_y = s // 6
+        door_w = s * 5 // 12
+        door_h = s * 2 // 3
+        p.drawRect(door_x, door_y, door_w, door_h)
+        p.setBrush(QColor("#FFD700"))
+        p.setPen(Qt.PenStyle.NoPen)
+        p.drawEllipse(door_x + door_w - s // 7, door_y + door_h // 2 - s // 14, s // 8, s // 8)
+        p.setBrush(QColor("#0066CC"))
+        arrow = QPolygonF(
+            [
+                QPointF(s // 5, s / 2),
+                QPointF(door_x - s // 10, s / 2 - s // 7),
+                QPointF(door_x - s // 10, s / 2 + s // 7),
+            ]
+        )
+        p.drawPolygon(arrow)
+        p.setPen(QPen(QColor("#0066CC"), max(2, s // 18)))
+        p.drawLine(int(s // 5), int(s / 2), int(door_x), int(s / 2))
+
+    return _pixmap(draw, size)
+
+
+def back_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
+    """Зелёная стрелка влево для кнопок «Назад» в тестах."""
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "back.png"
+    loaded = _tight_scaled_png(path, size)
+    if loaded is not None:
+        return loaded
+    return nav_arrow_icon("left", size)
+
+
 def forbid_icon(size: int = 40) -> QPixmap:
     def draw(p: QPainter, s: int) -> None:
         p.setBrush(QColor("#CC0000"))
@@ -96,7 +224,12 @@ def door_icon(size: int = 40) -> QPixmap:
     return _pixmap(draw, size)
 
 
-def key_icon(size: int = 28) -> QPixmap:
+def key_icon(size: int = 36) -> QPixmap:
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "key.png"
+    loaded = _tight_scaled_png(path, size)
+    if loaded is not None:
+        return loaded
+
     def draw(p: QPainter, s: int) -> None:
         p.setPen(QPen(QColor("#8B6914"), 2))
         p.setBrush(QColor("#FFD700"))
@@ -109,6 +242,11 @@ def key_icon(size: int = 28) -> QPixmap:
 
 
 def document_icon(size: int = 28) -> QPixmap:
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "report_sheet.png"
+    loaded = _tight_scaled_png(path, size)
+    if loaded is not None:
+        return loaded
+
     def draw(p: QPainter, s: int) -> None:
         p.setBrush(QColor("white"))
         p.setPen(QPen(QColor("#333"), 1))
@@ -121,6 +259,16 @@ def document_icon(size: int = 28) -> QPixmap:
 
 
 def magnifier_icon(w: int = 120, h: int = 120) -> QPixmap:
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "magnifier.png"
+    if path.is_file():
+        src = QPixmap(str(path))
+        if not src.isNull():
+            return src.scaled(
+                w,
+                h,
+                Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation,
+            )
     pm = QPixmap(w, h)
     pm.fill(Qt.GlobalColor.transparent)
     p = QPainter(pm)
@@ -134,31 +282,117 @@ def magnifier_icon(w: int = 120, h: int = 120) -> QPixmap:
     return pm
 
 
-def star_menu_icon(stars: int, size: int = 28) -> QPixmap:
-    def draw(p: QPainter, s: int) -> None:
-        p.setBrush(QColor("#0066CC"))
-        p.setPen(Qt.PenStyle.NoPen)
-        p.drawEllipse(0, 0, s - 1, s - 1)
-        p.setPen(QPen(QColor("#FFD700"), 1))
-        p.setBrush(QColor("#FFD700"))
-        for i in range(stars):
-            cx = s // 3 + i * 5
-            p.drawEllipse(cx, s // 3, 5, 5)
+def _menu_png(filename: str, size: int) -> QPixmap | None:
+    """PNG из assets/images/menu/ (вырезка с оригинала) — приоритет над отрисовкой."""
+    path = _MENU_ICON_DIR / filename
+    if not path.is_file():
+        return None
+    src = QPixmap(str(path))
+    if src.isNull():
+        return None
+    return src.scaled(
+        size,
+        size,
+        Qt.AspectRatioMode.KeepAspectRatio,
+        Qt.TransformationMode.SmoothTransformation,
+    )
 
-    return _pixmap(draw, size)
+
+def _serrated_disc_path(cx: float, cy: float, r_outer: float, r_inner: float, teeth: int = 18) -> QPainterPath:
+    path = QPainterPath()
+    pts: list[QPointF] = []
+    for i in range(teeth * 2):
+        ang = math.tau * i / (teeth * 2) - math.pi / 2
+        r = r_outer if i % 2 == 0 else r_inner
+        pts.append(QPointF(cx + r * math.cos(ang), cy + r * math.sin(ang)))
+    path.addPolygon(QPolygonF(pts))
+    path.closeSubpath()
+    return path
+
+
+def _paint_five_point_star(
+    p: QPainter, cx: float, cy: float, outer_r: float, inner_r: float, fill: QColor
+) -> None:
+    pts: list[QPointF] = []
+    for i in range(10):
+        ang = math.pi / 2 + math.tau * i / 10
+        r = outer_r if i % 2 == 0 else inner_r
+        pts.append(QPointF(cx + r * math.cos(ang), cy - r * math.sin(ang)))
+    p.setPen(Qt.PenStyle.NoPen)
+    p.setBrush(fill)
+    p.drawPolygon(QPolygonF(pts))
+
+
+def _paint_star_badge(p: QPainter, s: int, stars: int) -> None:
+    """Синий «медальон» с зубчатым краем и жёлтыми звёздами — как в Logic.exe."""
+    pad = max(1, s // 16)
+    cx, cy = s / 2, s / 2
+    r_outer = s / 2 - pad
+    r_inner = r_outer * 0.82
+
+    p.setPen(QPen(QColor("#1a2848"), 1))
+    p.setBrush(QColor("#1a2848"))
+    p.drawPath(_serrated_disc_path(cx, cy, r_outer, r_inner))
+
+    sphere_r = r_inner * 0.88
+    grad = QRadialGradient(QPointF(cx - sphere_r * 0.25, cy - sphere_r * 0.35), sphere_r * 0.2)
+    grad.setColorAt(0.0, QColor("#e8f4ff"))
+    grad.setColorAt(0.35, QColor("#5eb0f0"))
+    grad.setColorAt(0.75, QColor("#2470c8"))
+    grad.setColorAt(1.0, QColor("#0a4088"))
+    p.setPen(Qt.PenStyle.NoPen)
+    p.setBrush(grad)
+    p.drawEllipse(QRectF(cx - sphere_r, cy - sphere_r, sphere_r * 2, sphere_r * 2))
+
+    star_r = max(2.5, s * 0.11)
+    step = star_r * 2.4
+    gold = QColor("#ffcc00")
+    if stars == 1:
+        positions = [cx]
+    else:
+        span = step * (stars - 1)
+        positions = [cx - span / 2 + i * step for i in range(stars)]
+    for sx in positions:
+        _paint_five_point_star(p, sx, cy + s * 0.02, star_r, star_r * 0.42, gold)
+
+
+def _paint_grades_badge(p: QPainter, s: int) -> None:
+    """Коллаж цифр оценок — как «Мои оценки» в оригинале."""
+    def digit(val: str, x: int, y: int, color: QColor, alpha: int, px: int) -> None:
+        p.setPen(Qt.PenStyle.NoPen)
+        c = QColor(color)
+        c.setAlpha(alpha)
+        p.setPen(QPen(c))
+        f = QFont("Tahoma", px, QFont.Weight.Bold)
+        p.setFont(f)
+        p.drawText(x, y, val)
+
+    digit("4", int(s * 0.08), int(s * 0.22), QColor("#2d8a2d"), 200, max(7, s // 4))
+    digit("3", int(s * 0.02), int(s * 0.52), QColor("#888888"), 120, max(6, s // 5))
+    digit("5", int(s * 0.34), int(s * 0.12), QColor("#8b2252"), 140, max(8, s // 3))
+    digit("5", int(s * 0.22), int(s * 0.38), QColor("#103080"), 255, max(11, s * 2 // 5))
+    digit("2", int(s * 0.52), int(s * 0.55), QColor("#666666"), 100, max(6, s // 5))
+
+
+def star_menu_icon(stars: int, size: int = 28) -> QPixmap:
+    png_by_stars = {
+        1: "olympiad_1star.png",
+        2: "self_2stars.png",
+        3: "diag_3stars.png",
+    }
+    name = png_by_stars.get(stars)
+    if name:
+        loaded = _menu_png(name, size)
+        if loaded is not None:
+            return loaded
+    return _pixmap(lambda p, s: _paint_star_badge(p, s, stars), size)
 
 
 def grades_menu_icon(size: int = 28) -> QPixmap:
-    def draw(p: QPainter, s: int) -> None:
-        p.setBrush(QColor("#0066CC"))
-        p.setPen(Qt.PenStyle.NoPen)
-        p.drawEllipse(0, 0, s - 1, s - 1)
-        p.setPen(QPen(QColor("white")))
-        f = QFont("Tahoma", max(10, s // 2), QFont.Weight.Bold)
-        p.setFont(f)
-        p.drawText(0, 0, s, s, int(Qt.AlignmentFlag.AlignCenter), "5")
-
-    return _pixmap(draw, size)
+    loaded = _menu_png("grades.png", size)
+    if loaded is not None:
+        return loaded
+    return _pixmap(_paint_grades_badge, size)
 
 
 def game_menu_icon(size: int = 28) -> QPixmap:
@@ -189,16 +423,7 @@ def settings_menu_icon(size: int = 28) -> QPixmap:
 
 
 def exit_menu_icon(size: int = 28) -> QPixmap:
-    def draw(p: QPainter, s: int) -> None:
-        p.setBrush(QColor("#0066CC"))
-        p.setPen(Qt.PenStyle.NoPen)
-        p.drawEllipse(0, 0, s - 1, s - 1)
-        p.setPen(QPen(QColor("#87CEEB"), 1))
-        p.setBrush(QColor("#87CEEB"))
-        for dx, dy in ((s // 4, s // 3), (s // 2, s // 4), (3 * s // 4, s // 3)):
-            p.drawEllipse(dx, dy, 5, 5)
-
-    return _pixmap(draw, size)
+    return exit_icon(size)
 
 
 def icon_label(pm: QPixmap) -> QLabel:
@@ -208,24 +433,51 @@ def icon_label(pm: QPixmap) -> QLabel:
     return lbl
 
 
-def speaker_icon(size: int = 48) -> QPixmap:
+def speaker_icon(size: int = SPEAKER_BTN_ICON) -> QPixmap:
+    """Иконка озвучки условия задачи."""
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "speaker.png"
+    loaded = _tight_scaled_png(path, size)
+    if loaded is not None:
+        return loaded
+
     def draw(p: QPainter, s: int) -> None:
-        p.setBrush(QColor("#C87830"))
-        p.setPen(QPen(QColor("#8B4513"), 1))
-        p.drawEllipse(2, 2, s - 4, s - 4)
-        p.setBrush(QColor("#E8A040"))
+        m = max(2, s // 20)
+        # Глянцевая оранжевая сфера.
+        sphere = QRadialGradient(s * 0.38, s * 0.32, s * 0.58)
+        sphere.setColorAt(0.0, QColor("#FFE8A8"))
+        sphere.setColorAt(0.35, QColor("#F0A040"))
+        sphere.setColorAt(0.75, QColor("#D87820"))
+        sphere.setColorAt(1.0, QColor("#A85010"))
+        p.setPen(QPen(QColor("#7A4010"), max(1, s // 32)))
+        p.setBrush(sphere)
+        p.drawEllipse(m, m, s - 2 * m, s - 2 * m)
+
         p.setPen(Qt.PenStyle.NoPen)
-        p.drawEllipse(s // 4, s // 4, s // 2, s // 2)
-        p.setBrush(QColor("white"))
+        p.setBrush(QColor(255, 255, 255, 110))
+        p.drawEllipse(s // 5, s // 7, s * 45 // 100, s * 38 // 100)
+
+        # Белый динамик (корпус + раструб).
+        p.setBrush(QColor("#FFFFFF"))
+        p.drawRect(s * 24 // 100, s * 39 // 100, s * 9 // 100, s * 22 // 100)
         p.drawPolygon(
             [
-                QPoint(s * 3 // 8, s * 5 // 16),
-                QPoint(s * 3 // 8, s * 11 // 16),
-                QPoint(s * 5 // 8, s * 11 // 16),
-                QPoint(s * 5 // 8, s * 5 // 16),
+                QPoint(s * 31 // 100, s * 36 // 100),
+                QPoint(s * 31 // 100, s * 64 // 100),
+                QPoint(s * 47 // 100, s * 57 // 100),
+                QPoint(s * 47 // 100, s * 43 // 100),
             ]
         )
-        p.drawRect(s * 5 // 8, s * 9 // 32, s // 8, s // 4)
+
+        # Две дуги звука справа (как в оригинале).
+        wave_pen = QPen(QColor("#FFFFFF"), max(2, s // 14))
+        wave_pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+        p.setPen(wave_pen)
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        base_x = s * 48 // 100
+        for idx, radius in enumerate((s * 9 // 100, s * 14 // 100)):
+            x = base_x + idx * (s * 3 // 100)
+            y = s // 2 - radius
+            p.drawArc(x, y, 2 * radius, 2 * radius, 300 * 16, 120 * 16)
 
     return _pixmap(draw, size)
 
@@ -246,7 +498,27 @@ def nav_arrow_icon(direction: str = "right", size: int = 40) -> QPixmap:
     return _pixmap(draw, size)
 
 
+def _scaled_png_fitted(path: Path, max_size: int) -> QPixmap | None:
+    if not path.is_file():
+        return None
+    src = QPixmap(str(path))
+    if src.isNull():
+        return None
+    cropped = _crop_transparent(src)
+    return cropped.scaled(
+        max_size,
+        max_size,
+        Qt.AspectRatioMode.KeepAspectRatio,
+        Qt.TransformationMode.SmoothTransformation,
+    )
+
+
 def rocket_icon(size: int = 140) -> QPixmap:
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "rocket.png"
+    loaded = _scaled_png_fitted(path, size)
+    if loaded is not None:
+        return loaded
+
     def draw(p: QPainter, s: int) -> None:
         body = QColor("#FF3B1F")
         wing = QColor("#FFD400")
@@ -331,7 +603,25 @@ def task_check_icon(size: int = 18) -> QPixmap:
     return _pixmap(draw, size)
 
 
-def footprints_icon(size: int = 40) -> QPixmap:
+def task_wrong_icon(size: int = 18) -> QPixmap:
+    """Красная пометка неверного ответа в списке задач."""
+    def draw(p: QPainter, s: int) -> None:
+        p.setBrush(QColor("#CC0000"))
+        p.setPen(Qt.PenStyle.NoPen)
+        p.drawRect(1, 1, s - 2, s - 2)
+        p.setPen(QPen(QColor("white"), 2))
+        p.drawLine(4, 4, s - 4, s - 4)
+        p.drawLine(s - 4, 4, 4, s - 4)
+
+    return _pixmap(draw, size)
+
+
+def footprints_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "footprints.png"
+    loaded = _tight_scaled_png(path, size)
+    if loaded is not None:
+        return loaded
+
     def draw(p: QPainter, s: int) -> None:
         p.setBrush(QColor("#0066CC"))
         p.setPen(Qt.PenStyle.NoPen)
@@ -342,7 +632,12 @@ def footprints_icon(size: int = 40) -> QPixmap:
     return _pixmap(draw, size)
 
 
-def admin_gear_icon(size: int = 40) -> QPixmap:
+def admin_gear_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "admin_gear.png"
+    loaded = _tight_scaled_png(path, size)
+    if loaded is not None:
+        return loaded
+
     def draw(p: QPainter, s: int) -> None:
         p.setBrush(QColor("#0066CC"))
         p.setPen(Qt.PenStyle.NoPen)
@@ -363,7 +658,12 @@ def admin_gear_icon(size: int = 40) -> QPixmap:
     return _pixmap(draw, size)
 
 
-def registration_icon(size: int = 40) -> QPixmap:
+def registration_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "registration.png"
+    loaded = _tight_scaled_png(path, size)
+    if loaded is not None:
+        return loaded
+
     def draw(p: QPainter, s: int) -> None:
         p.setBrush(QColor("#F5F5F5"))
         p.setPen(QPen(QColor("#333"), 1))
@@ -376,7 +676,12 @@ def registration_icon(size: int = 40) -> QPixmap:
     return _pixmap(draw, size)
 
 
-def power_icon(size: int = 40) -> QPixmap:
+def power_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "power.png"
+    loaded = _tight_scaled_png(path, size)
+    if loaded is not None:
+        return loaded
+
     def draw(p: QPainter, s: int) -> None:
         p.setBrush(QColor("#CC0000"))
         p.setPen(Qt.PenStyle.NoPen)
@@ -388,7 +693,12 @@ def power_icon(size: int = 40) -> QPixmap:
     return _pixmap(draw, size)
 
 
-def person_key_icon(size: int = 36) -> QPixmap:
+def person_key_icon(size: int = 48) -> QPixmap:
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "person_key.png"
+    loaded = _tight_scaled_png(path, size)
+    if loaded is not None:
+        return loaded
+
     def draw(p: QPainter, s: int) -> None:
         p.setBrush(QColor("#D4A84B"))
         p.setPen(QPen(QColor("#333"), 1))
@@ -401,7 +711,33 @@ def person_key_icon(size: int = 36) -> QPixmap:
     return _pixmap(draw, size)
 
 
-def save_disk_icon(size: int = 32) -> QPixmap:
+def eye_open_icon(size: int = 28) -> QPixmap:
+    def draw(p: QPainter, s: int) -> None:
+        p.setPen(QPen(QColor("#222222"), max(2, s // 14)))
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        p.drawEllipse(s // 5, s // 3, 3 * s // 5, s // 3)
+        p.setBrush(QColor("#222222"))
+        p.drawEllipse(s * 2 // 5, s * 2 // 5, s // 5, s // 5)
+
+    return _pixmap(draw, size)
+
+
+def eye_closed_icon(size: int = 28) -> QPixmap:
+    def draw(p: QPainter, s: int) -> None:
+        p.setPen(QPen(QColor("#222222"), max(2, s // 14)))
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        p.drawEllipse(s // 5, s // 3, 3 * s // 5, s // 3)
+        p.drawLine(s // 6, s * 5 // 6, s * 5 // 6, s // 6)
+
+    return _pixmap(draw, size)
+
+
+def save_disk_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "save_disk.png"
+    loaded = _tight_scaled_png(path, size)
+    if loaded is not None:
+        return loaded
+
     def draw(p: QPainter, s: int) -> None:
         p.setBrush(QColor("#444"))
         p.setPen(QPen(QColor("#222")))
@@ -412,3 +748,12 @@ def save_disk_icon(size: int = 32) -> QPixmap:
         p.drawRect(s // 3, s // 2, s // 3, s // 3)
 
     return _pixmap(draw, size)
+
+
+def animal_grade_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
+    """Иконка «Оценка животными»."""
+    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "animal_grade.png"
+    loaded = _tight_scaled_png(path, size)
+    if loaded is not None:
+        return loaded
+    return document_icon(size)

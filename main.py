@@ -2,7 +2,7 @@ import sys
 
 from PyQt6.QtWidgets import QApplication
 
-from ui.adaptive import apply_adaptive_window, configure_application
+from ui.adaptive import configure_application
 from ui.main_window import MainWindow
 
 
@@ -11,8 +11,7 @@ def main() -> None:
     app = QApplication(sys.argv)
     app.setApplicationName("СИРС-5.1 АСО Словесно-логическое мышление")
     win = MainWindow()
-    apply_adaptive_window(win)
-    win.show()
+    win.showMaximized()
     sys.exit(app.exec())
 
 

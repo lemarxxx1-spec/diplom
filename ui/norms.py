@@ -18,6 +18,11 @@ NORM_OK = "Норма"
 NORM_SLIGHTLY_ABOVE = "Немного выше нормы"
 
 
+def norm_grade_for_diag_answer(is_correct: bool) -> int:
+    """Оценка нормы по одному ответу в диагностике (не накопленный прогресс)."""
+    return 4 if is_correct else 2
+
+
 def norm_label_from_grade(grade: int) -> str:
     if grade <= 2:
         return NORM_BELOW

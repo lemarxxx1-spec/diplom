@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QIcon
+from PyQt6.QtCore import Qt, QSize, pyqtSignal
+from PyQt6.QtGui import QFont, QIcon
 from PyQt6.QtWidgets import (
     QButtonGroup,
     QGridLayout,
@@ -10,6 +10,7 @@ from PyQt6.QtWidgets import (
     QLabel,
     QLineEdit,
     QMessageBox,
+    QPushButton,
     QRadioButton,
     QSizePolicy,
     QTableWidget,
@@ -20,17 +21,22 @@ from PyQt6.QtWidgets import (
 
 from services.users import UserRecord, load_users
 from ui.adaptive import bind_screen_sections, set_expanding
+from ui.constants import SERIF
 from ui.icons import (
+    ACTION_BTN_ICON,
     admin_gear_icon,
+    exit_icon,
+    eye_closed_icon,
+    eye_open_icon,
     footprints_icon,
     key_icon,
     person_key_icon,
-    power_icon,
     registration_icon,
+    sirs_logo,
 )
 from ui.state import APP_STATE
 from ui.table_utils import lock_table_columns
-from ui.widgets.common import GoldenActionButton, ScreenHeader, StatusFooter
+from ui.widgets.common import GoldenActionButton, StatusFooter
 from ui.widgets.search_panel import SearchPanel
 
 
@@ -121,12 +127,23 @@ class LoginScreen(QWidget):
         lay.setContentsMargins(12, 8, 12, 8)
 
         header_row = QHBoxLayout()
-        icon_lbl = QLabel()
-        icon_lbl.setPixmap(person_key_icon(36))
-        icon_lbl.setFixedSize(40, 40)
-        header_row.addWidget(icon_lbl)
-        self.header = ScreenHeader("Вход", centered=True)
-        header_row.addWidget(self.header, stretch=1)
+        header_row.addStretch()
+        title = QLabel("Вход")
+        title.setObjectName("screenTitle")
+        title.setFont(QFont(SERIF, 22, QFont.Weight.Bold))
+        header_row.addWidget(title)
+        person_pm = person_key_icon(48)
+        person_lbl = QLabel()
+        person_lbl.setObjectName("headerIcon")
+        person_lbl.setPixmap(person_pm)
+        person_lbl.setFixedSize(person_pm.size())
+        person_lbl.setScaledContents(False)
+        header_row.addWidget(person_lbl, 0, Qt.AlignmentFlag.AlignVCenter)
+        header_row.addStretch()
+        logo = QLabel()
+        logo.setObjectName("headerLogo")
+        logo.setPixmap(sirs_logo())
+        header_row.addWidget(logo)
         lay.addLayout(header_row)
 
         group = QGroupBox("Выберите себя в списке")
@@ -150,31 +167,43 @@ class LoginScreen(QWidget):
         pwd_group = QGroupBox("Введите пароль")
         pwd_lay = QHBoxLayout(pwd_group)
         key_lbl = QLabel()
-        key_lbl.setPixmap(key_icon(24))
-        key_lbl.setFixedSize(28, 28)
+        key_lbl.setObjectName("pwdKeyIcon")
+        key_pm = key_icon(40)
+        key_lbl.setPixmap(key_pm)
+        key_lbl.setFixedSize(key_pm.size())
         pwd_lay.addWidget(key_lbl)
         self.pwd = QLineEdit()
         self.pwd.setEchoMode(QLineEdit.EchoMode.Password)
         self.pwd.returnPressed.connect(self._login)
         pwd_lay.addWidget(self.pwd)
+        self._pwd_visible = False
+        self.pwd_toggle = QPushButton()
+        self.pwd_toggle.setObjectName("eyeBtn")
+        self.pwd_toggle.setFlat(True)
+        self.pwd_toggle.setToolTip("Показать пароль")
+        self.pwd_toggle.setFixedSize(34, 34)
+        self.pwd_toggle.setIcon(QIcon(eye_closed_icon(28)))
+        self.pwd_toggle.setIconSize(QSize(28, 28))
+        self.pwd_toggle.clicked.connect(self._toggle_password_visibility)
+        pwd_lay.addWidget(self.pwd_toggle)
         lay.addWidget(pwd_group)
 
         actions = QGroupBox("Выберите действие")
         grid = QGridLayout(actions)
         grid.setSpacing(8)
 
-        self.start_btn = GoldenActionButton("Начать занятие", footprints_icon(36))
+        self.start_btn = GoldenActionButton("Начать занятие", footprints_icon(ACTION_BTN_ICON))
         self.start_btn.setEnabled(False)
         self.start_btn.clicked.connect(self._login)
         self.pwd.textChanged.connect(self._update_start)
 
-        admin_btn = GoldenActionButton("Администрирование", admin_gear_icon(36))
+        admin_btn = GoldenActionButton("Администрирование", admin_gear_icon(ACTION_BTN_ICON))
         admin_btn.clicked.connect(self.admin_requested.emit)
 
-        reg_btn = GoldenActionButton("Регистрация", registration_icon(36))
+        reg_btn = GoldenActionButton("Регистрация", registration_icon(ACTION_BTN_ICON))
         reg_btn.clicked.connect(self.registration_requested.emit)
 
-        exit_btn = GoldenActionButton("Выход", power_icon(36))
+        exit_btn = GoldenActionButton("Выход", exit_icon(ACTION_BTN_ICON))
         exit_btn.clicked.connect(self._exit_app)
 
         grid.addWidget(self.start_btn, 0, 0)
@@ -183,16 +212,13 @@ class LoginScreen(QWidget):
         grid.addWidget(exit_btn, 1, 1)
         lay.addWidget(actions)
 
-        version = QLabel("Версия 2.0.7.49 | 29.03.2024 |")
-        version.setStyleSheet("color:#333; padding:2px 4px;")
-        lay.addWidget(version)
         self.footer = StatusFooter()
         lay.addWidget(self.footer)
         bind_screen_sections(
             lay,
             header_indices=(0,),
             body_indices=(1,),
-            footer_indices=(2, 3, 4, 5),
+            footer_indices=(2, 3, 4),
         )
         set_expanding(group)
         self.reload_users()
@@ -205,6 +231,7 @@ class LoginScreen(QWidget):
 
     def reset(self) -> None:
         self.pwd.clear()
+        self._set_password_visible(False)
         self.reload_users()
         self._update_start()
         self.footer.refresh()
@@ -213,8 +240,26 @@ class LoginScreen(QWidget):
         super().showEvent(event)
         self.reload_users()
         self.pwd.clear()
+        self._set_password_visible(False)
         self._update_start()
         self.footer.refresh()
+
+    def _set_password_visible(self, visible: bool) -> None:
+        self._pwd_visible = visible
+        self.pwd.setEchoMode(
+            QLineEdit.EchoMode.Normal
+            if visible
+            else QLineEdit.EchoMode.Password
+        )
+        self.pwd_toggle.setIcon(
+            QIcon(eye_open_icon(28) if visible else eye_closed_icon(28))
+        )
+        self.pwd_toggle.setToolTip(
+            "Скрыть пароль" if visible else "Показать пароль"
+        )
+
+    def _toggle_password_visibility(self) -> None:
+        self._set_password_visible(not self._pwd_visible)
 
     def _on_search(self, text: str) -> None:
         self.table.filter_by_last_name(text)

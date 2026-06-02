@@ -5,23 +5,26 @@ import calendar
 from dataclasses import dataclass
 from datetime import datetime
 
-from PyQt6.QtCore import QDate, pyqtSignal, Qt
+from PyQt6.QtCore import QDate, Qt
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QDateEdit,
+    QDialog,
     QGroupBox,
     QHBoxLayout,
     QLabel,
     QLineEdit,
+    QMessageBox,
     QRadioButton,
     QTabWidget,
     QVBoxLayout,
     QWidget,
 )
 
-from ui.icons import nav_arrow_icon, rocket_icon
+from ui.icons import ACTION_BTN_ICON, nav_arrow_icon, next_icon, rocket_icon
+from ui.adaptive import apply_adaptive_window, scaled_size
 from ui.state import APP_STATE
 from ui.widgets.common import GoldenActionButton
 
@@ -41,17 +44,22 @@ class ReportParams:
     score_limit: int
 
 
-class ReportParamsScreen(QWidget):
-    back_requested = pyqtSignal(str)  # work_type
-
-    # Для совместимости: main_window сам решит, куда вернуться/что открыть.
-    report_generated = pyqtSignal()
+class ReportParamsDialog(QDialog):
+    """Модальное окно параметров отчёта — поверх экрана с размытым фоном."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.setModal(True)
+        apply_adaptive_window(
+            self,
+            width_ratio=0.58,
+            height_ratio=0.78,
+            min_size=scaled_size(640, 520),
+        )
         self._params: ReportParams | None = None
 
         lay = QVBoxLayout(self)
+        lay.setContentsMargins(8, 8, 8, 8)
 
         self.tabs = QTabWidget()
         self.tabs.setObjectName("reportParamsTabs")
@@ -200,7 +208,7 @@ class ReportParamsScreen(QWidget):
             "Назад", QIcon(nav_arrow_icon("left", 40))
         )
         self._next_btn = GoldenActionButton(
-            "Далее", QIcon(nav_arrow_icon("right", 40))
+            "Далее", next_icon(ACTION_BTN_ICON)
         )
         self._back_btn.clicked.connect(self._on_back)
         self._next_btn.clicked.connect(self._on_next)
@@ -281,7 +289,10 @@ class ReportParamsScreen(QWidget):
         )
 
     def _on_back(self) -> None:
-        self.tabs.setCurrentIndex(max(0, self.tabs.currentIndex() - 1))
+        if self.tabs.currentIndex() == 0:
+            self.reject()
+            return
+        self.tabs.setCurrentIndex(self.tabs.currentIndex() - 1)
         self._sync_buttons()
 
     def _on_next(self) -> None:
@@ -323,21 +334,33 @@ class ReportParamsScreen(QWidget):
 
         from services.reports_export import export_period_report_to_word
 
-        export_period_report_to_word(
-            self,
-            work_type=self._params.work_type,
-            report_name=self._params.report_name,
-            kind_is_report=self._params.kind_is_report,
-            period_start=self._params.period_start,
-            period_end=self._params.period_end,
-            level_name=self._params.level_name,
-            address_text=self._params.address_text,
-            user_name=APP_STATE.user_name,
-            extra_flags=self._params.extra_flags,
-            top_n=self._params.top_n,
-            score_limit=self._params.score_limit,
-        )
+        parent = self.window() or self
+        try:
+            ok = export_period_report_to_word(
+                parent,
+                work_type=self._params.work_type,
+                report_name=self._params.report_name,
+                kind_is_report=self._params.kind_is_report,
+                period_start=self._params.period_start,
+                period_end=self._params.period_end,
+                level_name=self._params.level_name,
+                address_text=self._params.address_text,
+                user_name=APP_STATE.user_name,
+                extra_flags=self._params.extra_flags,
+                top_n=self._params.top_n,
+                score_limit=self._params.score_limit,
+            )
+        except Exception as exc:
+            QMessageBox.warning(
+                parent,
+                "Формирование отчёта",
+                f"Не удалось сформировать отчёт:\n{exc}",
+            )
+            return
+        if ok:
+            self.accept()
 
-        # Возврат на экран выбора отчетов.
-        self.back_requested.emit(self._params.work_type)
+
+# Совместимость со старым именем.
+ReportParamsScreen = ReportParamsDialog
 

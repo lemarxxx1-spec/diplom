@@ -7,6 +7,11 @@ QMainWindow, QDialog, QWidget {
     font-weight: normal;
 }
 
+QLabel {
+    background: transparent;
+    border: none;
+}
+
 QGroupBox {
     border: 1px solid #8B7A3A;
     border-radius: 4px;
@@ -86,20 +91,18 @@ QLineEdit, QComboBox, QSpinBox {
 }
 
 QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
     border-left: 1px solid #8B7A3A;
-    width: 26px;
+    width: 28px;
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
         stop:0 #BEE9FF, stop:1 #5DB4E5);
 }
 
 QComboBox::down-arrow {
-    image: none;
-    width: 0;
-    height: 0;
-    margin-right: 8px;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-top: 8px solid #1A5E8F;
+    image: url(@COMBO_ARROW@);
+    width: 14px;
+    height: 10px;
 }
 
 QComboBox QAbstractItemView {
@@ -241,31 +244,74 @@ QGroupBox#answersPanel {
 
 QPushButton#audioBtn {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #FFFFFF, stop:1 #E6D5A7);
+        stop:0 #FFFFFF, stop:0.45 #F5EDD8, stop:1 #D4C48E);
     border: 1px solid #8B7A3A;
-    border-radius: 4px;
-    min-height: 52px;
+    border-radius: 6px;
+    min-height: 72px;
+    padding: 2px 4px;
 }
 
 QPushButton#audioBtn:hover {
-    background: #F5EEC8;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #FFFEF5, stop:1 #E8DFC4);
+}
+
+QPushButton#audioBtn:pressed {
+    background: #D9CFA8;
+    padding-top: 6px;
+    padding-bottom: 2px;
 }
 
 QFrame#mainMenuFrame {
     border: 1px solid #8B7A3A;
     background: #F5EDD8;
-    border-radius: 6px;
+    border-radius: 4px;
+}
+
+QWidget#mainMenuInner {
+    background: #F5EDD8;
+}
+
+QWidget#mainMenuCenter {
+    background: #F5EDD8;
+}
+
+QWidget#mainMenuSide {
+    background: #F5EDD8;
+}
+
+QLabel#mainMenuPhoto {
+    border: 1px solid #6B5A2E;
+    background: #E8E0C8;
 }
 
 QPushButton#menuButton {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
         stop:0 #FFFFFF, stop:1 #E8DFC4);
     border: 1px solid #8B7A3A;
-    border-radius: 5px;
+    border-radius: 4px;
     text-align: left;
-    padding: 6px 10px;
-    min-height: 42px;
-    font-size: 10pt;
+    padding: 4px 6px 4px 4px;
+    min-height: 36px;
+}
+
+QFrame#mainMenuFrame QPushButton#menuButton {
+    padding: 0;
+    border-radius: 4px;
+    margin: 0;
+}
+
+QLabel#mainMenuButtonText {
+    color: #000000;
+    background: transparent;
+}
+
+QLabel#mainMenuButtonIcon {
+    background: transparent;
+}
+
+QWidget#mainMenuButtonContent {
+    background: transparent;
 }
 
 QPushButton#menuButton:hover {
@@ -290,6 +336,26 @@ QPushButton#goldenButton:hover {
 
 QPushButton#goldenButton:disabled {
     color: #777777;
+    background: #D4C48E;
+}
+
+QPushButton#goldenIconButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #FFFEF8, stop:1 #D4C48E);
+    border: 1px solid #8B7A3A;
+    border-radius: 5px;
+    padding: 0px;
+    min-height: 48px;
+    min-width: 48px;
+    max-width: 52px;
+    max-height: 52px;
+}
+
+QPushButton#goldenIconButton:hover {
+    background: #EDE3C0;
+}
+
+QPushButton#goldenIconButton:disabled {
     background: #D4C48E;
 }
 
@@ -325,6 +391,13 @@ QLabel#screenTitle {
     font-family: "Times New Roman", serif;
     font-size: 20pt;
     font-weight: bold;
+    background: transparent;
+    border: none;
+}
+
+QLabel#headerIcon, QLabel#headerLogo, QLabel#pwdKeyIcon, QLabel#searchIcon {
+    background: transparent;
+    border: none;
 }
 
 QFrame#placeholderFrame {

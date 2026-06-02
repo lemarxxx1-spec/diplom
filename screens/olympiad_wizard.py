@@ -15,6 +15,7 @@ from screens.lesson_catalog import OLYMPIAD_LESSON_TREE
 from tasks.olympiad_loader import load_lesson
 from ui.dialogs import confirm_yes_no
 from ui.lesson_tree import populate_lesson_tree, setup_lesson_tree
+from ui.icons import ACTION_BTN_ICON, door_back_icon, start_icon
 from ui.widgets.common import GoldenActionButton, ScreenHeader, StatusFooter
 from ui.widgets.search_panel import SearchPanel
 
@@ -52,9 +53,9 @@ class OlympiadWizard(QWidget):
 
         actions = QGroupBox("Выберите действие")
         a = QHBoxLayout(actions)
-        self.start_btn = GoldenActionButton("Начать обучение")
+        self.start_btn = GoldenActionButton("Начать обучение", start_icon(ACTION_BTN_ICON))
         self.start_btn.clicked.connect(self._confirm_start)
-        self.back_btn = GoldenActionButton("Назад")
+        self.back_btn = GoldenActionButton("Назад", door_back_icon(ACTION_BTN_ICON))
         self.back_btn.clicked.connect(self.back_to_menu.emit)
         a.addWidget(self.start_btn)
         a.addWidget(self.back_btn)

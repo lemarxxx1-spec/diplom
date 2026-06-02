@@ -1,0 +1,6 @@
+﻿MainMenu -1
+TfrmMain -1
+frmMain -1
+MenuOlymp -1
+OlympBtn -1
+SelfBtn -1

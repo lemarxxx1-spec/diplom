@@ -17,6 +17,7 @@ from tasks.olympiad_loader import load_lesson
 from ui.dialogs import confirm_yes_no
 from ui.lesson_tree import populate_lesson_tree, setup_lesson_tree
 from ui.state import APP_STATE
+from ui.icons import ACTION_BTN_ICON, door_back_icon, start_icon
 from ui.widgets.common import GoldenActionButton, ScreenHeader, StatusFooter
 from ui.widgets.param_wizard import ParamWizardPage
 from ui.widgets.search_panel import SearchPanel
@@ -72,11 +73,11 @@ class DiagWizard(QWidget):
 
         actions = QGroupBox("Выберите действие")
         a = QHBoxLayout(actions)
-        self.start_btn = GoldenActionButton("Начать диагностику")
+        self.start_btn = GoldenActionButton("Начать диагностику", start_icon(ACTION_BTN_ICON))
         self.start_btn.clicked.connect(self._start)
         self.results_btn = GoldenActionButton("Результаты")
         self.results_btn.clicked.connect(self.show_results.emit)
-        self.back_btn = GoldenActionButton("Назад")
+        self.back_btn = GoldenActionButton("Назад", door_back_icon(ACTION_BTN_ICON))
         self.back_btn.clicked.connect(lambda: self.stack.setCurrentIndex(0))
         a.addWidget(self.start_btn)
         a.addWidget(self.results_btn)

@@ -25,7 +25,7 @@ from services.session import (
 from ui.adaptive import action_group_box, bind_screen_sections, scaled_dimension, set_expanding
 from ui.constants import SERIF, SANS, grade_color
 from ui.table_utils import lock_table_columns
-from ui.icons import document_icon, nav_arrow_icon, save_disk_icon
+from ui.icons import ACTION_BTN_ICON, animal_grade_icon, document_icon, next_icon, save_disk_icon
 from ui.state import APP_STATE
 from ui.widgets.common import GoldenActionButton, StatusFooter
 
@@ -75,9 +75,9 @@ class OlympiadResultsScreen(QWidget):
         detail_lay = QVBoxLayout(detail_tab)
         self.detail_table = QTableWidget(0, 5)
         self.detail_table.setHorizontalHeaderLabels(
-            ["Задача №", "Сложность", "Тип", "Время решения", "Правильно..."]
+            ["Задача №", "Сложность", "Тип", "Время решения", "Правильно"]
         )
-        lock_table_columns(self.detail_table, [70, 120, None, 100, 90])
+        lock_table_columns(self.detail_table, [70, 120, None, 118, 80], stretch_last=False)
         detail_lay.addWidget(self.detail_table)
         self.tabs.addTab(detail_tab, "Подробнее")
 
@@ -85,22 +85,33 @@ class OlympiadResultsScreen(QWidget):
         history_lay = QVBoxLayout(history_tab)
         self.history_table = QTableWidget(0, 6)
         self.history_table.setHorizontalHeaderLabels(
-            ["№", "Дата", "Оц...", "Правильность (%)", "Время решения", "Эффективность"]
+            [
+                "№",
+                "Дата",
+                "Оценка",
+                "Правильность (%)",
+                "Время решения",
+                "Эффективность",
+            ]
         )
-        lock_table_columns(self.history_table, [36, None, 52, 110, 100, 100])
+        lock_table_columns(
+            self.history_table,
+            [40, 158, 80, 140, 118, None],
+            stretch_last=True,
+        )
         history_lay.addWidget(self.history_table)
         self.tabs.addTab(history_tab, "Прошлые попытки")
 
         lay.addWidget(self.tabs, stretch=1)
 
-        animal_btn = GoldenActionButton("Оценка животными")
+        animal_btn = GoldenActionButton("Оценка животными", QIcon(animal_grade_icon()))
         animal_btn.clicked.connect(self._show_animal_grade)
-        reports_btn = GoldenActionButton("Ведомости", QIcon(document_icon(32)))
+        reports_btn = GoldenActionButton("Ведомости", QIcon(document_icon(ACTION_BTN_ICON)))
         reports_btn.clicked.connect(self.reports_requested.emit)
-        save_btn = GoldenActionButton("", QIcon(save_disk_icon(32)))
+        save_btn = GoldenActionButton("", QIcon(save_disk_icon()))
         save_btn.setToolTip("Сохранить ведомость в Word")
         save_btn.clicked.connect(self._save_to_word)
-        nxt = GoldenActionButton("Далее", QIcon(nav_arrow_icon("right", 36)))
+        nxt = GoldenActionButton("Далее", next_icon(ACTION_BTN_ICON))
         nxt.clicked.connect(self.back_requested.emit)
         lay.addWidget(
             action_group_box(

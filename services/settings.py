@@ -22,7 +22,7 @@ DEFAULTS = {
     "round_grades": False,
     "olympiad_blink": True,
     "applause": True,
-    "admin_password": "admin",
+    "admin_password": "220619",
 }
 
 

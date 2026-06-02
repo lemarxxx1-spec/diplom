@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import json
-import random
 from pathlib import Path
 
+from services.self_work_history import pick_unseen
 from tasks.olympiad_loader import ImageMatrixTask, ImageOption, OlympiadLesson
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +26,10 @@ def pool_available() -> bool:
     return SELF_WORK_DATA.exists() and len(_load_pool()) > 0
 
 
+def pool_count() -> int:
+    return len(_load_pool())
+
+
 def count_matching(task_types: list[str], complexities: list[str]) -> int:
     pool = _load_pool()
     sirs_complex = {
@@ -44,6 +48,7 @@ def build_self_work_lesson(
     task_types: list[str],
     complexities: list[str],
     count: int,
+    user_name: str = "",
 ) -> OlympiadLesson:
     pool = _load_pool()
     sirs_complex = {
@@ -57,10 +62,7 @@ def build_self_work_lesson(
         if (not selected_types or item["type"] in selected_types)
         and (not sirs_complex or item["complexity"] in sirs_complex)
     ]
-    if len(filtered) > count:
-        picked = random.sample(filtered, count)
-    else:
-        picked = filtered[:count]
+    picked = pick_unseen(user_name, filtered, count)
 
     tasks: list[ImageMatrixTask] = []
     for idx, item in enumerate(picked, start=1):
@@ -84,10 +86,14 @@ def build_self_work_lesson(
                 correct_ids=correct_ids,
                 task_type=item.get("type", ""),
                 complexity=item.get("complexity", "Самые простые"),
+                sirs_id=int(item.get("sirs_id") or 0),
+                solve_video=str(item.get("solve_video") or ""),
             )
         )
 
-    type_label = ", ".join(task_types) if task_types else "Смешанные"
+    type_label = ", ".join(
+        f"{i + 1}. {name}" for i, name in enumerate(task_types)
+    ) if task_types else "Смешанные"
     return OlympiadLesson(
         id="self_work",
         title="Самостоятельная работа",

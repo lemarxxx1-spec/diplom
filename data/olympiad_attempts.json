@@ -589,5 +589,531 @@
         }
       ]
     }
+  ],
+  "Чуриков": [
+    {
+      "started_at": "03.06.2026 1:25:32",
+      "lesson_id": "3_1_1",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 19,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "3. 3 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 11,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "3. 3 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 3,
+          "task_type": "3. 3 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 4,
+          "task_type": "3. 3 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 5,
+          "task_type": "3. 3 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        },
+        {
+          "task_id": 6,
+          "task_type": "3. 3 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 7,
+          "task_type": "3. 3 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 8,
+          "task_type": "3. 3 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 8:20:47",
+      "lesson_id": "5_4",
+      "grade": 2,
+      "correct_pct": 33,
+      "total_time_sec": 15,
+      "efficiency": "38,10",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 14,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 0,
+          "is_correct": false
+        },
+        {
+          "task_id": 3,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 8:16:32",
+      "lesson_id": "5_3",
+      "grade": 2,
+      "correct_pct": 33,
+      "total_time_sec": 5,
+      "efficiency": "114,29",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 3,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 3,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 8:13:24",
+      "lesson_id": "5_4",
+      "grade": 3,
+      "correct_pct": 66,
+      "total_time_sec": 10,
+      "efficiency": "114,29",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 4,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 3,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 5,
+          "is_correct": true
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 8:05:32",
+      "lesson_id": "5_5",
+      "grade": 2,
+      "correct_pct": 33,
+      "total_time_sec": 7,
+      "efficiency": "81,63",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 3,
+          "is_correct": false
+        },
+        {
+          "task_id": 3,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 8:04:52",
+      "lesson_id": "5_1",
+      "grade": 3,
+      "correct_pct": 66,
+      "total_time_sec": 18,
+      "efficiency": "63,49",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": true
+        },
+        {
+          "task_id": 3,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": true
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 8:02:17",
+      "lesson_id": "5_1",
+      "grade": 5,
+      "correct_pct": 100,
+      "total_time_sec": 4,
+      "efficiency": "428,57",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": true
+        },
+        {
+          "task_id": 3,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": true
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 7:25:22",
+      "lesson_id": "5_8",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 5,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 3,
+          "is_correct": false
+        },
+        {
+          "task_id": 3,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 7:14:26",
+      "lesson_id": "1_5",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 3,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 7:10:33",
+      "lesson_id": "1_1",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 6,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 3,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 4,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 5,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 7:03:18",
+      "lesson_id": "1_7",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 5,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 4,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 4:10:55",
+      "lesson_id": "4_1",
+      "grade": 4,
+      "correct_pct": 80,
+      "total_time_sec": 11,
+      "efficiency": "207,79",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "4. Обучение (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 3,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "4. Обучение (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": true
+        },
+        {
+          "task_id": 3,
+          "task_type": "4. Обучение (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 3,
+          "is_correct": true
+        },
+        {
+          "task_id": 4,
+          "task_type": "4. Обучение (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": true
+        },
+        {
+          "task_id": 5,
+          "task_type": "4. Обучение (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 4:10:41",
+      "lesson_id": "1_5",
+      "grade": 3,
+      "correct_pct": 50,
+      "total_time_sec": 6,
+      "efficiency": "95,24",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 4,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 4:10:19",
+      "lesson_id": "1_6",
+      "grade": 5,
+      "correct_pct": 100,
+      "total_time_sec": 6,
+      "efficiency": "190,48",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 4,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": true
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 4:07:23",
+      "lesson_id": "1_7",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 2,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "02.06.2026 0:06:38",
+      "lesson_id": "5_5",
+      "grade": 3,
+      "correct_pct": 66,
+      "total_time_sec": 18,
+      "efficiency": "63,49",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 6,
+          "is_correct": true
+        },
+        {
+          "task_id": 2,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": true
+        },
+        {
+          "task_id": 3,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 10,
+          "is_correct": false
+        }
+      ]
+    }
   ]
 }

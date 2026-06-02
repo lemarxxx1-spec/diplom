@@ -30,6 +30,8 @@ class ImageMatrixTask:
     correct_ids: list[str] | None = None
     task_type: str = ""
     complexity: str = "Самые простые"
+    sirs_id: int = 0
+    solve_video: str = ""
 
 
 @dataclass
