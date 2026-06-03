@@ -4,7 +4,6 @@ from PyQt6.QtCore import Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QBrush, QColor, QFont, QIcon, QPixmap
 from PyQt6.QtWidgets import (
     QButtonGroup,
-    QCheckBox,
     QGroupBox,
     QHBoxLayout,
     QLabel,
@@ -13,7 +12,6 @@ from PyQt6.QtWidgets import (
     QMessageBox,
     QProgressBar,
     QPushButton,
-    QRadioButton,
     QScrollArea,
     QSizePolicy,
     QVBoxLayout,
@@ -53,6 +51,8 @@ def _fmt_time(sec: int) -> str:
 
 
 class ScaledImageLabel(QLabel):
+    clicked = pyqtSignal()
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self._source = QPixmap()
@@ -62,6 +62,12 @@ class ScaledImageLabel(QLabel):
             QSizePolicy.Policy.Expanding,
         )
         self.setMinimumSize(80, 80)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+
+    def mousePressEvent(self, event) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.clicked.emit()
+        super().mousePressEvent(event)
 
     def set_source(self, pm: QPixmap) -> None:
         self._source = pm
@@ -100,7 +106,7 @@ class OlympiadTestingScreen(QWidget):
         self._session_elapsed = 0
         self._task_results: dict[int, bool] = {}
         self._answers: dict[int, str | list[str]] = {}
-        self._option_checks: list[QCheckBox] = []
+        self._option_toggle_buttons: list[QPushButton] = []
         self._option_images_by_id: dict[str, ScaledImageLabel] = {}
         self._blink_widgets: list[ScaledImageLabel] = []
         self._blink_on = False
@@ -244,6 +250,11 @@ class OlympiadTestingScreen(QWidget):
     ) -> None:
         self._begin_lesson(lesson, mode, lesson_id=lesson_id)
 
+    def _refresh_student_info(self) -> None:
+        self.user_name.setText(APP_STATE.student_full_name)
+        group = APP_STATE.user_group.strip()
+        self.user_age.setText(f"Группа {group}" if group else "")
+
     def _begin_lesson(
         self, lesson: OlympiadLesson, mode: str, lesson_id: str = ""
     ) -> None:
@@ -265,8 +276,7 @@ class OlympiadTestingScreen(QWidget):
         self._stop_correct_blink()
         self.instruction.setText(self._lesson.instruction)
         self.tasks_box.setTitle(f"Задачи ({len(self._lesson.tasks)})")
-        self.user_name.setText(APP_STATE.user_name)
-        self.user_age.setText(str(APP_STATE.user_age))
+        self._refresh_student_info()
         self.footer.refresh()
         self._refresh_task_list()
         self._update_progress()
@@ -367,7 +377,7 @@ class OlympiadTestingScreen(QWidget):
                 self._clear_layout(item.layout())
         self._option_images.clear()
         self._option_images_by_id.clear()
-        self._option_checks.clear()
+        self._option_toggle_buttons.clear()
         self.answer_group = QButtonGroup(self)
         self.answer_group.setExclusive(not task.multiple)
         if not task.multiple:
@@ -393,19 +403,20 @@ class OlympiadTestingScreen(QWidget):
             self._option_images.append(img)
             self._option_images_by_id[opt.id] = img
             row.addWidget(img, stretch=1)
+
+            btn = QPushButton(opt.label)
+            btn.setObjectName("optionAnswerBtn")
+            btn.setCheckable(True)
+            btn.setFont(QFont(SANS, 11, QFont.Weight.Bold))
+            btn.setProperty("option_id", opt.id)
+            btn.setCursor(Qt.CursorShape.PointingHandCursor)
             if task.multiple:
-                cb = QCheckBox(opt.label)
-                cb.setFont(QFont(SANS, 11, QFont.Weight.Bold))
-                cb.setProperty("option_id", opt.id)
-                cb.stateChanged.connect(self._on_answer)
-                self._option_checks.append(cb)
-                row.addWidget(cb)
+                btn.clicked.connect(self._on_answer)
+                self._option_toggle_buttons.append(btn)
             else:
-                rb = QRadioButton(opt.label)
-                rb.setFont(QFont(SANS, 11, QFont.Weight.Bold))
-                rb.setProperty("option_id", opt.id)
-                self.answer_group.addButton(rb, i)
-                row.addWidget(rb)
+                self.answer_group.addButton(btn, i)
+            img.clicked.connect(lambda _=False, b=btn: self._click_option(b, task.multiple))
+            row.addWidget(btn)
             row.addStretch(1)
             wrap = QWidget()
             wrap.setLayout(row)
@@ -418,9 +429,9 @@ class OlympiadTestingScreen(QWidget):
         saved = self._answers.get(task.id)
         if saved:
             if task.multiple and isinstance(saved, list):
-                for cb in self._option_checks:
-                    if cb.property("option_id") in saved:
-                        cb.setChecked(True)
+                for btn in self._option_toggle_buttons:
+                    if btn.property("option_id") in saved:
+                        btn.setChecked(True)
             elif not task.multiple and isinstance(saved, str):
                 for btn in self.answer_group.buttons():
                     if btn.property("option_id") == saved:
@@ -431,11 +442,24 @@ class OlympiadTestingScreen(QWidget):
             if not task.multiple:
                 QTimer.singleShot(0, lambda: self._handle_self_answer(task))
 
+    def _click_option(self, btn: QPushButton, multiple: bool) -> None:
+        if not btn.isEnabled():
+            return
+        if multiple:
+            btn.setChecked(not btn.isChecked())
+            self._on_answer()
+        else:
+            btn.setChecked(True)
+
     def _lock_options(self) -> None:
         for btn in self.answer_group.buttons():
             btn.setEnabled(False)
-        for cb in self._option_checks:
-            cb.setEnabled(False)
+            btn.setCursor(Qt.CursorShape.ArrowCursor)
+        for btn in self._option_toggle_buttons:
+            btn.setEnabled(False)
+            btn.setCursor(Qt.CursorShape.ArrowCursor)
+        for img in self._option_images:
+            img.setCursor(Qt.CursorShape.ArrowCursor)
 
     def _is_task_correct(self, task: ImageMatrixTask) -> bool:
         if task.multiple:
@@ -554,9 +578,9 @@ class OlympiadTestingScreen(QWidget):
 
     def _selected_ids(self) -> list[str]:
         return [
-            cb.property("option_id")
-            for cb in self._option_checks
-            if cb.isChecked()
+            btn.property("option_id")
+            for btn in self._option_toggle_buttons
+            if btn.isChecked()
         ]
 
     def _on_task_selected(self, row: int) -> None:
@@ -664,4 +688,5 @@ class OlympiadTestingScreen(QWidget):
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
+        self._refresh_student_info()
         self.footer.refresh()

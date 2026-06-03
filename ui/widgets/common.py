@@ -15,7 +15,15 @@ from PyQt6.QtWidgets import (
 
 from ui.adaptive import is_compact_screen, scaled_dimension
 from ui.constants import SERIF, SANS
-from ui.icons import ACTION_BTN_ICON, help_icon, menu_icon, sirs_logo, speaker_icon, SPEAKER_BTN_ICON
+from ui.icons import (
+    ACTION_BTN_ICON,
+    VIDEO_CTRL_ICON,
+    help_icon,
+    menu_icon,
+    sirs_logo,
+    speaker_icon,
+    SPEAKER_BTN_ICON,
+)
 from ui.state import APP_STATE
 
 
@@ -88,14 +96,37 @@ class StatusFooter(QFrame):
         self.setFrameShape(QFrame.Shape.StyledPanel)
         lay = QHBoxLayout(self)
         lay.setContentsMargins(8, 2, 8, 2)
-        self.label = QLabel(APP_STATE.status_text)
+        self.label = QLabel(APP_STATE.footer_text)
+        self.label.setSizePolicy(
+            QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred
+        )
         self.label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.label.setFont(QFont(SANS, 10))
         self.label.setStyleSheet("color: white;")
         lay.addWidget(self.label)
 
     def refresh(self) -> None:
-        self.label.setText(APP_STATE.status_text)
+        self.label.setText(APP_STATE.footer_text)
+
+
+class VideoControlButton(QPushButton):
+    """Кнопки панели видео: воспроизведение, перемотка."""
+
+    def __init__(self, icon_pm, *, tooltip: str = "", parent=None):
+        super().__init__(parent)
+        self.setObjectName("videoControlBtn")
+        if tooltip:
+            self.setToolTip(tooltip)
+        side = scaled_dimension(46, ref=600)
+        if icon_pm is not None:
+            pm = icon_pm
+            if isinstance(icon_pm, QIcon):
+                pm = icon_pm.pixmap(VIDEO_CTRL_ICON, VIDEO_CTRL_ICON)
+            if not pm.isNull():
+                self.setIcon(QIcon(pm))
+                self.setIconSize(QSize(VIDEO_CTRL_ICON, VIDEO_CTRL_ICON))
+        self.setFixedSize(side, side)
+        self.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
 
 
 class GoldenActionButton(QPushButton):

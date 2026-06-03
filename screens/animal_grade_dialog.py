@@ -9,7 +9,6 @@ from PyQt6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
-    QPushButton,
     QSlider,
     QVBoxLayout,
     QWidget,
@@ -24,9 +23,19 @@ from ui.adaptive import (
 )
 from ui.animal_grades import animal_video_path, normalize_grade
 from ui.constants import SANS
-from ui.icons import check_icon, forbid_icon
+from ui.icons import (
+    VIDEO_CTRL_ICON,
+    check_icon,
+    forbid_icon,
+    forward_10_icon,
+    pause_icon,
+    play_icon,
+    rewind_10_icon,
+    speaker_icon,
+    stop_icon,
+)
 from ui.styles import window_title
-from ui.widgets.common import GoldenActionButton
+from ui.widgets.common import GoldenActionButton, VideoControlButton
 
 
 def _ms_to_text(ms: int) -> str:
@@ -80,87 +89,66 @@ class AnimalGradeDialog(QDialog):
         root.addWidget(status)
 
         controls = QFrame()
-        controls.setStyleSheet("background-color: #F0F0F0; border-top: 1px solid #999999;")
+        controls.setObjectName("videoControlsPanel")
         controls_lay = QVBoxLayout(controls)
-        controls_lay.setContentsMargins(8, 6, 8, 6)
-        controls_lay.setSpacing(6)
+        controls_lay.setContentsMargins(10, 8, 10, 8)
+        controls_lay.setSpacing(8)
 
         self._progress = QSlider(Qt.Orientation.Horizontal)
         self._progress.setRange(0, 0)
-        self._progress.setStyleSheet(
-            "QSlider::groove:horizontal { height: 6px; background: #D0D0D0; }"
-            "QSlider::handle:horizontal { width: 12px; margin: -4px 0; background: #0066CC; }"
-        )
         self._progress.sliderPressed.connect(self._on_seek_start)
         self._progress.sliderReleased.connect(self._on_seek_end)
         controls_lay.addWidget(self._progress)
 
         row = QHBoxLayout()
-        row.setSpacing(8)
+        row.setSpacing(10)
 
-        btn_style = (
-            "QPushButton { background: #0066CC; color: white; border: 1px solid #004499; "
-            "border-radius: 12px; min-width: 24px; min-height: 24px; font-size: 10pt; }"
-            "QPushButton:pressed { background: #004499; }"
+        self._play_btn = VideoControlButton(
+            play_icon(VIDEO_CTRL_ICON),
+            tooltip="Воспроизведение / пауза",
         )
-        small_style = (
-            "QPushButton { background: #E8E8E8; color: #333; border: 1px solid #999; "
-            "min-width: 22px; min-height: 22px; font-size: 9pt; }"
-        )
-
-        self._play_btn = QPushButton("❚❚")
-        self._play_btn.setToolTip("Пауза / воспроизведение")
-        self._play_btn.setStyleSheet(btn_style)
         self._play_btn.clicked.connect(self._toggle_play)
         row.addWidget(self._play_btn)
 
-        stop_btn = QPushButton("■")
-        stop_btn.setToolTip("Стоп")
-        stop_btn.setStyleSheet(small_style)
+        stop_btn = VideoControlButton(stop_icon(VIDEO_CTRL_ICON), tooltip="Стоп")
         stop_btn.clicked.connect(self._stop)
         row.addWidget(stop_btn)
 
-        back_btn = QPushButton("◀◀")
-        back_btn.setToolTip("Назад")
-        back_btn.setStyleSheet(small_style)
+        back_btn = VideoControlButton(
+            rewind_10_icon(VIDEO_CTRL_ICON),
+            tooltip="Назад на 5 секунд",
+        )
         back_btn.clicked.connect(lambda: self._skip(-5000))
         row.addWidget(back_btn)
 
-        fwd_btn = QPushButton("▶▶")
-        fwd_btn.setToolTip("Вперёд")
-        fwd_btn.setStyleSheet(small_style)
+        fwd_btn = VideoControlButton(
+            forward_10_icon(VIDEO_CTRL_ICON),
+            tooltip="Вперёд на 5 секунд",
+        )
         fwd_btn.clicked.connect(lambda: self._skip(5000))
         row.addWidget(fwd_btn)
 
         row.addStretch()
 
-        vol_lbl = QLabel("🔊")
-        vol_lbl.setStyleSheet("background: transparent;")
+        vol_lbl = QLabel()
+        vol_pm = speaker_icon(scaled_dimension(28, ref=600))
+        vol_lbl.setPixmap(vol_pm)
+        vol_lbl.setFixedSize(vol_pm.size())
+        vol_lbl.setStyleSheet("background: transparent; border: none;")
         row.addWidget(vol_lbl)
 
         self._volume = QSlider(Qt.Orientation.Horizontal)
         self._volume.setRange(0, 100)
         self._volume.setValue(80)
-        self._volume.setFixedWidth(90)
-        self._volume.setStyleSheet(
-            "QSlider::groove:horizontal { height: 4px; background: #D0D0D0; }"
-            "QSlider::handle:horizontal { width: 10px; margin: -3px 0; background: #0066CC; }"
-        )
+        self._volume.setFixedWidth(scaled_dimension(100, ref=600))
         self._volume.valueChanged.connect(self._on_volume)
         row.addWidget(self._volume)
 
         controls_lay.addLayout(row)
         root.addWidget(controls)
 
-        footer = QWidget()
+        footer = QFrame()
         footer.setObjectName("videoDialogFooter")
-        footer.setStyleSheet(
-            "#videoDialogFooter {"
-            "  background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
-            "    stop:0 #F5EDD8, stop:1 #D4C48E);"
-            "  border-top: 1px solid #8B7A3A;"
-            "}"
-        )
         footer_lay = QHBoxLayout(footer)
         footer_lay.setContentsMargins(12, 10, 12, 10)
         footer_lay.setSpacing(16)
@@ -215,7 +203,9 @@ class AnimalGradeDialog(QDialog):
         self._status_label.setText(text)
 
     def _update_play_button(self, paused: bool) -> None:
-        self._play_btn.setText("▶" if paused else "❚❚")
+        pm = play_icon(VIDEO_CTRL_ICON) if paused else pause_icon(VIDEO_CTRL_ICON)
+        self._play_btn.setIcon(QIcon(pm))
+        self._play_btn.setIconSize(pm.size())
 
     def _toggle_play(self) -> None:
         if self._player.playbackState() == QMediaPlayer.PlaybackState.PlayingState:

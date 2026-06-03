@@ -11,7 +11,6 @@ from PyQt6.QtWidgets import (
     QListWidget,
     QMessageBox,
     QPushButton,
-    QRadioButton,
     QVBoxLayout,
     QWidget,
 )
@@ -36,7 +35,7 @@ class TestingScreen(QWidget):
         self._index = 0
         self._elapsed = 0
         self._grid_labels: list[list[QLabel]] = []
-        self._option_buttons: list[QRadioButton] = []
+        self._option_buttons: list[QPushButton] = []
         self._option_labels: dict[str, str] = {}
         self._audio = AudioPlayer()
 
@@ -126,9 +125,13 @@ class TestingScreen(QWidget):
         self._elapsed = 0
         self._populate_task_list()
         self._show_task(0)
+        self._refresh_student_info()
         self.footer.refresh()
-        self.user_name.setText(APP_STATE.user_name)
-        self.user_age.setText(str(APP_STATE.user_age))
+
+    def _refresh_student_info(self) -> None:
+        self.user_name.setText(APP_STATE.student_full_name)
+        group = APP_STATE.user_group.strip()
+        self.user_age.setText(f"Группа {group}" if group else "")
 
     def _populate_task_list(self) -> None:
         self.task_list.blockSignals(True)
@@ -199,11 +202,15 @@ class TestingScreen(QWidget):
             sym_l.setAlignment(Qt.AlignmentFlag.AlignCenter)
             sym_l.setStyleSheet("border:1px solid #6B5A2E; background:white; font-size:16pt;")
             row.addWidget(sym_l)
-            rb = QRadioButton(opt.label)
-            self.answer_group.addButton(rb, i)
-            self._option_buttons.append(rb)
+            btn = QPushButton(opt.label)
+            btn.setObjectName("optionAnswerBtn")
+            btn.setCheckable(True)
+            btn.setFont(QFont(SANS, 11, QFont.Weight.Bold))
+            btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            self.answer_group.addButton(btn, i)
+            self._option_buttons.append(btn)
             self._option_labels[opt.label] = opt.symbol
-            row.addWidget(rb)
+            row.addWidget(btn)
             row.addStretch()
             self.answers_lay.addLayout(row)
 
@@ -285,4 +292,5 @@ class TestingScreen(QWidget):
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
+        self._refresh_student_info()
         self.footer.refresh()

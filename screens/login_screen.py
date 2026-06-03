@@ -282,6 +282,9 @@ class LoginScreen(QWidget):
             return
         APP_STATE.logged_in = True
         APP_STATE.user_name = user.first_name
+        APP_STATE.user_last_name = user.last_name
+        APP_STATE.user_patronymic = user.patronymic
+        APP_STATE.user_group = user.group
         APP_STATE.user_age = user.age
         APP_STATE.user_status = "Дошкольник"
         self.footer.refresh()

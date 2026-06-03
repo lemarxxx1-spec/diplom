@@ -390,6 +390,122 @@ def export_olympiad_results_to_docx(
     )
 
 
+def export_admin_groups_to_docx(
+    parent: QWidget,
+    summary_table: QTableWidget,
+    students_table: QTableWidget,
+    groups_text: str,
+) -> None:
+    """Экспорт сравнения групп из администрирования в Word."""
+    if Document is None:
+        _export_admin_groups_to_docx_com(
+            parent, summary_table, students_table, groups_text
+        )
+        return
+    if not _ensure_docx_available(parent):
+        return
+
+    path = _choose_docx_path(parent, "Сравнение_групп.docx")
+    if not path:
+        return
+
+    document = Document()
+    info_lines = [
+        "Сравнение статистики групп",
+        f"Группы: {groups_text or '—'}",
+        f"Дата: {datetime.now().strftime('%d.%m.%Y %H:%M')}",
+    ]
+    _fill_header(document, "Администрирование — сравнение групп", info_lines)
+
+    document.add_paragraph("Сводка по группам:")
+    _export_table(document, summary_table, include_check_column=False)
+
+    document.add_paragraph()
+    document.add_paragraph("Ученики выбранных групп:")
+    _export_table(document, students_table, include_check_column=False)
+
+    document.core_properties.title = "Сравнение групп"
+    document.core_properties.subject = "СИРС-5.1 АСО Словесно-логическое мышление"
+
+    folder = os.path.dirname(path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    document.save(path)
+
+    QMessageBox.information(
+        parent,
+        "Экспорт в Word",
+        f"Отчёт сохранён в файл:\n{path}",
+    )
+
+
+def _export_admin_groups_to_docx_com(
+    parent: QWidget,
+    summary_table: QTableWidget,
+    students_table: QTableWidget,
+    groups_text: str,
+) -> None:
+    if not _word_com_available():
+        QMessageBox.warning(
+            parent,
+            "Экспорт в Word",
+            "Не удалось найти COM-библиотеку Word (win32com).\n\n"
+            "Поставьте python-docx: pip install python-docx",
+        )
+        return
+
+    path = _choose_docx_path(parent, "Сравнение_групп.docx")
+    if not path:
+        return
+
+    try:
+        word = win32com.client.Dispatch("Word.Application")  # type: ignore[name-defined]
+        word.Visible = False
+        doc = word.Documents.Add()
+
+        p = doc.Paragraphs.Add()
+        p.Range.Text = "Администрирование — сравнение групп"
+        p.Range.Font.Bold = True
+        p.Range.Font.Size = 14
+        p.Range.ParagraphFormat.Alignment = 1
+        doc.Paragraphs.Add().Range.Text = ""
+
+        for line in (
+            f"Группы: {groups_text or '—'}",
+            f"Дата: {datetime.now().strftime('%d.%m.%Y %H:%M')}",
+        ):
+            pr = doc.Paragraphs.Add()
+            pr.Range.Text = line
+            pr.Range.ParagraphFormat.Alignment = 0
+
+        doc.Paragraphs.Add().Range.Text = ""
+        pr = doc.Paragraphs.Add()
+        pr.Range.Text = "Сводка по группам:"
+        pr.Range.Font.Bold = True
+        doc.Paragraphs.Add().Range.Text = ""
+        _export_table_with_word_com(doc, summary_table, include_check_column=False)
+
+        doc.Paragraphs.Add().Range.Text = ""
+        pr2 = doc.Paragraphs.Add()
+        pr2.Range.Text = "Ученики выбранных групп:"
+        pr2.Range.Font.Bold = True
+        doc.Paragraphs.Add().Range.Text = ""
+        _export_table_with_word_com(doc, students_table, include_check_column=False)
+
+        doc.SaveAs(str(path))
+        doc.Close()
+        word.Quit()
+    except Exception as e:  # pragma: no cover
+        QMessageBox.warning(parent, "Экспорт в Word", _friendly_word_com_error(e))
+        return
+
+    QMessageBox.information(
+        parent,
+        "Экспорт в Word",
+        f"Отчёт сохранён в файл:\n{path}",
+    )
+
+
 def _escape_xml(text: str) -> str:
     return (
         str(text)

@@ -10,6 +10,7 @@ from PyQt6.QtWidgets import (
 
 from screens.admin_dialog import AdminDialog
 from screens.admin_screen import AdminScreen
+from screens.admin_teacher_screen import AdminTeacherScreen
 from screens.diag_wizard import DiagWizard
 from screens.login_screen import LoginScreen
 from screens.registration_screen import RegistrationScreen
@@ -55,6 +56,7 @@ class MainWindow(QMainWindow):
         self.results = ResultsScreen()
         self.reports = ReportsScreen()
         self.grades = GradesScreen()
+        self.admin_teacher = AdminTeacherScreen()
         self.admin = AdminScreen()
         self._admin_back: str = "login"
 
@@ -62,6 +64,7 @@ class MainWindow(QMainWindow):
             self.login,
             self.registration,
             self.menu,
+            self.admin_teacher,
             self.admin,
             self.self_wizard,
             self.diag_wizard,
@@ -104,6 +107,8 @@ class MainWindow(QMainWindow):
         self.grades.params_requested.connect(
             lambda wt, rn, kr: self._open_report_params(wt, rn, kr, from_grades=True)
         )
+        self.admin_teacher.continue_requested.connect(self.go_admin)
+        self.admin_teacher.back_requested.connect(self._on_admin_teacher_back)
         self.admin.back_requested.connect(self._on_admin_back)
 
     def _on_reports_back(self) -> None:
@@ -121,8 +126,12 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(window_title(title_suffix))
 
     def go_login(self) -> None:
+        APP_STATE.admin_active = False
         APP_STATE.logged_in = False
         APP_STATE.user_name = ""
+        APP_STATE.user_last_name = ""
+        APP_STATE.user_patronymic = ""
+        APP_STATE.user_group = ""
         APP_STATE.user_age = 0
         APP_STATE.reset_params()
         self.login.reset()
@@ -140,24 +149,40 @@ class MainWindow(QMainWindow):
         dlg = AdminDialog(self)
         if dlg.exec() and dlg.check_password():
             self._admin_back = back_target
-            self.go_admin()
+            self.go_admin_teacher()
         elif dlg.result():
             QMessageBox.warning(self, "Администрирование", "Неверный пароль.")
 
+    def go_admin_teacher(self) -> None:
+        APP_STATE.admin_active = True
+        self.admin_teacher.refresh()
+        self._set(self.admin_teacher, "Администрирование — педагог")
+
     def go_admin(self) -> None:
+        APP_STATE.admin_active = True
         self.admin.refresh()
         self._set(self.admin, "Администрирование")
 
+    def _on_admin_teacher_back(self) -> None:
+        APP_STATE.admin_active = False
+        if self._admin_back == "menu" and APP_STATE.logged_in:
+            self.go_menu()
+        else:
+            self.go_login()
+
     def _on_admin_back(self) -> None:
+        APP_STATE.admin_active = False
         if self._admin_back == "menu" and APP_STATE.logged_in:
             self.go_menu()
         else:
             self.go_login()
 
     def go_menu(self) -> None:
+        APP_STATE.admin_active = False
         if not APP_STATE.logged_in:
             self.go_login()
             return
+        self.menu.footer.refresh()
         self._set(self.menu, "Главное меню")
 
     def go_self(self) -> None:

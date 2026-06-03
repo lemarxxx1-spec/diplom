@@ -339,6 +339,34 @@ QPushButton#goldenButton:disabled {
     background: #D4C48E;
 }
 
+QPushButton#optionAnswerBtn {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #FFFEF8, stop:1 #D4C48E);
+    border: 2px solid #8B7A3A;
+    border-radius: 6px;
+    min-width: 44px;
+    min-height: 36px;
+    padding: 4px 14px;
+    font-weight: bold;
+    font-size: 11pt;
+}
+
+QPushButton#optionAnswerBtn:hover {
+    background: #EDE3C0;
+}
+
+QPushButton#optionAnswerBtn:checked {
+    border: 3px solid #228B22;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #EEFFEE, stop:1 #C5E8C5);
+}
+
+QPushButton#optionAnswerBtn:disabled {
+    color: #666666;
+    background: #E0D8B8;
+    border-color: #A09060;
+}
+
 QPushButton#goldenIconButton {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
         stop:0 #FFFEF8, stop:1 #D4C48E);
@@ -357,6 +385,37 @@ QPushButton#goldenIconButton:hover {
 
 QPushButton#goldenIconButton:disabled {
     background: #D4C48E;
+}
+
+QPushButton#videoControlBtn {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #FFFEF8, stop:1 #D4C48E);
+    border: 2px solid #8B7A3A;
+    border-radius: 8px;
+    padding: 2px;
+    min-width: 44px;
+    min-height: 44px;
+    max-width: 52px;
+    max-height: 52px;
+}
+
+QPushButton#videoControlBtn:hover {
+    background: #EDE3C0;
+}
+
+QPushButton#videoControlBtn:pressed {
+    background: #C5B358;
+}
+
+QFrame#videoControlsPanel {
+    background-color: #F5EDD8;
+    border-top: 1px solid #8B7A3A;
+}
+
+QFrame#videoDialogFooter {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #F5EDD8, stop:1 #D4C48E);
+    border-top: 1px solid #8B7A3A;
 }
 
 QPushButton#reportRunBtn {

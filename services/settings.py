@@ -22,7 +22,7 @@ DEFAULTS = {
     "round_grades": False,
     "olympiad_blink": True,
     "applause": True,
-    "admin_password": "220619",
+    "admin_password": "123",
 }
 
 
@@ -40,3 +40,16 @@ def save_settings(data: dict) -> None:
         json.dumps(data, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+
+
+def change_admin_password(current: str, new_password: str) -> tuple[bool, str]:
+    current = current.strip()
+    new_password = new_password.strip()
+    if not new_password:
+        return False, "Введите новый пароль."
+    settings = load_settings()
+    if settings.get("admin_password", DEFAULTS["admin_password"]) != current:
+        return False, "Неверный текущий пароль администратора."
+    settings["admin_password"] = new_password
+    save_settings(settings)
+    return True, ""

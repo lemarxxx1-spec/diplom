@@ -24,6 +24,9 @@ Thumbs.db
 *.log
 *.tmp
 
+# TTS/audio cache markers (regenerated on play)
+*.wav.profile
+
 # Cursor workspace screenshots / transient image dumps
 assets/c__Users_user_AppData_Roaming_Cursor_User_workspaceStorage*
 

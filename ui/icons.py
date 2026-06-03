@@ -17,9 +17,18 @@ from PyQt6.QtGui import (
 )
 from PyQt6.QtWidgets import QLabel
 
-_MENU_ICON_DIR = Path(__file__).resolve().parents[1] / "assets" / "images" / "menu"
+_ASSETS_IMAGES = Path(__file__).resolve().parents[1] / "assets" / "images"
+_MENU_ICON_DIR = _ASSETS_IMAGES / "menu"
 ACTION_BTN_ICON = 52
+VIDEO_CTRL_ICON = 44
 SPEAKER_BTN_ICON = 72
+
+# PNG из оригинала часто 1024×1024; обрезка прозрачности по всем пикселям без
+# кэша занимала ~1–2 с на каждую кнопку при старте.
+_CROP_MAX_DIM = 256
+_cropped_by_path: dict[str, QPixmap] = {}
+_tight_by_key: dict[tuple[str, int], QPixmap] = {}
+_scaled_by_key: dict[tuple[str, int], QPixmap] = {}
 
 
 def _pixmap(draw_fn, size: int = 32) -> QPixmap:
@@ -107,6 +116,14 @@ def start_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
 
 
 def _crop_transparent(pm: QPixmap, *, alpha_min: int = 32) -> QPixmap:
+    w, h = pm.width(), pm.height()
+    if max(w, h) > _CROP_MAX_DIM:
+        pm = pm.scaled(
+            _CROP_MAX_DIM,
+            _CROP_MAX_DIM,
+            Qt.AspectRatioMode.KeepAspectRatio,
+            Qt.TransformationMode.FastTransformation,
+        )
     img = pm.toImage().convertToFormat(QImage.Format.Format_ARGB32)
     w, h = img.width(), img.height()
     min_x, min_y, max_x, max_y = w, h, -1, -1
@@ -122,13 +139,31 @@ def _crop_transparent(pm: QPixmap, *, alpha_min: int = 32) -> QPixmap:
     return pm.copy(min_x, min_y, max_x - min_x + 1, max_y - min_y + 1)
 
 
-def _tight_scaled_png(path: Path, size: int) -> QPixmap | None:
+def _cropped_png_source(path: Path) -> QPixmap | None:
     if not path.is_file():
         return None
+    key = str(path.resolve())
+    cached = _cropped_by_path.get(key)
+    if cached is not None and not cached.isNull():
+        return cached
     src = QPixmap(str(path))
     if src.isNull():
         return None
     cropped = _crop_transparent(src)
+    _cropped_by_path[key] = cropped
+    return cropped
+
+
+def _tight_scaled_png(path: Path, size: int) -> QPixmap | None:
+    if not path.is_file():
+        return None
+    cache_key = (str(path.resolve()), size)
+    hit = _tight_by_key.get(cache_key)
+    if hit is not None and not hit.isNull():
+        return hit
+    cropped = _cropped_png_source(path)
+    if cropped is None:
+        return None
     scaled = cropped.scaled(
         size,
         size,
@@ -137,21 +172,51 @@ def _tight_scaled_png(path: Path, size: int) -> QPixmap | None:
     )
     x = max(0, (scaled.width() - size) // 2)
     y = max(0, (scaled.height() - size) // 2)
-    return scaled.copy(x, y, min(size, scaled.width()), min(size, scaled.height()))
+    result = scaled.copy(x, y, min(size, scaled.width()), min(size, scaled.height()))
+    _tight_by_key[cache_key] = result
+    return result
 
 
 def _scaled_png(path: Path, size: int) -> QPixmap | None:
     if not path.is_file():
         return None
-    src = QPixmap(str(path))
-    if src.isNull():
+    cache_key = (str(path.resolve()), size)
+    hit = _scaled_by_key.get(cache_key)
+    if hit is not None and not hit.isNull():
+        return hit
+    cropped = _cropped_png_source(path)
+    if cropped is None:
         return None
-    return src.scaled(
+    result = cropped.scaled(
         size,
         size,
         Qt.AspectRatioMode.KeepAspectRatio,
         Qt.TransformationMode.SmoothTransformation,
     )
+    _scaled_by_key[cache_key] = result
+    return result
+
+
+def prewarm_common_icons() -> None:
+    """Подгрузка частых PNG-кнопок (вызывать после QApplication)."""
+    names = (
+        "person_key.png",
+        "footprints.png",
+        "registration.png",
+        "admin_gear.png",
+        "power.png",
+        "exit_door.png",
+        "next.png",
+        "start.png",
+        "back.png",
+        "key.png",
+        "report_sheet.png",
+        "save_disk.png",
+        "speaker.png",
+    )
+    for name in names:
+        _tight_scaled_png(_ASSETS_IMAGES / name, ACTION_BTN_ICON)
+    _tight_scaled_png(_ASSETS_IMAGES / "person_key.png", 48)
 
 
 def exit_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
@@ -188,6 +253,101 @@ def door_back_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
         p.drawPolygon(arrow)
         p.setPen(QPen(QColor("#0066CC"), max(2, s // 18)))
         p.drawLine(int(s // 5), int(s / 2), int(door_x), int(s / 2))
+
+    return _pixmap(draw, size)
+
+
+def _video_control_disk(p: QPainter, s: int) -> None:
+    grad = QRadialGradient(s / 2, s / 2, s * 0.48)
+    grad.setColorAt(0, QColor("#FFFEF8"))
+    grad.setColorAt(0.55, QColor("#EDE3C0"))
+    grad.setColorAt(1, QColor("#B8A45A"))
+    p.setBrush(grad)
+    p.setPen(QPen(QColor("#8B7A3A"), max(1, s // 22)))
+    p.drawEllipse(2, 2, s - 4, s - 4)
+
+
+def play_icon(size: int = VIDEO_CTRL_ICON) -> QPixmap:
+    def draw(p: QPainter, s: int) -> None:
+        _video_control_disk(p, s)
+        p.setBrush(QColor("#228B22"))
+        p.setPen(Qt.PenStyle.NoPen)
+        p.drawPolygon(
+            QPolygonF(
+                [
+                    QPointF(s * 0.38, s * 0.28),
+                    QPointF(s * 0.38, s * 0.72),
+                    QPointF(s * 0.74, s * 0.5),
+                ]
+            )
+        )
+
+    return _pixmap(draw, size)
+
+
+def pause_icon(size: int = VIDEO_CTRL_ICON) -> QPixmap:
+    def draw(p: QPainter, s: int) -> None:
+        _video_control_disk(p, s)
+        p.setBrush(QColor("#5C4A1A"))
+        p.setPen(Qt.PenStyle.NoPen)
+        bar_w = max(3, s // 7)
+        gap = s // 7
+        cx = s // 2
+        top = int(s * 0.28)
+        h = int(s * 0.44)
+        p.drawRect(cx - gap - bar_w, top, bar_w, h)
+        p.drawRect(cx + gap, top, bar_w, h)
+
+    return _pixmap(draw, size)
+
+
+def _draw_skip_chevrons(p: QPainter, s: int, *, forward: bool) -> None:
+    p.setPen(QPen(QColor("#333333"), max(2, s // 14), Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+    step = s // 10
+    mid = s // 2
+    for offset in (step, 0):
+        cx = mid + (offset if forward else -offset)
+        if forward:
+            p.drawLine(int(cx - step), int(s * 0.34), int(cx), int(s * 0.5))
+            p.drawLine(int(cx), int(s * 0.5), int(cx - step), int(s * 0.66))
+        else:
+            p.drawLine(int(cx + step), int(s * 0.34), int(cx), int(s * 0.5))
+            p.drawLine(int(cx), int(s * 0.5), int(cx + step), int(s * 0.66))
+
+
+def rewind_10_icon(size: int = VIDEO_CTRL_ICON) -> QPixmap:
+    def draw(p: QPainter, s: int) -> None:
+        _video_control_disk(p, s)
+        _draw_skip_chevrons(p, s, forward=False)
+        f = QFont("Tahoma", max(7, s // 5), QFont.Weight.Bold)
+        p.setFont(f)
+        p.setPen(QPen(QColor("#333333")))
+        p.drawText(0, int(s * 0.62), s, int(s * 0.34), int(Qt.AlignmentFlag.AlignCenter), "10")
+
+    return _pixmap(draw, size)
+
+
+def stop_icon(size: int = VIDEO_CTRL_ICON) -> QPixmap:
+    def draw(p: QPainter, s: int) -> None:
+        _video_control_disk(p, s)
+        p.setBrush(QColor("#CC0000"))
+        p.setPen(Qt.PenStyle.NoPen)
+        side = int(s * 0.3)
+        x = (s - side) // 2
+        y = (s - side) // 2
+        p.drawRect(x, y, side, side)
+
+    return _pixmap(draw, size)
+
+
+def forward_10_icon(size: int = VIDEO_CTRL_ICON) -> QPixmap:
+    def draw(p: QPainter, s: int) -> None:
+        _video_control_disk(p, s)
+        _draw_skip_chevrons(p, s, forward=True)
+        f = QFont("Tahoma", max(7, s // 5), QFont.Weight.Bold)
+        p.setFont(f)
+        p.setPen(QPen(QColor("#333333")))
+        p.drawText(0, int(s * 0.62), s, int(s * 0.34), int(Qt.AlignmentFlag.AlignCenter), "10")
 
     return _pixmap(draw, size)
 

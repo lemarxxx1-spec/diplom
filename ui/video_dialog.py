@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from PyQt6.QtCore import Qt, QTime, QUrl
-from PyQt6.QtGui import QFont
+from PyQt6.QtGui import QFont, QIcon
 from PyQt6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PyQt6.QtMultimediaWidgets import QVideoWidget
 from PyQt6.QtWidgets import (
@@ -11,16 +11,24 @@ from PyQt6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
-    QPushButton,
     QSlider,
     QVBoxLayout,
 )
 
 from ui.adaptive import apply_adaptive_window, scaled_dimension, scaled_size, set_expanding
 from ui.constants import SANS
-from ui.icons import check_icon, forbid_icon
+from ui.icons import (
+    VIDEO_CTRL_ICON,
+    check_icon,
+    forbid_icon,
+    forward_10_icon,
+    pause_icon,
+    play_icon,
+    rewind_10_icon,
+    speaker_icon,
+)
 from ui.styles import window_title
-from ui.widgets.common import GoldenActionButton
+from ui.widgets.common import GoldenActionButton, VideoControlButton
 
 
 def _ms_to_text(ms: int) -> str:
@@ -79,10 +87,10 @@ class SirsVideoDialog(QDialog):
         root.addWidget(status)
 
         controls = QFrame()
-        controls.setStyleSheet("background-color: #F0F0F0; border-top: 1px solid #999999;")
+        controls.setObjectName("videoControlsPanel")
         controls_lay = QVBoxLayout(controls)
-        controls_lay.setContentsMargins(8, 6, 8, 6)
-        controls_lay.setSpacing(6)
+        controls_lay.setContentsMargins(10, 8, 10, 8)
+        controls_lay.setSpacing(8)
 
         self._progress = QSlider(Qt.Orientation.Horizontal)
         self._progress.setRange(0, 0)
@@ -91,21 +99,42 @@ class SirsVideoDialog(QDialog):
         controls_lay.addWidget(self._progress)
 
         row = QHBoxLayout()
-        self._play_btn = QPushButton("▶")
-        self._play_btn.setFixedSize(36, 28)
+        row.setSpacing(10)
+
+        self._play_btn = VideoControlButton(
+            play_icon(VIDEO_CTRL_ICON),
+            tooltip="Воспроизведение / пауза",
+        )
         self._play_btn.clicked.connect(self._toggle_play)
         row.addWidget(self._play_btn)
-        back10 = QPushButton("⏪ 10")
+
+        back10 = VideoControlButton(
+            rewind_10_icon(VIDEO_CTRL_ICON),
+            tooltip="Назад на 10 секунд",
+        )
         back10.clicked.connect(lambda: self._skip(-10_000))
         row.addWidget(back10)
-        fwd10 = QPushButton("10 ⏩")
+
+        fwd10 = VideoControlButton(
+            forward_10_icon(VIDEO_CTRL_ICON),
+            tooltip="Вперёд на 10 секунд",
+        )
         fwd10.clicked.connect(lambda: self._skip(10_000))
         row.addWidget(fwd10)
+
         row.addStretch()
+
+        vol_icon = QLabel()
+        vol_pm = speaker_icon(scaled_dimension(28, ref=600))
+        vol_icon.setPixmap(vol_pm)
+        vol_icon.setFixedSize(vol_pm.size())
+        vol_icon.setStyleSheet("background: transparent; border: none;")
+        row.addWidget(vol_icon)
+
         vol = QSlider(Qt.Orientation.Horizontal)
         vol.setRange(0, 100)
         vol.setValue(80)
-        vol.setFixedWidth(90)
+        vol.setFixedWidth(scaled_dimension(100, ref=600))
         vol.valueChanged.connect(self._on_volume)
         row.addWidget(vol)
         controls_lay.addLayout(row)
@@ -113,7 +142,8 @@ class SirsVideoDialog(QDialog):
         footer = QFrame()
         footer.setObjectName("videoDialogFooter")
         footer_lay = QHBoxLayout(footer)
-        footer_lay.setContentsMargins(8, 6, 8, 6)
+        footer_lay.setContentsMargins(12, 10, 12, 10)
+        footer_lay.setSpacing(16)
         ok = GoldenActionButton("OK", check_icon(32))
         ok.clicked.connect(self.accept)
         close = GoldenActionButton("Закрыть", forbid_icon(32))
@@ -135,6 +165,11 @@ class SirsVideoDialog(QDialog):
         self._player.errorOccurred.connect(self._on_error)
         self._load_video()
 
+    def _set_play_icon(self, playing: bool) -> None:
+        pm = pause_icon(VIDEO_CTRL_ICON) if playing else play_icon(VIDEO_CTRL_ICON)
+        self._play_btn.setIcon(QIcon(pm))
+        self._play_btn.setIconSize(pm.size())
+
     def _load_video(self) -> None:
         if not self._path.is_file():
             self._status_label.setText("видео-решением не найден!")
@@ -152,8 +187,8 @@ class SirsVideoDialog(QDialog):
         self._time_label.setText(_ms_to_text(int(position)))
 
     def _on_state(self, state: QMediaPlayer.PlaybackState) -> None:
-        paused = state != QMediaPlayer.PlaybackState.PlayingState
-        self._play_btn.setText("▶" if paused else "❚❚")
+        playing = state == QMediaPlayer.PlaybackState.PlayingState
+        self._set_play_icon(playing)
 
     def _on_error(self, _error, error_string: str = "") -> None:
         self._status_label.setText(error_string.strip() or "Ошибка воспроизведения")
