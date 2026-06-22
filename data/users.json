@@ -1,0 +1,50 @@
+[
+  {
+    "id": "7",
+    "first_name": "Чуриков",
+    "last_name": "Ринат",
+    "group": "4",
+    "password": "2",
+    "patronymic": "",
+    "age": 3,
+    "status": "Дошкольник",
+    "gender": "Мужской",
+    "level": 0,
+    "region": "Иркутская область",
+    "city": "Братск",
+    "district": "Ленинский",
+    "institution": "Детский сад №2"
+  },
+  {
+    "id": "8",
+    "first_name": "В",
+    "last_name": "В",
+    "group": "3",
+    "password": "1",
+    "patronymic": "",
+    "age": 4,
+    "status": "Дошкольник",
+    "gender": "Женский",
+    "level": 0,
+    "region": "Воронежская область",
+    "city": "Воронеж",
+    "district": "Советский",
+    "institution": "Детский сад №2"
+  },
+  {
+    "id": "9",
+    "first_name": "ванек",
+    "last_name": "шаша",
+    "group": "2307св1",
+    "password": "1",
+    "patronymic": "",
+    "age": 4,
+    "status": "Дошкольник",
+    "gender": "Мужской",
+    "level": 0,
+    "region": "Ленинградская область",
+    "city": "Выборг",
+    "district": "Ленинский",
+    "institution": "Детский сад №1"
+  }
+]

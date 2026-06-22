@@ -1,0 +1,131 @@
+{
+  "id": "training_4_11",
+  "title": "Сравнение обучение самые простые",
+  "category": "4. Обучение (Дошкольники)",
+  "level": 0,
+  "instruction": "Выбери часть, подходящую к этому рисунку",
+  "instruction_audio": "audio/training/lesson_4_11_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Выбери часть, подходящую к этому рисунку",
+      "instruction_audio": "audio/training/q_1468_instruction.wav",
+      "image": "tasks/training/4_11/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12953",
+          "image": "tasks/training/4_11/options/t1_opt_12953.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12954",
+          "image": "tasks/training/4_11/options/t1_opt_12954.jpg",
+          "label": "2"
+        },
+        {
+          "id": "12956",
+          "image": "tasks/training/4_11/options/t1_opt_12956.jpg",
+          "label": "1"
+        }
+      ],
+      "multiple": false,
+      "correct": "12954"
+    },
+    {
+      "id": 2,
+      "instruction": "Какой лоскуток был вырезан из этого коврика?",
+      "instruction_audio": "audio/training/q_1469_instruction.wav",
+      "image": "tasks/training/4_11/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12957",
+          "image": "tasks/training/4_11/options/t2_opt_12957.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12958",
+          "image": "tasks/training/4_11/options/t2_opt_12958.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12959",
+          "image": "tasks/training/4_11/options/t2_opt_12959.jpg",
+          "label": "2"
+        }
+      ],
+      "multiple": false,
+      "correct": "12957"
+    },
+    {
+      "id": 3,
+      "instruction": "Найди фигуру, которая является заплаткой коврика",
+      "instruction_audio": "audio/training/q_1471_instruction.wav",
+      "image": "tasks/training/4_11/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12969",
+          "image": "tasks/training/4_11/options/t3_opt_12969.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12970",
+          "image": "tasks/training/4_11/options/t3_opt_12970.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12971",
+          "image": "tasks/training/4_11/options/t3_opt_12971.jpg",
+          "label": "2"
+        },
+        {
+          "id": "12972",
+          "image": "tasks/training/4_11/options/t3_opt_12972.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "12972"
+    },
+    {
+      "id": 4,
+      "instruction": "Посмотри на коврик и вместо вырезанного лоскутка выбери нужный",
+      "instruction_audio": "audio/training/q_1470_instruction.wav",
+      "image": "tasks/training/4_11/tasks/task04.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12961",
+          "image": "tasks/training/4_11/options/t4_opt_12961.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12962",
+          "image": "tasks/training/4_11/options/t4_opt_12962.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12963",
+          "image": "tasks/training/4_11/options/t4_opt_12963.jpg",
+          "label": "2"
+        }
+      ],
+      "multiple": false,
+      "correct": "12962"
+    }
+  ]
+}

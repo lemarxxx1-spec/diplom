@@ -1,0 +1,141 @@
+{
+  "id": "training_4_8",
+  "title": "Различие обучение 1",
+  "category": "4. Обучение (Дошкольники)",
+  "level": 0,
+  "instruction": "Найди вертолёт как на данном рисунке",
+  "instruction_audio": "audio/training/lesson_4_8_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Найди вертолёт как на данном рисунке",
+      "instruction_audio": "audio/training/q_1472_instruction.wav",
+      "image": "tasks/training/4_8/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12977",
+          "image": "tasks/training/4_8/options/t1_opt_12977.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12978",
+          "image": "tasks/training/4_8/options/t1_opt_12978.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12979",
+          "image": "tasks/training/4_8/options/t1_opt_12979.jpg",
+          "label": "2"
+        },
+        {
+          "id": "12980",
+          "image": "tasks/training/4_8/options/t1_opt_12980.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "12979"
+    },
+    {
+      "id": 2,
+      "instruction": "Найди такую же фигуру, как на картинке",
+      "instruction_audio": "audio/training/q_1474_instruction.wav",
+      "image": "tasks/training/4_8/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13463",
+          "image": "tasks/training/4_8/options/t2_opt_13463.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13464",
+          "image": "tasks/training/4_8/options/t2_opt_13464.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13465",
+          "image": "tasks/training/4_8/options/t2_opt_13465.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13466",
+          "image": "tasks/training/4_8/options/t2_opt_13466.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13464"
+    },
+    {
+      "id": 3,
+      "instruction": "Найди такую же фигуру, как на рисунке",
+      "instruction_audio": "audio/training/q_1473_instruction.wav",
+      "image": "tasks/training/4_8/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12973",
+          "image": "tasks/training/4_8/options/t3_opt_12973.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12974",
+          "image": "tasks/training/4_8/options/t3_opt_12974.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12975",
+          "image": "tasks/training/4_8/options/t3_opt_12975.jpg",
+          "label": "2"
+        },
+        {
+          "id": "12976",
+          "image": "tasks/training/4_8/options/t3_opt_12976.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "12974"
+    },
+    {
+      "id": 4,
+      "instruction": "У шариков перепутались ниточки. Какой шарик держит девочка?",
+      "instruction_audio": "audio/training/q_1475_instruction.wav",
+      "image": "tasks/training/4_8/tasks/task04.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12985",
+          "image": "tasks/training/4_8/options/t4_opt_12985.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12986",
+          "image": "tasks/training/4_8/options/t4_opt_12986.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12987",
+          "image": "tasks/training/4_8/options/t4_opt_12987.jpg",
+          "label": "2"
+        }
+      ],
+      "multiple": false,
+      "correct": "12985"
+    }
+  ]
+}

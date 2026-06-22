@@ -1,0 +1,137 @@
+{
+  "id": "diag_5_8",
+  "title": "Сравнение диагностика 2",
+  "category": "5. Диагностика (Дошкольники)",
+  "level": 0,
+  "instruction": "Найди недостающую часть коврика",
+  "instruction_audio": "audio/diag/lesson_5_8_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Найди недостающую часть коврика",
+      "instruction_audio": "audio/diag/q_1520_instruction.wav",
+      "image": "tasks/diag/5_8/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13167",
+          "image": "tasks/diag/5_8/options/t1_opt_13167.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13168",
+          "image": "tasks/diag/5_8/options/t1_opt_13168.jpg",
+          "label": "4"
+        },
+        {
+          "id": "13169",
+          "image": "tasks/diag/5_8/options/t1_opt_13169.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13170",
+          "image": "tasks/diag/5_8/options/t1_opt_13170.jpg",
+          "label": "5"
+        },
+        {
+          "id": "13171",
+          "image": "tasks/diag/5_8/options/t1_opt_13171.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13172",
+          "image": "tasks/diag/5_8/options/t1_opt_13172.jpg",
+          "label": "6"
+        }
+      ],
+      "multiple": false,
+      "correct": "13168"
+    },
+    {
+      "id": 2,
+      "instruction": "Найди недостающую часть коврика",
+      "instruction_audio": "audio/diag/q_1522_instruction.wav",
+      "image": "tasks/diag/5_8/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13179",
+          "image": "tasks/diag/5_8/options/t2_opt_13179.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13180",
+          "image": "tasks/diag/5_8/options/t2_opt_13180.jpg",
+          "label": "4"
+        },
+        {
+          "id": "13181",
+          "image": "tasks/diag/5_8/options/t2_opt_13181.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13182",
+          "image": "tasks/diag/5_8/options/t2_opt_13182.jpg",
+          "label": "5"
+        },
+        {
+          "id": "13183",
+          "image": "tasks/diag/5_8/options/t2_opt_13183.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13184",
+          "image": "tasks/diag/5_8/options/t2_opt_13184.jpg",
+          "label": "6"
+        }
+      ],
+      "multiple": false,
+      "correct": "13183"
+    },
+    {
+      "id": 3,
+      "instruction": "Найди недостающую часть предмета",
+      "instruction_audio": "audio/diag/q_1521_instruction.wav",
+      "image": "tasks/diag/5_8/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13173",
+          "image": "tasks/diag/5_8/options/t3_opt_13173.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13174",
+          "image": "tasks/diag/5_8/options/t3_opt_13174.jpg",
+          "label": "4"
+        },
+        {
+          "id": "13175",
+          "image": "tasks/diag/5_8/options/t3_opt_13175.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13176",
+          "image": "tasks/diag/5_8/options/t3_opt_13176.jpg",
+          "label": "5"
+        },
+        {
+          "id": "13177",
+          "image": "tasks/diag/5_8/options/t3_opt_13177.jpg",
+          "label": "3"
+        }
+      ],
+      "multiple": false,
+      "correct": "13174"
+    }
+  ]
+}

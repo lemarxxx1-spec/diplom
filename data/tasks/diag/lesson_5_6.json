@@ -1,0 +1,122 @@
+{
+  "id": "diag_5_6",
+  "title": "Различие диагностика 2",
+  "category": "5. Диагностика (Дошкольники)",
+  "level": 0,
+  "instruction": "Найди варежку, как на данном рисунке",
+  "instruction_audio": "audio/diag/lesson_5_6_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Найди варежку, как на данном рисунке",
+      "instruction_audio": "audio/diag/q_1515_instruction.wav",
+      "image": "tasks/diag/5_6/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13141",
+          "image": "tasks/diag/5_6/options/t1_opt_13141.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13142",
+          "image": "tasks/diag/5_6/options/t1_opt_13142.jpg",
+          "label": "4"
+        },
+        {
+          "id": "13143",
+          "image": "tasks/diag/5_6/options/t1_opt_13143.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13144",
+          "image": "tasks/diag/5_6/options/t1_opt_13144.jpg",
+          "label": "5"
+        },
+        {
+          "id": "13145",
+          "image": "tasks/diag/5_6/options/t1_opt_13145.jpg",
+          "label": "3"
+        }
+      ],
+      "multiple": false,
+      "correct": "13142"
+    },
+    {
+      "id": 2,
+      "instruction": "Найди мяч, как на данном рисунке",
+      "instruction_audio": "audio/diag/q_1514_instruction.wav",
+      "image": "tasks/diag/5_6/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13135",
+          "image": "tasks/diag/5_6/options/t2_opt_13135.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13136",
+          "image": "tasks/diag/5_6/options/t2_opt_13136.jpg",
+          "label": "4"
+        },
+        {
+          "id": "13137",
+          "image": "tasks/diag/5_6/options/t2_opt_13137.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13138",
+          "image": "tasks/diag/5_6/options/t2_opt_13138.jpg",
+          "label": "5"
+        },
+        {
+          "id": "13139",
+          "image": "tasks/diag/5_6/options/t2_opt_13139.jpg",
+          "label": "3"
+        }
+      ],
+      "multiple": false,
+      "correct": "13137"
+    },
+    {
+      "id": 3,
+      "instruction": "Найди точно такую же куклу, как на данном рисунке",
+      "instruction_audio": "audio/diag/q_1516_instruction.wav",
+      "image": "tasks/diag/5_6/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13147",
+          "image": "tasks/diag/5_6/options/t3_opt_13147.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13148",
+          "image": "tasks/diag/5_6/options/t3_opt_13148.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13149",
+          "image": "tasks/diag/5_6/options/t3_opt_13149.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13150",
+          "image": "tasks/diag/5_6/options/t3_opt_13150.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13149"
+    }
+  ]
+}

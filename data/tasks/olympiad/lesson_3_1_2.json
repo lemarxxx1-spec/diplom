@@ -1,0 +1,230 @@
+{
+  "id": "olympiad_3_1_2",
+  "title": "Урок 1.2 (3 признака, Животные, 3х3)",
+  "category": "3. 3 признака в образах",
+  "level": 0,
+  "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+  "instruction_audio": "audio/olympiad/lesson_3_1_2_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+      "instruction_audio": "audio/olympiad/q_3684_instruction.wav",
+      "image": "tasks/olympiad/3_1_2/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "30869",
+          "image": "tasks/olympiad/3_1_2/options/t1_opt_30869.jpg",
+          "label": "1"
+        },
+        {
+          "id": "30870",
+          "image": "tasks/olympiad/3_1_2/options/t1_opt_30870.jpg",
+          "label": "2"
+        },
+        {
+          "id": "30871",
+          "image": "tasks/olympiad/3_1_2/options/t1_opt_30871.jpg",
+          "label": "3"
+        },
+        {
+          "id": "30872",
+          "image": "tasks/olympiad/3_1_2/options/t1_opt_30872.jpg",
+          "label": "4"
+        },
+        {
+          "id": "30873",
+          "image": "tasks/olympiad/3_1_2/options/t1_opt_30873.jpg",
+          "label": "5"
+        },
+        {
+          "id": "30874",
+          "image": "tasks/olympiad/3_1_2/options/t1_opt_30874.jpg",
+          "label": "6"
+        }
+      ],
+      "multiple": false,
+      "correct": "30869"
+    },
+    {
+      "id": 2,
+      "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+      "instruction_audio": "audio/olympiad/q_3685_instruction.wav",
+      "image": "tasks/olympiad/3_1_2/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "30875",
+          "image": "tasks/olympiad/3_1_2/options/t2_opt_30875.jpg",
+          "label": "2"
+        },
+        {
+          "id": "30876",
+          "image": "tasks/olympiad/3_1_2/options/t2_opt_30876.jpg",
+          "label": "3"
+        },
+        {
+          "id": "30877",
+          "image": "tasks/olympiad/3_1_2/options/t2_opt_30877.jpg",
+          "label": "4"
+        },
+        {
+          "id": "30878",
+          "image": "tasks/olympiad/3_1_2/options/t2_opt_30878.jpg",
+          "label": "5"
+        },
+        {
+          "id": "30879",
+          "image": "tasks/olympiad/3_1_2/options/t2_opt_30879.jpg",
+          "label": "6"
+        },
+        {
+          "id": "30880",
+          "image": "tasks/olympiad/3_1_2/options/t2_opt_30880.jpg",
+          "label": "1"
+        }
+      ],
+      "multiple": false,
+      "correct": "30875"
+    },
+    {
+      "id": 3,
+      "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+      "instruction_audio": "audio/olympiad/q_3686_instruction.wav",
+      "image": "tasks/olympiad/3_1_2/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "30881",
+          "image": "tasks/olympiad/3_1_2/options/t3_opt_30881.jpg",
+          "label": "3"
+        },
+        {
+          "id": "30882",
+          "image": "tasks/olympiad/3_1_2/options/t3_opt_30882.jpg",
+          "label": "4"
+        },
+        {
+          "id": "30883",
+          "image": "tasks/olympiad/3_1_2/options/t3_opt_30883.jpg",
+          "label": "5"
+        },
+        {
+          "id": "30884",
+          "image": "tasks/olympiad/3_1_2/options/t3_opt_30884.jpg",
+          "label": "6"
+        },
+        {
+          "id": "30885",
+          "image": "tasks/olympiad/3_1_2/options/t3_opt_30885.jpg",
+          "label": "1"
+        },
+        {
+          "id": "30886",
+          "image": "tasks/olympiad/3_1_2/options/t3_opt_30886.jpg",
+          "label": "2"
+        }
+      ],
+      "multiple": false,
+      "correct": "30881"
+    },
+    {
+      "id": 4,
+      "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+      "instruction_audio": "audio/olympiad/q_3687_instruction.wav",
+      "image": "tasks/olympiad/3_1_2/tasks/task04.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "30887",
+          "image": "tasks/olympiad/3_1_2/options/t4_opt_30887.jpg",
+          "label": "5"
+        },
+        {
+          "id": "30888",
+          "image": "tasks/olympiad/3_1_2/options/t4_opt_30888.jpg",
+          "label": "3"
+        },
+        {
+          "id": "30889",
+          "image": "tasks/olympiad/3_1_2/options/t4_opt_30889.jpg",
+          "label": "2"
+        },
+        {
+          "id": "30890",
+          "image": "tasks/olympiad/3_1_2/options/t4_opt_30890.jpg",
+          "label": "1"
+        },
+        {
+          "id": "30891",
+          "image": "tasks/olympiad/3_1_2/options/t4_opt_30891.jpg",
+          "label": "6"
+        },
+        {
+          "id": "30892",
+          "image": "tasks/olympiad/3_1_2/options/t4_opt_30892.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "30887"
+    },
+    {
+      "id": 5,
+      "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+      "instruction_audio": "audio/olympiad/q_3688_instruction.wav",
+      "image": "tasks/olympiad/3_1_2/tasks/task05.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "30893",
+          "image": "tasks/olympiad/3_1_2/options/t5_opt_30893.jpg",
+          "label": "2"
+        },
+        {
+          "id": "30894",
+          "image": "tasks/olympiad/3_1_2/options/t5_opt_30894.jpg",
+          "label": "3"
+        },
+        {
+          "id": "30895",
+          "image": "tasks/olympiad/3_1_2/options/t5_opt_30895.jpg",
+          "label": "4"
+        },
+        {
+          "id": "30896",
+          "image": "tasks/olympiad/3_1_2/options/t5_opt_30896.jpg",
+          "label": "1"
+        },
+        {
+          "id": "30897",
+          "image": "tasks/olympiad/3_1_2/options/t5_opt_30897.jpg",
+          "label": "5"
+        },
+        {
+          "id": "30898",
+          "image": "tasks/olympiad/3_1_2/options/t5_opt_30898.jpg",
+          "label": "6"
+        }
+      ],
+      "multiple": false,
+      "correct": "30893"
+    }
+  ]
+}

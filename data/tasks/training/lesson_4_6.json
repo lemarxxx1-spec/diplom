@@ -1,0 +1,180 @@
+{
+  "id": "training_4_6",
+  "title": "Классификация обучение самые простые",
+  "category": "4. Обучение (Дошкольники)",
+  "level": 0,
+  "instruction": "Вставь нужную фигуру в пустую клетку",
+  "instruction_audio": "audio/training/lesson_4_6_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/training/q_1459_instruction.wav",
+      "image": "tasks/training/4_6/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12913",
+          "image": "tasks/training/4_6/options/t1_opt_12913.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12914",
+          "image": "tasks/training/4_6/options/t1_opt_12914.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12915",
+          "image": "tasks/training/4_6/options/t1_opt_12915.jpg",
+          "label": "2"
+        },
+        {
+          "id": "12916",
+          "image": "tasks/training/4_6/options/t1_opt_12916.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "12914"
+    },
+    {
+      "id": 2,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/training/q_1460_instruction.wav",
+      "image": "tasks/training/4_6/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12917",
+          "image": "tasks/training/4_6/options/t2_opt_12917.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12918",
+          "image": "tasks/training/4_6/options/t2_opt_12918.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12919",
+          "image": "tasks/training/4_6/options/t2_opt_12919.jpg",
+          "label": "2"
+        },
+        {
+          "id": "12920",
+          "image": "tasks/training/4_6/options/t2_opt_12920.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "12919"
+    },
+    {
+      "id": 3,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/training/q_1461_instruction.wav",
+      "image": "tasks/training/4_6/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12921",
+          "image": "tasks/training/4_6/options/t3_opt_12921.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12922",
+          "image": "tasks/training/4_6/options/t3_opt_12922.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12923",
+          "image": "tasks/training/4_6/options/t3_opt_12923.jpg",
+          "label": "2"
+        },
+        {
+          "id": "12924",
+          "image": "tasks/training/4_6/options/t3_opt_12924.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "12922"
+    },
+    {
+      "id": 4,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/training/q_1462_instruction.wav",
+      "image": "tasks/training/4_6/tasks/task04.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12925",
+          "image": "tasks/training/4_6/options/t4_opt_12925.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12926",
+          "image": "tasks/training/4_6/options/t4_opt_12926.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12927",
+          "image": "tasks/training/4_6/options/t4_opt_12927.jpg",
+          "label": "2"
+        },
+        {
+          "id": "12928",
+          "image": "tasks/training/4_6/options/t4_opt_12928.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "12927"
+    },
+    {
+      "id": 5,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/training/q_1463_instruction.wav",
+      "image": "tasks/training/4_6/tasks/task05.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "12929",
+          "image": "tasks/training/4_6/options/t5_opt_12929.jpg",
+          "label": "1"
+        },
+        {
+          "id": "12930",
+          "image": "tasks/training/4_6/options/t5_opt_12930.jpg",
+          "label": "3"
+        },
+        {
+          "id": "12931",
+          "image": "tasks/training/4_6/options/t5_opt_12931.jpg",
+          "label": "2"
+        },
+        {
+          "id": "12932",
+          "image": "tasks/training/4_6/options/t5_opt_12932.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "12930"
+    }
+  ]
+}

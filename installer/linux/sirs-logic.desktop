@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=СИРС развитие логического мышления
+Comment=Обучающая система логического мышления
+Exec=/usr/bin/sirs-logic
+Icon=sirs-aso-logic
+Terminal=false
+Categories=Education;

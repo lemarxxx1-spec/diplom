@@ -1,0 +1,107 @@
+{
+  "id": "diag_5_2",
+  "title": "Аналогия диагностика 2",
+  "category": "5. Диагностика (Дошкольники)",
+  "level": 0,
+  "instruction": "Вставь нужную фигуру в пустую клетку",
+  "instruction_audio": "audio/diag/lesson_5_2_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/diag/q_1389_instruction.wav",
+      "image": "tasks/diag/5_2/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "30391",
+          "image": "tasks/diag/5_2/options/t1_opt_30391.jpg",
+          "label": "1"
+        },
+        {
+          "id": "30392",
+          "image": "tasks/diag/5_2/options/t1_opt_30392.jpg",
+          "label": "3"
+        },
+        {
+          "id": "30393",
+          "image": "tasks/diag/5_2/options/t1_opt_30393.jpg",
+          "label": "2"
+        }
+      ],
+      "multiple": false,
+      "correct": "30393"
+    },
+    {
+      "id": 2,
+      "instruction": "Вставь нужную фигуру в пустую клетку",
+      "instruction_audio": "audio/diag/q_1504_instruction.wav",
+      "image": "tasks/diag/5_2/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13107",
+          "image": "tasks/diag/5_2/options/t2_opt_13107.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13108",
+          "image": "tasks/diag/5_2/options/t2_opt_13108.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13109",
+          "image": "tasks/diag/5_2/options/t2_opt_13109.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13110",
+          "image": "tasks/diag/5_2/options/t2_opt_13110.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13110"
+    },
+    {
+      "id": 3,
+      "instruction": "Вставь нужную фигуру вместо знака вопроса",
+      "instruction_audio": "audio/diag/q_1503_instruction.wav",
+      "image": "tasks/diag/5_2/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "13103",
+          "image": "tasks/diag/5_2/options/t3_opt_13103.jpg",
+          "label": "1"
+        },
+        {
+          "id": "13104",
+          "image": "tasks/diag/5_2/options/t3_opt_13104.jpg",
+          "label": "3"
+        },
+        {
+          "id": "13105",
+          "image": "tasks/diag/5_2/options/t3_opt_13105.jpg",
+          "label": "2"
+        },
+        {
+          "id": "13106",
+          "image": "tasks/diag/5_2/options/t3_opt_13106.jpg",
+          "label": "4"
+        }
+      ],
+      "multiple": false,
+      "correct": "13105"
+    }
+  ]
+}

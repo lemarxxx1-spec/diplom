@@ -1,0 +1,98 @@
+{
+  "id": "olympiad_1_5",
+  "title": "Урок 1.5 (1 признак, Животные, 3х3)",
+  "category": "1. 1 признак в образах",
+  "level": 0,
+  "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+  "instruction_audio": "audio/olympiad/lesson_1_5_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+      "instruction_audio": "audio/olympiad/q_3659_instruction.wav",
+      "image": "tasks/olympiad/1_5/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "30722",
+          "image": "tasks/olympiad/1_5/options/t1_opt_30722.jpg",
+          "label": "4"
+        },
+        {
+          "id": "30723",
+          "image": "tasks/olympiad/1_5/options/t1_opt_30723.jpg",
+          "label": "2"
+        },
+        {
+          "id": "30724",
+          "image": "tasks/olympiad/1_5/options/t1_opt_30724.jpg",
+          "label": "3"
+        },
+        {
+          "id": "30725",
+          "image": "tasks/olympiad/1_5/options/t1_opt_30725.jpg",
+          "label": "1"
+        },
+        {
+          "id": "30726",
+          "image": "tasks/olympiad/1_5/options/t1_opt_30726.jpg",
+          "label": "5"
+        },
+        {
+          "id": "30727",
+          "image": "tasks/olympiad/1_5/options/t1_opt_30727.jpg",
+          "label": "6"
+        }
+      ],
+      "multiple": false,
+      "correct": "30722"
+    },
+    {
+      "id": 2,
+      "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+      "instruction_audio": "audio/olympiad/q_3660_instruction.wav",
+      "image": "tasks/olympiad/1_5/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "30728",
+          "image": "tasks/olympiad/1_5/options/t2_opt_30728.jpg",
+          "label": "2"
+        },
+        {
+          "id": "30729",
+          "image": "tasks/olympiad/1_5/options/t2_opt_30729.jpg",
+          "label": "1"
+        },
+        {
+          "id": "30730",
+          "image": "tasks/olympiad/1_5/options/t2_opt_30730.jpg",
+          "label": "3"
+        },
+        {
+          "id": "30731",
+          "image": "tasks/olympiad/1_5/options/t2_opt_30731.jpg",
+          "label": "4"
+        },
+        {
+          "id": "30732",
+          "image": "tasks/olympiad/1_5/options/t2_opt_30732.jpg",
+          "label": "5"
+        },
+        {
+          "id": "30733",
+          "image": "tasks/olympiad/1_5/options/t2_opt_30733.jpg",
+          "label": "6"
+        }
+      ],
+      "multiple": false,
+      "correct": "30728"
+    }
+  ]
+}

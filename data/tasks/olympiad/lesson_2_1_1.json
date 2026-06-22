@@ -1,0 +1,186 @@
+{
+  "id": "olympiad_2_1_1",
+  "title": "Урок 1.1 (2 признака, Цвет + Форма, 2х2)",
+  "category": "2. 2 признака в образах",
+  "level": 0,
+  "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+  "instruction_audio": "audio/olympiad/lesson_2_1_1_instruction.wav",
+  "tasks": [
+    {
+      "id": 1,
+      "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+      "instruction_audio": "audio/olympiad/q_3676_instruction.wav",
+      "image": "tasks/olympiad/2_1_1/tasks/task01.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "30821",
+          "image": "tasks/olympiad/2_1_1/options/t1_opt_30821.jpg",
+          "label": "6"
+        },
+        {
+          "id": "30822",
+          "image": "tasks/olympiad/2_1_1/options/t1_opt_30822.jpg",
+          "label": "5"
+        },
+        {
+          "id": "30823",
+          "image": "tasks/olympiad/2_1_1/options/t1_opt_30823.jpg",
+          "label": "4"
+        },
+        {
+          "id": "30824",
+          "image": "tasks/olympiad/2_1_1/options/t1_opt_30824.jpg",
+          "label": "3"
+        },
+        {
+          "id": "30825",
+          "image": "tasks/olympiad/2_1_1/options/t1_opt_30825.jpg",
+          "label": "2"
+        },
+        {
+          "id": "30826",
+          "image": "tasks/olympiad/2_1_1/options/t1_opt_30826.jpg",
+          "label": "1"
+        }
+      ],
+      "multiple": false,
+      "correct": "30821"
+    },
+    {
+      "id": 2,
+      "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+      "instruction_audio": "audio/olympiad/q_3677_instruction.wav",
+      "image": "tasks/olympiad/2_1_1/tasks/task02.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "30827",
+          "image": "tasks/olympiad/2_1_1/options/t2_opt_30827.jpg",
+          "label": "1"
+        },
+        {
+          "id": "30828",
+          "image": "tasks/olympiad/2_1_1/options/t2_opt_30828.jpg",
+          "label": "2"
+        },
+        {
+          "id": "30829",
+          "image": "tasks/olympiad/2_1_1/options/t2_opt_30829.jpg",
+          "label": "3"
+        },
+        {
+          "id": "30830",
+          "image": "tasks/olympiad/2_1_1/options/t2_opt_30830.jpg",
+          "label": "4"
+        },
+        {
+          "id": "30831",
+          "image": "tasks/olympiad/2_1_1/options/t2_opt_30831.jpg",
+          "label": "5"
+        },
+        {
+          "id": "30832",
+          "image": "tasks/olympiad/2_1_1/options/t2_opt_30832.jpg",
+          "label": "6"
+        }
+      ],
+      "multiple": false,
+      "correct": "30827"
+    },
+    {
+      "id": 3,
+      "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+      "instruction_audio": "audio/olympiad/q_3678_instruction.wav",
+      "image": "tasks/olympiad/2_1_1/tasks/task03.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "30833",
+          "image": "tasks/olympiad/2_1_1/options/t3_opt_30833.jpg",
+          "label": "2"
+        },
+        {
+          "id": "30834",
+          "image": "tasks/olympiad/2_1_1/options/t3_opt_30834.jpg",
+          "label": "3"
+        },
+        {
+          "id": "30835",
+          "image": "tasks/olympiad/2_1_1/options/t3_opt_30835.jpg",
+          "label": "4"
+        },
+        {
+          "id": "30836",
+          "image": "tasks/olympiad/2_1_1/options/t3_opt_30836.jpg",
+          "label": "5"
+        },
+        {
+          "id": "30837",
+          "image": "tasks/olympiad/2_1_1/options/t3_opt_30837.jpg",
+          "label": "6"
+        },
+        {
+          "id": "30838",
+          "image": "tasks/olympiad/2_1_1/options/t3_opt_30838.jpg",
+          "label": "1"
+        }
+      ],
+      "multiple": false,
+      "correct": "30833"
+    },
+    {
+      "id": 4,
+      "instruction": "Найди закономерность в матрице и отметь, какую фигуру надо вставить  в пустую клетку.",
+      "instruction_audio": "audio/olympiad/q_3679_instruction.wav",
+      "image": "tasks/olympiad/2_1_1/tasks/task04.jpg",
+      "empty_cell": [
+        0,
+        0
+      ],
+      "options": [
+        {
+          "id": "30839",
+          "image": "tasks/olympiad/2_1_1/options/t4_opt_30839.jpg",
+          "label": "4"
+        },
+        {
+          "id": "30840",
+          "image": "tasks/olympiad/2_1_1/options/t4_opt_30840.jpg",
+          "label": "3"
+        },
+        {
+          "id": "30841",
+          "image": "tasks/olympiad/2_1_1/options/t4_opt_30841.jpg",
+          "label": "2"
+        },
+        {
+          "id": "30842",
+          "image": "tasks/olympiad/2_1_1/options/t4_opt_30842.jpg",
+          "label": "1"
+        },
+        {
+          "id": "30843",
+          "image": "tasks/olympiad/2_1_1/options/t4_opt_30843.jpg",
+          "label": "5"
+        },
+        {
+          "id": "30844",
+          "image": "tasks/olympiad/2_1_1/options/t4_opt_30844.jpg",
+          "label": "6"
+        }
+      ],
+      "multiple": false,
+      "correct": "30839"
+    }
+  ]
+}
