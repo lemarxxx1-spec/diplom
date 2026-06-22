@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from pathlib import Path
+from app_paths import assets_dir
 
-ASSETS = Path(__file__).resolve().parents[1] / "assets"
+ASSETS = assets_dir()
 IMAGES = ASSETS / "images"
 
 

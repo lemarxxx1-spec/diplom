@@ -12,14 +12,14 @@ from PyQt6.QtWidgets import (
 
 from services.settings import load_settings
 from ui.icons import check_icon, forbid_icon, key_icon
-from ui.styles import load_stylesheet
+from ui.constants import APP_TITLE
 from ui.widgets.common import GoldenActionButton
 
 
 class AdminDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("СИРС-5.1 АСО Словесно-логическое мышление (Администрирование)")
+        self.setWindowTitle(f"{APP_TITLE} (Администрирование)")
         self.setMinimumWidth(520)
         self.setStyleSheet(load_stylesheet())
         lay = QVBoxLayout(self)

@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import json
 from copy import deepcopy
-from pathlib import Path
+from app_paths import data_write_path
 
-ROOT = Path(__file__).resolve().parents[1]
-PROGRESS_PATH = ROOT / "data" / "lesson_progress.json"
+PROGRESS_PATH = data_write_path("lesson_progress.json")
 
 
 def _load_all() -> dict:

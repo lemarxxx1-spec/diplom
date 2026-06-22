@@ -64,11 +64,6 @@
           "id": "13015",
           "image": "tasks/training/4_4/options/t2_opt_13015.jpg",
           "label": "2"
-        },
-        {
-          "id": "13016",
-          "image": "tasks/training/4_4/options/t2_opt_13016.jpg",
-          "label": "4"
         }
       ],
       "multiple": false,
@@ -166,11 +161,6 @@
           "id": "13027",
           "image": "tasks/training/4_4/options/t5_opt_13027.jpg",
           "label": "2"
-        },
-        {
-          "id": "13028",
-          "image": "tasks/training/4_4/options/t5_opt_13028.jpg",
-          "label": "4"
         }
       ],
       "multiple": false,

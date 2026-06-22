@@ -1,10 +1,9 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
+from app_paths import data_read_dir
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+DATA = data_read_dir()
 EXPORT = DATA / "sirs_export"
 
 

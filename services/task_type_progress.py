@@ -1,13 +1,12 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
+from app_paths import data_write_path
 
 from services.session import TestSession
 from ui.norms import grade_from_percent
 
-ROOT = Path(__file__).resolve().parents[1]
-PROGRESS_PATH = ROOT / "data" / "task_type_progress.json"
+PROGRESS_PATH = data_write_path("task_type_progress.json")
 
 
 def _load_all() -> dict:

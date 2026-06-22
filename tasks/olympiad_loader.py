@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from pathlib import Path
+from app_paths import bundle_root
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data" / "tasks" / "olympiad"
-TRAINING_DATA = ROOT / "data" / "tasks" / "training"
-DIAG_DATA = ROOT / "data" / "tasks" / "diag"
+_DATA = bundle_root() / "data" / "tasks"
+DATA = _DATA / "olympiad"
+TRAINING_DATA = _DATA / "training"
+DIAG_DATA = _DATA / "diag"
 
 
 @dataclass
@@ -85,6 +85,29 @@ DIAG_LESSON_FILES = {
 }
 
 
+from tasks.option_utils import filter_options_list
+
+
+def _task_from_raw(t: dict) -> ImageMatrixTask:
+    raw_correct = t["correct"]
+    options_raw = filter_options_list(t["options"], raw_correct)
+    return ImageMatrixTask(
+        id=t["id"],
+        image=t["image"],
+        empty_cell=t["empty_cell"],
+        correct=t["correct"] if isinstance(t["correct"], str) else "",
+        options=[ImageOption(**o) for o in options_raw],
+        instruction=t.get("instruction", ""),
+        instruction_audio=t.get("instruction_audio", ""),
+        multiple=bool(t.get("multiple")),
+        correct_ids=(
+            t["correct"]
+            if isinstance(t["correct"], list)
+            else ([t["correct"]] if t.get("multiple") else None)
+        ),
+    )
+
+
 def load_lesson(lesson_id: str) -> OlympiadLesson:
     if lesson_id in TRAINING_LESSON_FILES:
         path = TRAINING_DATA / TRAINING_LESSON_FILES[lesson_id]
@@ -94,24 +117,7 @@ def load_lesson(lesson_id: str) -> OlympiadLesson:
         filename = LESSON_FILES.get(lesson_id, f"lesson_{lesson_id}.json")
         path = DATA / filename
     raw = json.loads(path.read_text(encoding="utf-8"))
-    tasks = [
-        ImageMatrixTask(
-            id=t["id"],
-            image=t["image"],
-            empty_cell=t["empty_cell"],
-            correct=t["correct"] if isinstance(t["correct"], str) else "",
-            options=[ImageOption(**o) for o in t["options"]],
-            instruction=t.get("instruction", ""),
-            instruction_audio=t.get("instruction_audio", ""),
-            multiple=bool(t.get("multiple")),
-            correct_ids=(
-                t["correct"]
-                if isinstance(t["correct"], list)
-                else ([t["correct"]] if t.get("multiple") else None)
-            ),
-        )
-        for t in raw["tasks"]
-    ]
+    tasks = [_task_from_raw(t) for t in raw["tasks"]]
     return OlympiadLesson(
         id=raw["id"],
         title=raw["title"],

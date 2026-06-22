@@ -39,9 +39,6 @@ class ResultsScreen(QWidget):
         title.setMinimumWidth(0)
         set_expanding(title, horizontal=True, vertical=False)
         hdr.addWidget(title)
-        doc = QLabel()
-        doc.setPixmap(document_icon(28))
-        hdr.addWidget(doc)
         hdr.addStretch()
         lay.addLayout(hdr)
 

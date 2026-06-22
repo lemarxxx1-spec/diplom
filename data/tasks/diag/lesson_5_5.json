@@ -40,11 +40,6 @@
           "id": "13129",
           "image": "tasks/diag/5_5/options/t1_opt_13129.jpg",
           "label": "3"
-        },
-        {
-          "id": "13130",
-          "image": "tasks/diag/5_5/options/t1_opt_13130.jpg",
-          "label": "6"
         }
       ],
       "multiple": false,
@@ -108,11 +103,6 @@
           "id": "13123",
           "image": "tasks/diag/5_5/options/t3_opt_13123.jpg",
           "label": "2"
-        },
-        {
-          "id": "13124",
-          "image": "tasks/diag/5_5/options/t3_opt_13124.jpg",
-          "label": "4"
         }
       ],
       "multiple": false,

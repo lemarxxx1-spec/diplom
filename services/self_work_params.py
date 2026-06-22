@@ -1,10 +1,9 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
+from app_paths import data_write_path
 
-ROOT = Path(__file__).resolve().parents[1]
-SAVED_PATH = ROOT / "data" / "self_work_saved_params.json"
+SAVED_PATH = data_write_path("self_work_saved_params.json")
 
 
 def has_saved_params() -> bool:

@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import json
 from copy import deepcopy
-from pathlib import Path
+from app_paths import settings_path
 
-ROOT = Path(__file__).resolve().parents[1]
-SETTINGS_PATH = ROOT / "settings.json"
+SETTINGS_PATH = settings_path()
 
 DEFAULTS = {
     "font_size": 20,

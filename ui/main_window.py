@@ -24,6 +24,7 @@ from screens.results_screen import ResultsScreen
 from screens.report_params_screen import ReportParamsDialog
 from ui.blur_overlay import BlurOverlay
 from screens.self_work_wizard import SelfWorkWizard
+from ui.constants import APP_TITLE
 from ui.adaptive import set_expanding
 from ui.state import APP_STATE
 from ui.styles import load_stylesheet, window_title
@@ -225,7 +226,7 @@ class MainWindow(QMainWindow):
             self._save_session_results(session)
             QMessageBox.information(
                 self,
-                "СИРС-5.1 АСО Словесно-логическое мышление",
+                APP_TITLE,
                 "Самостоятельная работа завершена.",
             )
             self.go_menu()
@@ -234,7 +235,7 @@ class MainWindow(QMainWindow):
         self._save_session_results(session)
         QMessageBox.information(
             self,
-            "СИРС-5.1 АСО Словесно-логическое мышление",
+            APP_TITLE,
             f"Поздравляем с успешным завершением тестирования!\nВаша оценка: {grade}.",
         )
         self.go_olympiad_results()

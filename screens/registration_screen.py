@@ -20,6 +20,7 @@ from PyQt6.QtWidgets import (
 
 from services.geo_library import load_russian_geo
 from services.users import UserRecord, add_user, next_user_id
+from ui.constants import APP_TITLE
 from ui.icons import check_icon, forbid_icon, key_icon, person_key_icon
 from ui.widgets.common import GoldenActionButton, ScreenHeader, StatusFooter
 
@@ -253,7 +254,7 @@ class RegistrationScreen(QWidget):
         add_user(user)
         QMessageBox.information(
             self,
-            "СИРС-5.1 АСО Словесно-логическое мышление",
+            APP_TITLE,
             f"Пользователь «{first} {last}» зарегистрирован.\n"
             "Теперь выберите его в списке на экране входа.",
         )

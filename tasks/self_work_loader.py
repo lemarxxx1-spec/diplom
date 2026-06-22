@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
+from app_paths import bundle_root
 
 from services.self_work_history import pick_unseen
 from tasks.olympiad_loader import ImageMatrixTask, ImageOption, OlympiadLesson
+from tasks.option_utils import filter_options_list
 
-ROOT = Path(__file__).resolve().parents[1]
-SELF_WORK_DATA = ROOT / "data" / "tasks" / "self_work" / "questions.json"
+SELF_WORK_DATA = bundle_root() / "data" / "tasks" / "self_work" / "questions.json"
 
 COMPLEXITY_UI_TO_SIRS = {
     "Самые простые (1)": "Самые простые",
@@ -73,13 +73,14 @@ def build_self_work_lesson(
             if isinstance(raw_correct, list) and raw_correct
             else str(raw_correct)
         )
+        options_raw = filter_options_list(item["options"], raw_correct)
         tasks.append(
             ImageMatrixTask(
                 id=idx,
                 image=item["image"],
                 empty_cell=item.get("empty_cell", [0, 0]),
                 correct=correct,
-                options=[ImageOption(**o) for o in item["options"]],
+                options=[ImageOption(**o) for o in options_raw],
                 instruction=item.get("instruction", ""),
                 instruction_audio=item.get("instruction_audio", ""),
                 multiple=bool(item.get("multiple")),

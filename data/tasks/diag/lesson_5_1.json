@@ -30,11 +30,6 @@
           "id": "13089",
           "image": "tasks/diag/5_1/options/t1_opt_13089.jpg",
           "label": "2"
-        },
-        {
-          "id": "13090",
-          "image": "tasks/diag/5_1/options/t1_opt_13090.jpg",
-          "label": "4"
         }
       ],
       "multiple": false,

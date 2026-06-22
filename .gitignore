@@ -6,6 +6,7 @@ __pycache__/
 
 # Virtual environments
 .venv/
+.venv-linux-build/
 venv/
 env/
 
@@ -23,6 +24,16 @@ Thumbs.db
 # Runtime/generated logs
 *.log
 *.tmp
+
+# Build artifacts
+build/
+dist/
+installer/staging/
+*.spec.bak
+
+# Dev / reverse-engineering artifacts
+docs/
+PROMPT.md
 
 # TTS/audio cache markers (regenerated on play)
 *.wav.profile

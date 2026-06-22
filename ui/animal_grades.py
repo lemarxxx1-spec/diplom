@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from pathlib import Path
+from app_paths import assets_dir
 
 from ui.constants import grade_color
 
-ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets" / "grades" / "animals"
+ASSETS_DIR = assets_dir() / "grades" / "animals"
 
 # Первое видео из DefaultVideo/{оценка}/1.avi в оригинальной БД SIRS.
 GRADE_VIDEO_FILES = {

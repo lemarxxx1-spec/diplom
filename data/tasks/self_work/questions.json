@@ -25,11 +25,6 @@
         "id": "30393",
         "image": "tasks/self_work/1389/opt_30393.jpg",
         "label": "2"
-      },
-      {
-        "id": "30394",
-        "image": "tasks/self_work/1389/opt_30394.jpg",
-        "label": "4"
       }
     ],
     "multiple": false,
@@ -62,11 +57,6 @@
         "id": "13265",
         "image": "tasks/self_work/1390/opt_13265.jpg",
         "label": "2"
-      },
-      {
-        "id": "13266",
-        "image": "tasks/self_work/1390/opt_13266.jpg",
-        "label": "4"
       }
     ],
     "multiple": false,
@@ -109,11 +99,6 @@
         "id": "13289",
         "image": "tasks/self_work/1391/opt_13289.jpg",
         "label": "3"
-      },
-      {
-        "id": "13290",
-        "image": "tasks/self_work/1391/opt_13290.jpg",
-        "label": "6"
       }
     ],
     "multiple": false,

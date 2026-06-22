@@ -132,11 +132,6 @@
           "id": "12987",
           "image": "tasks/training/4_8/options/t4_opt_12987.jpg",
           "label": "2"
-        },
-        {
-          "id": "12988",
-          "image": "tasks/training/4_8/options/t4_opt_12988.jpg",
-          "label": "4"
         }
       ],
       "multiple": false,

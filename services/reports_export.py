@@ -5,7 +5,7 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-from PyQt6.QtWidgets import QFileDialog, QMessageBox, QWidget, QTableWidget
+from ui.constants import APP_TITLE
 from services.olympiad_history import load_attempts
 from services.lesson_progress import get_user_grades
 
@@ -334,7 +334,7 @@ def export_diag_results_to_docx(parent: QWidget, table: QTableWidget, info_text:
     _export_table(document, table, include_check_column=True)
 
     document.core_properties.title = "Ведомость по диагностике"
-    document.core_properties.subject = "СИРС-5.1 АСО Словесно-логическое мышление"
+    document.core_properties.subject = APP_TITLE
 
     os.makedirs(os.path.dirname(path), exist_ok=True)
     document.save(path)
@@ -378,7 +378,7 @@ def export_olympiad_results_to_docx(
     _export_table(document, detail_table, include_check_column=False)
 
     document.core_properties.title = "Ведомость по олимпиадной подготовке"
-    document.core_properties.subject = "СИРС-5.1 АСО Словесно-логическое мышление"
+    document.core_properties.subject = APP_TITLE
 
     os.makedirs(os.path.dirname(path), exist_ok=True)
     document.save(path)
@@ -425,7 +425,7 @@ def export_admin_groups_to_docx(
     _export_table(document, students_table, include_check_column=False)
 
     document.core_properties.title = "Сравнение групп"
-    document.core_properties.subject = "СИРС-5.1 АСО Словесно-логическое мышление"
+    document.core_properties.subject = APP_TITLE
 
     folder = os.path.dirname(path)
     if folder:
@@ -626,7 +626,7 @@ def _save_report_docx(
         _fill_header(document, title, info_lines)
         _export_rows_table(document, headers, rows)
         document.core_properties.title = title
-        document.core_properties.subject = "СИРС-5.1 АСО Словесно-логическое мышление"
+        document.core_properties.subject = APP_TITLE
         document.save(path)
     else:
         xml = _build_simple_document_xml(title, info_lines, headers, rows)
@@ -756,8 +756,8 @@ def export_period_report_to_word(
     elif work_type in ("diag", "self"):
         entry = {}
         try:
-            root = Path(__file__).resolve().parents[1]
-            path = root / "data" / "task_type_progress.json"
+            from app_paths import data_write_path
+            path = data_write_path("task_type_progress.json")
             data = json.loads(path.read_text(encoding="utf-8"))
             entry = ((data.get("users", {}) or {}).get(user_name, {}) or {})
         except Exception:
@@ -786,7 +786,7 @@ def export_period_report_to_word(
 
     return export_report_to_word_com(
         parent,
-        title="СИРС-5.1 АСО — Ведомость/Отчет",
+        title=f"{APP_TITLE} — Ведомость/Отчет",
         info_lines=info_lines,
         headers=headers,
         rows=rows,

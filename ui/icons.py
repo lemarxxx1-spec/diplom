@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import math
-from pathlib import Path
+from app_paths import assets_dir
 
 from PyQt6.QtCore import Qt, QPoint, QPointF, QRectF, QSize
 from PyQt6.QtGui import (
@@ -17,7 +17,7 @@ from PyQt6.QtGui import (
 )
 from PyQt6.QtWidgets import QLabel
 
-_ASSETS_IMAGES = Path(__file__).resolve().parents[1] / "assets" / "images"
+_ASSETS_IMAGES = assets_dir() / "images"
 _MENU_ICON_DIR = _ASSETS_IMAGES / "menu"
 ACTION_BTN_ICON = 52
 VIDEO_CTRL_ICON = 44
@@ -99,7 +99,7 @@ def check_icon(size: int = 40) -> QPixmap:
 
 def next_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
     """Зелёная стрелка для кнопок «Далее»."""
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "next.png"
+    path = _ASSETS_IMAGES / "next.png"
     loaded = _tight_scaled_png(path, size)
     if loaded is not None:
         return loaded
@@ -108,7 +108,7 @@ def next_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
 
 def start_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
     """Зелёная галочка для кнопок «Начать»."""
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "start.png"
+    path = _ASSETS_IMAGES / "start.png"
     loaded = _tight_scaled_png(path, size)
     if loaded is not None:
         return loaded
@@ -220,13 +220,13 @@ def prewarm_common_icons() -> None:
 
 
 def exit_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
-    """Красная кнопка питания для «Выход»."""
-    return power_icon(size)
+    """Дверь со стрелкой — как кнопка «Назад» в самостоятельной работе."""
+    return door_back_icon(size)
 
 
 def door_back_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
     """Дверь со стрелкой для кнопок «Назад» в мастерах."""
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "exit_door.png"
+    path = _ASSETS_IMAGES / "exit_door.png"
     loaded = _tight_scaled_png(path, size)
     if loaded is not None:
         return loaded
@@ -354,7 +354,7 @@ def forward_10_icon(size: int = VIDEO_CTRL_ICON) -> QPixmap:
 
 def back_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
     """Зелёная стрелка влево для кнопок «Назад» в тестах."""
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "back.png"
+    path = _ASSETS_IMAGES / "back.png"
     loaded = _tight_scaled_png(path, size)
     if loaded is not None:
         return loaded
@@ -385,7 +385,7 @@ def door_icon(size: int = 40) -> QPixmap:
 
 
 def key_icon(size: int = 36) -> QPixmap:
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "key.png"
+    path = _ASSETS_IMAGES / "key.png"
     loaded = _tight_scaled_png(path, size)
     if loaded is not None:
         return loaded
@@ -402,7 +402,7 @@ def key_icon(size: int = 36) -> QPixmap:
 
 
 def document_icon(size: int = 28) -> QPixmap:
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "report_sheet.png"
+    path = _ASSETS_IMAGES / "report_sheet.png"
     loaded = _tight_scaled_png(path, size)
     if loaded is not None:
         return loaded
@@ -419,7 +419,7 @@ def document_icon(size: int = 28) -> QPixmap:
 
 
 def magnifier_icon(w: int = 120, h: int = 120) -> QPixmap:
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "magnifier.png"
+    path = _ASSETS_IMAGES / "magnifier.png"
     if path.is_file():
         src = QPixmap(str(path))
         if not src.isNull():
@@ -595,7 +595,7 @@ def icon_label(pm: QPixmap) -> QLabel:
 
 def speaker_icon(size: int = SPEAKER_BTN_ICON) -> QPixmap:
     """Иконка озвучки условия задачи."""
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "speaker.png"
+    path = _ASSETS_IMAGES / "speaker.png"
     loaded = _tight_scaled_png(path, size)
     if loaded is not None:
         return loaded
@@ -674,7 +674,7 @@ def _scaled_png_fitted(path: Path, max_size: int) -> QPixmap | None:
 
 
 def rocket_icon(size: int = 140) -> QPixmap:
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "rocket.png"
+    path = _ASSETS_IMAGES / "rocket.png"
     loaded = _scaled_png_fitted(path, size)
     if loaded is not None:
         return loaded
@@ -777,7 +777,7 @@ def task_wrong_icon(size: int = 18) -> QPixmap:
 
 
 def footprints_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "footprints.png"
+    path = _ASSETS_IMAGES / "footprints.png"
     loaded = _tight_scaled_png(path, size)
     if loaded is not None:
         return loaded
@@ -793,7 +793,7 @@ def footprints_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
 
 
 def admin_gear_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "admin_gear.png"
+    path = _ASSETS_IMAGES / "admin_gear.png"
     loaded = _tight_scaled_png(path, size)
     if loaded is not None:
         return loaded
@@ -819,7 +819,7 @@ def admin_gear_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
 
 
 def registration_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "registration.png"
+    path = _ASSETS_IMAGES / "registration.png"
     loaded = _tight_scaled_png(path, size)
     if loaded is not None:
         return loaded
@@ -837,7 +837,7 @@ def registration_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
 
 
 def power_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "power.png"
+    path = _ASSETS_IMAGES / "power.png"
     loaded = _tight_scaled_png(path, size)
     if loaded is not None:
         return loaded
@@ -854,7 +854,7 @@ def power_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
 
 
 def person_key_icon(size: int = 48) -> QPixmap:
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "person_key.png"
+    path = _ASSETS_IMAGES / "person_key.png"
     loaded = _tight_scaled_png(path, size)
     if loaded is not None:
         return loaded
@@ -893,7 +893,7 @@ def eye_closed_icon(size: int = 28) -> QPixmap:
 
 
 def save_disk_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "save_disk.png"
+    path = _ASSETS_IMAGES / "save_disk.png"
     loaded = _tight_scaled_png(path, size)
     if loaded is not None:
         return loaded
@@ -912,7 +912,7 @@ def save_disk_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
 
 def animal_grade_icon(size: int = ACTION_BTN_ICON) -> QPixmap:
     """Иконка «Оценка животными»."""
-    path = Path(__file__).resolve().parents[1] / "assets" / "images" / "animal_grade.png"
+    path = _ASSETS_IMAGES / "animal_grade.png"
     loaded = _tight_scaled_png(path, size)
     if loaded is not None:
         return loaded

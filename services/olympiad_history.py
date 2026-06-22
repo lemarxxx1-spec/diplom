@@ -4,7 +4,7 @@ import json
 from copy import deepcopy
 from dataclasses import asdict, dataclass
 from datetime import datetime
-from pathlib import Path
+from app_paths import data_write_path
 
 from services.session import (
     TestSession,
@@ -13,8 +13,7 @@ from services.session import (
     session_correct_pct,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
-HISTORY_PATH = ROOT / "data" / "olympiad_attempts.json"
+HISTORY_PATH = data_write_path("olympiad_attempts.json")
 
 
 @dataclass

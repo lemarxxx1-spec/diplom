@@ -27,11 +27,6 @@
           "label": "2"
         },
         {
-          "id": "12955",
-          "image": "tasks/training/4_11/options/t1_opt_12955.jpg",
-          "label": "4"
-        },
-        {
           "id": "12956",
           "image": "tasks/training/4_11/options/t1_opt_12956.jpg",
           "label": "1"
@@ -64,11 +59,6 @@
           "id": "12959",
           "image": "tasks/training/4_11/options/t2_opt_12959.jpg",
           "label": "2"
-        },
-        {
-          "id": "12960",
-          "image": "tasks/training/4_11/options/t2_opt_12960.jpg",
-          "label": "4"
         }
       ],
       "multiple": false,
@@ -132,11 +122,6 @@
           "id": "12963",
           "image": "tasks/training/4_11/options/t4_opt_12963.jpg",
           "label": "2"
-        },
-        {
-          "id": "12964",
-          "image": "tasks/training/4_11/options/t4_opt_12964.jpg",
-          "label": "4"
         }
       ],
       "multiple": false,

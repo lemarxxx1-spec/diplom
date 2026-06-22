@@ -8,6 +8,7 @@ from services.self_work_params import has_saved_params, load_saved_params, save_
 from services.settings import load_settings
 from services.task_type_progress import get_type_grade
 from tasks.self_work_loader import pool_available
+from ui.constants import APP_TITLE
 from ui.state import APP_STATE
 from ui.dialogs import confirm_yes_no
 from ui.widgets.common import ScreenHeader, StatusFooter
@@ -127,7 +128,7 @@ class SelfWorkWizard(QWidget):
         if settings.get("remember_params") and has_saved_params():
             agreed = confirm_yes_no(
                 self,
-                title="СИРС-5.1 АСО Словесно-логическое мышление",
+                title=APP_TITLE,
                 text="Восстановить отмеченные компоненты с прошлой сессии?",
             )
             if agreed:

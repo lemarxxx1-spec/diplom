@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from pathlib import Path
+from app_paths import bundle_root
 
-ROOT = Path(__file__).resolve().parents[1]
-TASKS_DIR = ROOT / "data" / "tasks"
+TASKS_DIR = bundle_root() / "data" / "tasks"
 
 
 @dataclass

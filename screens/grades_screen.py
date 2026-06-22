@@ -27,7 +27,7 @@ from services.olympiad_history import load_attempts
 from services.users import load_users
 from ui.constants import SERIF, SANS, grade_color
 from services.data_loader import load_json
-from ui.icons import ACTION_BTN_ICON, document_icon, door_back_icon
+from ui.icons import ACTION_BTN_ICON, door_back_icon
 from ui.lesson_tree import (
     populate_lesson_tree,
     populate_task_type_tree,
@@ -67,9 +67,6 @@ class GradesScreen(QWidget):
         title.setObjectName("screenTitle")
         title.setFont(QFont(SERIF, 20, QFont.Weight.Bold))
         hdr.addWidget(title)
-        doc = QLabel()
-        doc.setPixmap(document_icon(28))
-        hdr.addWidget(doc)
         hdr.addStretch()
         lay.addLayout(hdr)
 

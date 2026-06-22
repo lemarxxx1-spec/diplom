@@ -14,6 +14,7 @@ from PyQt6.QtWidgets import (
 
 from screens.lesson_catalog import DIAG_LESSON_TREE
 from tasks.olympiad_loader import load_lesson
+from ui.constants import APP_TITLE
 from ui.dialogs import confirm_yes_no
 from ui.lesson_tree import populate_lesson_tree, setup_lesson_tree
 from ui.state import APP_STATE
@@ -152,7 +153,7 @@ class DiagWizard(QWidget):
             return
         agreed = confirm_yes_no(
             self,
-            title="СИРС-5.1 АСО Словесно-логическое мышление",
+            title=APP_TITLE,
             text=f'Выбранные компоненты для тестирования:\n1. "{item.text(1)}"\n\nНачать?',
         )
         if agreed:

@@ -84,11 +84,6 @@
           "id": "13161",
           "image": "tasks/diag/5_7/options/t2_opt_13161.jpg",
           "label": "3"
-        },
-        {
-          "id": "13162",
-          "image": "tasks/diag/5_7/options/t2_opt_13162.jpg",
-          "label": "6"
         }
       ],
       "multiple": false,

@@ -128,11 +128,6 @@
           "id": "13177",
           "image": "tasks/diag/5_8/options/t3_opt_13177.jpg",
           "label": "3"
-        },
-        {
-          "id": "13178",
-          "image": "tasks/diag/5_8/options/t3_opt_13178.jpg",
-          "label": "6"
         }
       ],
       "multiple": false,

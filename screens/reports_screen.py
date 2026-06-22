@@ -10,7 +10,7 @@ from PyQt6.QtWidgets import (
 )
 
 from ui.constants import SERIF
-from ui.icons import document_icon, door_back_icon, ACTION_BTN_ICON
+from ui.icons import door_back_icon, ACTION_BTN_ICON
 from ui.widgets.common import GoldenActionButton, StatusFooter
 from ui.widgets.report_selection import ReportSelectionPanel, WORK_TYPE_TITLES
 
@@ -28,9 +28,6 @@ class ReportsScreen(QWidget):
         self.title.setObjectName("screenTitle")
         self.title.setFont(QFont(SERIF, 18, QFont.Weight.Bold))
         hdr.addWidget(self.title)
-        doc = QLabel()
-        doc.setPixmap(document_icon(28))
-        hdr.addWidget(doc)
         hdr.addStretch()
         lay.addLayout(hdr)
 

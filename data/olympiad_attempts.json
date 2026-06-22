@@ -592,6 +592,237 @@
   ],
   "Чуриков": [
     {
+      "started_at": "19.06.2026 11:24:21",
+      "lesson_id": "1_7",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 3,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "19.06.2026 11:21:36",
+      "lesson_id": "3_1_3",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 5,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "3. 3 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "3. 3 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 3,
+          "task_type": "3. 3 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 4,
+          "task_type": "3. 3 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 5,
+          "task_type": "3. 3 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "19.06.2026 11:21:24",
+      "lesson_id": "2_1_2",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 4,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "2. 2 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "2. 2 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        },
+        {
+          "task_id": 3,
+          "task_type": "2. 2 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 0,
+          "is_correct": false
+        },
+        {
+          "task_id": 4,
+          "task_type": "2. 2 признака в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "19.06.2026 11:21:12",
+      "lesson_id": "1_5",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 2,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 0,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "19.06.2026 11:21:00",
+      "lesson_id": "1_1",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 6,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        },
+        {
+          "task_id": 3,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 4,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        },
+        {
+          "task_id": 5,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "19.06.2026 11:20:50",
+      "lesson_id": "1_7",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 3,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "1. 1 признак в образах",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "started_at": "19.06.2026 11:20:40",
+      "lesson_id": "5_6",
+      "grade": 2,
+      "correct_pct": 0,
+      "total_time_sec": 3,
+      "efficiency": "0,00",
+      "answers": [
+        {
+          "task_id": 1,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 2,
+          "is_correct": false
+        },
+        {
+          "task_id": 2,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 0,
+          "is_correct": false
+        },
+        {
+          "task_id": 3,
+          "task_type": "5. Диагностика (Дошкольники)",
+          "complexity": "Самые простые",
+          "time_sec": 1,
+          "is_correct": false
+        }
+      ]
+    },
+    {
       "started_at": "04.06.2026 4:20:05",
       "lesson_id": "1_8",
       "grade": 2,

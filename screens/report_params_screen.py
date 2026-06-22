@@ -229,10 +229,9 @@ class ReportParamsDialog(QDialog):
     def _fill_levels(self) -> None:
         # В репозитории пока только уровень 0, но читаем из файла, чтобы не ломать.
         try:
-            from pathlib import Path
+            from app_paths import data_read_dir
 
-            root = Path(__file__).resolve().parents[1]
-            levels_path = root / "data" / "levels.json"
+            levels_path = data_read_dir() / "levels.json"
             levels = json.loads(levels_path.read_text(encoding="utf-8"))
         except Exception:
             levels = [{"id": 0, "name": "0 уровень (Дошкольники)"}]

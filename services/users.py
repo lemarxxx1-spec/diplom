@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass
-from pathlib import Path
+from app_paths import data_write_path
 
-ROOT = Path(__file__).resolve().parents[1]
-USERS_PATH = ROOT / "data" / "users.json"
+USERS_PATH = data_write_path("users.json")
 
 
 @dataclass
